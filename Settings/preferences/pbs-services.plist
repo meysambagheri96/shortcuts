@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSServicesStatus</key>
+	<dict>
+		<key>(null) - New Claude Code Session Here - runWorkflowAsService</key>
+		<dict>
+			<key>presentation_modes</key>
+			<dict>
+				<key>ContextMenu</key>
+				<true/>
+				<key>FinderPreview</key>
+				<true/>
+				<key>ServicesMenu</key>
+				<true/>
+				<key>TouchBar</key>
+				<false/>
+			</dict>
+		</dict>
+		<key>(null) - Send to Claude - runWorkflowAsService</key>
+		<dict>
+			<key>presentation_modes</key>
+			<dict>
+				<key>ContextMenu</key>
+				<true/>
+				<key>FinderPreview</key>
+				<true/>
+				<key>ServicesMenu</key>
+				<true/>
+				<key>TouchBar</key>
+				<false/>
+			</dict>
+		</dict>
+		<key>com.apple.Terminal - New Terminal at Folder - newTerminalAtFolder</key>
+		<dict>
+			<key>key_equivalent</key>
+			<string>^~@t</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

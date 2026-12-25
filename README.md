@@ -1,0 +1,29 @@
+# میانبرهای مک
+
+- [پرامپت انتقال به مک دیگر](PROMPT.md)
+- [فهرست میانبرها و راهنمای فنی](Mac-Shortcuts.md)
+- [سورس FinderShortcut](Source/FinderShortcut/FinderShortcut.swift) و [سورس WindowSwitcher](Source/WindowSwitcher/main.swift) همراه با فایل‌های Swift دیگر و Info.plist
+- [برنامه‌های امضاشده](Apps/) و [فایل‌های اجرای خودکار در ورود به حساب](LaunchAgents/)
+- [تنظیمات](Settings/) شامل macOS، Chrome، Rider، وضعیت افزونهٔ VS Code و نمونهٔ کیبورد XPG
+- [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) شامل تنظیمات اولیه، نسخه‌های قبلی و راهنمای بازیابی برای مک مبدأ
+
+## انتقال
+
+تمام پوشه را به Documents مک مقصد کپی کنید. در همان حساب کاربری و بدون sudo، با ابزارهای خط فرمان Xcode و Python 3 اجرا کنید.
+
+```bash
+cd "$HOME/Documents/Shortcuts"
+python3 install.py
+```
+
+این دستور از سورس دو برنامه را در پوشهٔ موقت می‌سازد و امضا و فایل‌های LaunchAgent را بررسی می‌کند. پس از بررسی، Chrome و Rider و نسخه‌های قبلی دو برنامه را ببندید و روی مک مقصد اجرا کنید.
+
+```bash
+python3 install.py --apply
+```
+
+اگر چند پروفایل Rider وجود دارد، مسیر یکی را با `--rider` مشخص کنید. اسکریپت پیش از اعمال تغییرات، تنظیمات و فایل‌های موجود مقصد را در Backups/before-* ذخیره می‌کند. این بکاپ ممکن است شامل تنظیمات شخصی مقصد باشد. فایل‌های کامل تنظیمات مبدأ و اسکریپت بازیابی قدیمی فقط برای مراجعه هستند.
+
+برنامه‌ها در ~/Library/Application Support/Codex و فایل‌های اجرای خودکار در ~/Library/LaunchAgents نصب می‌شوند. در Privacy & Security برای هر دو برنامه Accessibility و Screen & System Audio Recording را فعال کنید. در صورت درخواست، دسترسی Finder را به FinderShortcut بدهید. برنامه‌ها را دوباره اجرا کنید و اگر لازم شد از حساب خارج و مجدداً وارد شوید.
+
+افزونهٔ VS Code با شناسهٔ ms-vscode.vs-keybindings جداگانه نصب می‌شود. در Rider وجود کی‌مپ پایهٔ Visual Studio 2022 را بررسی کنید. جهت‌دهی با Ctrl و Shift هم‌سمت در TextEdit تأیید شده است. پشتیبانی از آن در Chrome، Codex و Teams تأیید نشده است.

@@ -1,0 +1,38 @@
+{
+  "title": "XPG Summoner — open macOS Apps",
+  "rules": [
+    {
+      "description": "Open Apps when the XPG Summoner Windows key is tapped alone",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_command"
+          },
+          "to": [
+            {
+              "key_code": "left_command"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "shell_command": "/usr/bin/open -b com.apple.apps.launcher"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 4703,
+                  "product_id": 37912,
+                  "is_keyboard": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
