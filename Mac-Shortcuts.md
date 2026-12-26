@@ -28,7 +28,7 @@
 | `Win + ↑ + →` | ربع بالا راست | سفارشی در WindowSwitcher |
 | `Win + ↓ + ←` | ربع پایین چپ | سفارشی در WindowSwitcher |
 | `Win + ↓ + →` | ربع پایین راست | سفارشی در WindowSwitcher |
-| `Ctrl + Alt + Win + T` | باز کردن پوشهٔ انتخاب‌شده در Finder در Terminal | سفارشی در Services macOS |
+| `Ctrl + Shift + T` | باز کردن پوشهٔ انتخاب‌شده در Finder در Terminal | سفارشی در Services macOS |
 | `Ctrl + A` | انتخاب همه (Select All) | سفارشی سراسری در FinderShortcut |
 | `Ctrl + C` | کپی (Copy) | سفارشی سراسری در FinderShortcut |
 | `Ctrl + X` | برش (Cut) | سفارشی سراسری در FinderShortcut |
@@ -146,7 +146,7 @@
 | `Win + Tab` | App Switcher بومی + بازیابی پنجره در AppSwitchWindowRestorer | بخش ۲ |
 | `Alt + Tab` / `Alt + Shift + Tab` | WindowSwitcher، Hotkeyهای Carbon با `optionKey` و `optionKey` همراه `shiftKey`؛ نمایش و انتخاب تک‌تک پنجره‌ها | بخش ۷ |
 | کلیک چپ / کلیک وسط در پنل `Alt + Tab` | WindowSwitcher، رویدادهای `mouseDown` و `otherMouseDown` در WindowCard | بخش ۷ |
-| `Ctrl + Alt + Win + T` | `pbs.NSServicesStatus`، New Terminal at Folder، مقدار `^~@t` | بخش ۳ |
+| `Ctrl + Shift + T` | `pbs.NSServicesStatus`، New Terminal at Folder، مقدار `^$t` | بخش ۳ |
 | `Ctrl + A/C/X/V/S/Z/F` و `Ctrl + Shift + Z` | تبدیل Modifier به Command در `EditingShortcuts` با CoreGraphics Event Tap | بخش ۸ |
 | `Ctrl + ←/→` و `Ctrl + Shift + ←/→` | تبدیل Control به Option برای کلیدهای جهت در `EditingShortcuts`، با حفظ Shift | بخش ۹ |
 | `Ctrl + Backspace` / `Ctrl + Delete` | تبدیل Control به Option برای `kVK_Delete` و `kVK_ForwardDelete` در `EditingShortcuts` | بخش ۹ |
@@ -1591,13 +1591,13 @@ final class DockClickToggle {
 defaults export pbs "$PWD/terminal-service-before.plist"
 defaults write pbs NSServicesStatus -dict-add \
   'com.apple.Terminal - New Terminal at Folder - newTerminalAtFolder' \
-  '{key_equivalent = "^~@t";}'
+  '{key_equivalent = "^$t";}'
 /System/Library/CoreServices/pbs -flush
 /System/Library/CoreServices/pbs -update
 defaults read pbs NSServicesStatus
 ```
 
-در این نگارش، `^` یعنی Control، `~` یعنی Option و `@` یعنی Command. بنابراین مقدار `^~@t` معادل `Ctrl + Alt + Win + T` است. ترکیب قبلی `^~t` روی این مک به‌درستی اجرا نمی‌شد. پس از تغییر، Finder بازراه‌اندازی شد تا منوی Services دوباره بارگذاری شود. پوشه‌ای را در ناحیهٔ اصلی Finder انتخاب کنید و میانبر را آزمایش کنید؛ در این تست، پنجرهٔ جدید Terminal با Working Directory همان پوشه باز شد.
+در این نگارش، `^` یعنی Control و `$` یعنی Shift. مقدار `^$t` جایگزین `^~@t` شد. باز شدن Terminal در مسیر پوشهٔ انتخاب‌شده با Ctrl + Shift + T در Finder تأیید شد. در Chrome همین ترکیب آخرین تب یا پنجرهٔ بسته‌شده را باز می‌کند.
 
 ### ۴. Override میانبرهای Chrome با App Shortcuts
 
@@ -1891,7 +1891,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 #### رفتن به ابتدا و انتهای خط با Home و End
 
-`Home` و `End` بدون Modifier در فیلدهای قابل ویرایش متن، از طریق `EditingShortcuts.swift` به Command + Left Arrow و Command + Right Arrow تبدیل می‌شوند. رویداد مستقیماً به PID برنامهٔ فعال ارسال می‌شود تا فرمان جابه‌جایی خط مستقیماً در برنامهٔ فعال اجرا شود. پس از انتقال Spaces به Ctrl + Win + Left/Right، میانبر Win + Left/Right به رفتار بومی برگشته است. خارج از فیلد قابل ویرایش یا وقتی وضعیت فوکوس نامشخص است، فشار، تکرار و رها کردن Home و End مسدود می‌شوند تا صفحهٔ Chrome و دیگر برنامه‌ها اسکرول نشود. در فیلد متنی Rider کلیدها به خود برنامه می‌رسند. Page Up و Page Down برای اسکرول و Ctrl + Home و Ctrl + End برای حرکت در کل سند به کار می‌روند.
+در فیلدهای قابل ویرایش، `EditingShortcuts.swift` متناسب با جهت سطر، Home و End را به Command + Left یا Command + Right تبدیل می‌کند و مستقیماً به برنامهٔ فعال می‌فرستد. خارج از فیلد قابل ویرایش یا وقتی وضعیت فوکوس نامشخص است، فشار، تکرار و رها کردن Home و End مسدود می‌شوند تا صفحهٔ Chrome و دیگر برنامه‌ها اسکرول نشود. در فیلد متنی Rider کلیدها به خود برنامه می‌رسند. Page Up و Page Down برای اسکرول و Ctrl + Home و Ctrl + End برای حرکت در کل سند به کار می‌روند.
 
 جهت هر سطر با اولین نویسهٔ جهت‌دار در محدودهٔ متن نزدیک نشانگر تشخیص داده می‌شود. در سطر فارسی، Home به راست و End به چپ می‌رود. در سطر انگلیسی جهت‌ها برعکس هستند. اگر برنامه محدودهٔ متن را ارائه نکند، رفتار چپ‌به‌راست اعمال می‌شود. متن ذخیره یا ثبت نمی‌شود.
 

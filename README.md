@@ -26,4 +26,6 @@ python3 install.py --apply
 
 برنامه‌ها در ~/Library/Application Support/Codex و فایل‌های اجرای خودکار در ~/Library/LaunchAgents نصب می‌شوند. در Privacy & Security برای هر دو برنامه Accessibility و Screen & System Audio Recording را فعال کنید. در صورت درخواست، دسترسی Finder را به FinderShortcut بدهید. برنامه‌ها را دوباره اجرا کنید و اگر لازم شد از حساب خارج و مجدداً وارد شوید.
 
+در Finder، Ctrl + Shift + T پوشهٔ انتخاب‌شده را در Terminal باز می‌کند. در Chrome همین ترکیب تب بسته‌شده را برمی‌گرداند. Home و End بر اساس جهت سطر به ابتدا و انتهای آن می‌روند.
+
 افزونهٔ VS Code با شناسهٔ ms-vscode.vs-keybindings جداگانه نصب می‌شود. در Rider وجود کی‌مپ پایهٔ Visual Studio 2022 را بررسی کنید. جهت‌دهی با Ctrl و Shift هم‌سمت در TextEdit تأیید شده است. پشتیبانی از آن در Chrome، Codex و Teams تأیید نشده است.
