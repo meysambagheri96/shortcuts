@@ -175,7 +175,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -214,7 +214,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -276,7 +276,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -338,7 +338,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -400,7 +400,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -439,7 +439,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -501,7 +501,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -563,7 +563,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -625,7 +625,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -687,7 +687,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -719,7 +719,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -758,7 +758,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -820,7 +820,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -882,7 +882,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -968,7 +968,7 @@
                                         "mandatory": [
                                             "control",
                                             "shift"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1049,7 +1049,7 @@
                                         "mandatory": [
                                             "control",
                                             "shift"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1079,7 +1079,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1142,7 +1142,7 @@
                                         "mandatory": [
                                             "control",
                                             "shift"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1172,7 +1172,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1235,7 +1235,7 @@
                                         "mandatory": [
                                             "control",
                                             "shift"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1283,7 +1283,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1310,7 +1310,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1410,7 +1410,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1439,7 +1439,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
@@ -1468,7 +1468,7 @@
                                     "modifiers": {
                                         "mandatory": [
                                             "control"
-                                        ]
+                                        ], "optional": ["caps_lock"]
                                     }
                                 },
                                 "to": [
