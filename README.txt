@@ -199,7 +199,7 @@ Visual Studio Code
 | Ctrl + ← | حرکت یک کلمه به چپ |
 | Ctrl + → | حرکت یک کلمه به راست |
 | F12 | رفتن به تعریف |
-| Ctrl + کلیک | رفتن به تعریف با موس یا ترک‌پد |
+| Ctrl + کلیک | رفتن به تعریف با موس خارجی A4Tech FB10C |
 | Ctrl + چرخ موس | تغییر اندازهٔ متن ادیتور |
 | Ctrl + Shift + B | بیلد ‎.NET‎ در Terminal مک با تسک سفارشی کاربر |
 | F5 در ادیتور SQL | اجرای متن انتخاب‌شده با MSSQL. اگر چیزی انتخاب نشده باشد، کل اسکریپت اجرا می‌شود. |
@@ -223,7 +223,7 @@ Visual Studio Code
   "terminal.external.osxExec": "Terminal.app"
 }
 
-Solution Explorer فایل فعال در سولوشن باز را دنبال می‌کند. در Karabiner گزینهٔ Modify events را برای موس و ترک‌پد فعال کنید. فقط در VS Code با شناسهٔ com.microsoft.VSCode، ترکیب Control + button1 را به Command + button1 تبدیل کنید. با Alt + کلیک نشانگر دیگری اضافه می‌شود.
+Solution Explorer فایل فعال در سولوشن باز را دنبال می‌کند. در Karabiner گزینهٔ Modify events را برای موس خارجی فعال کنید و برای ترک‌پد داخلی خاموش بگذارید. فقط در VS Code با شناسهٔ com.microsoft.VSCode، قاعده را به موس با شناسهٔ سازندهٔ 2522 و محصول 41040 محدود کنید و ترکیب Control + button1 را به Command + button1 تبدیل کنید. با Alt + کلیک نشانگر دیگری اضافه می‌شود.
 
 برای اولویت اجرای SQL هنگام تمرکز روی ادیتور آن، این ورودی را بعد از میانبرهای دیباگ در keybindings.json اضافه کنید.
 

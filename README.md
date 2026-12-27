@@ -198,7 +198,7 @@ The [Windows keymap](Settings/vscode/keybindings.json) from VS Code 1.151.1 defi
 | `Ctrl + ←` | Move one word left |
 | `Ctrl + →` | Move one word right |
 | `F12` | Go to definition |
-| `Ctrl + Click` | Go to definition with a mouse or trackpad |
+| `Ctrl + Click` | Go to definition with the external A4Tech FB10C mouse |
 | `Ctrl + Mouse wheel` | Zoom the editor text only |
 | `Ctrl + Shift + B` | Build .NET in macOS Terminal with the custom user task |
 | `F5` in a SQL editor | Run the selected text with MSSQL. **With no selection, F5 runs the entire script.** |
@@ -224,7 +224,7 @@ The following settings are local additions to the portable keymap. Merge them in
 }
 ```
 
-Solution Explorer follows the active file in the loaded solution. For Ctrl + Click, enable **Modify events** for the mouse and trackpad in Karabiner. In VS Code only (bundle ID `com.microsoft.VSCode`), map Control + button1 to Command + button1. Alt + Click adds a cursor.
+Solution Explorer follows the active file in the loaded solution. For Ctrl + Click, enable **Modify events** for the external mouse in Karabiner and leave the built-in trackpad disabled there. In VS Code only (bundle ID `com.microsoft.VSCode`), restrict the rule to the mouse (vendor ID 2522, product ID 41040) and map Control + button1 to Command + button1. Alt + Click adds a cursor.
 
 Append this entry after the debug bindings in `keybindings.json` so SQL takes precedence only while its editor has focus.
 
