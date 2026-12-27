@@ -76,7 +76,7 @@ FinderShortcutMini
 
 قواعد Karabiner در Settings/karabiner/shortcuts.json و میانبرهای بومی در Settings/preferences/custom-native-hotkeys.plist هستند.
 
-۲۵ قاعدهٔ Karabiner که به Ctrl نیاز دارند با Caps Lock روشن هم فعال می‌شوند. Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تبدیل می‌کند. میانبرهای معمول Command به‌جز موارد مشخص‌شده همچنان کار می‌کنند. قواعد عمومی برای ترمینال‌ها، Rider و VS Code استثنا دارند تا کی‌مپ خودشان عمل کند.
+قواعد Karabiner که به Ctrl نیاز دارند با Caps Lock روشن هم فعال می‌شوند. Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تبدیل می‌کند. میانبرهای معمول Command به‌جز موارد مشخص‌شده همچنان کار می‌کنند. قواعد عمومی برای ترمینال‌ها، Rider و VS Code استثنا دارند تا کی‌مپ خودشان عمل کند.
 
 - Ctrl + A / C / X / V برای انتخاب همه، کپی، برش و چسباندن
 - Ctrl + B / I برای ضخیم و ایتالیک کردن
@@ -96,7 +96,7 @@ FinderShortcutMini
 
 در برنامه‌های عمومی، Karabiner برای Ctrl + ←/→ فرمان Option + ←/→ را می‌فرستد. Terminal از فرمان‌های شِل و Rider و VS Code از کی‌مپ خودشان استفاده می‌کنند.
 
-کلید فیزیکی Win + V از طریق ترکیب اختصاصی F18 به FinderShortcutMini می‌رسد. بنابراین Cmd + V تولیدشده با Ctrl + V برای Paste در دسترس است. Mini اجرای Ctrl + Shift + Z را به برنامه واگذار می‌کند.
+کلید فیزیکی Win + V با Caps Lock روشن یا خاموش از طریق ترکیب اختصاصی F18 به FinderShortcutMini می‌رسد. بنابراین Cmd + V تولیدشده با Ctrl + V برای Paste در دسترس است. Mini اجرای Ctrl + Shift + Z را به برنامه واگذار می‌کند.
 
 macOS
 -----
@@ -104,6 +104,7 @@ macOS
 کلیدهای F1 تا F12 استاندارد هستند. برای عملکردهای سیستمی مثل دیکته با F5، کلید Fn را نگه دارید. اسکریپت نصب این گزینه را برای حساب فعلی فعال می‌کند.
 
 - Win + 1 نمایش Apps
+- Esc در Apps یا تاریخچهٔ کلیپ‌بورد، کل پنل Spotlight را با یک فشار می‌بندد.
 - Win + 3 انتخاب محدوده و کپی تصویر
 - Win + Shift + 3 انتخاب محدوده، کپی فوری، ذخیره در ~/Pictures/Screenshots و نمایش پیش‌نمایش قابل کلیک برای ویرایش
 - Print Screen کپی کل صفحه
@@ -146,7 +147,7 @@ Finder
 Google Chrome
 -------------
 
-Karabiner پنج میانبر اول را تنظیم می‌کند. فایل Settings/preferences/chrome-menu-shortcuts.plist میانبرهای دانلود، بارگذاری مجدد، پنجرهٔ ناشناس و بازیابی تب را تعیین می‌کند. بزرگ‌نمایی با FinderShortcutMini و جابه‌جایی بین تب‌ها با خود Chrome انجام می‌شود.
+گروه مخصوص Chrome در Karabiner کلیدهای فیزیکی Ctrl را به فرمان‌های مرورگر تبدیل می‌کند و ترکیب‌های فیزیکی Win متناظر را می‌بندد. برای کلیک روی لینک، موس باید در Karabiner فعال باشد. برای بوکمارک، Karabiner به منوی Chrome کلید F16 یا F17 را می‌فرستد تا Win + D همچنان دسکتاپ را نمایش دهد. بعد از نصب تنظیمات منو Chrome را دوباره باز کنید. فایل Settings/preferences/chrome-menu-shortcuts.plist میانبرهای دانلود، بارگذاری مجدد، پنجرهٔ ناشناس و بازیابی تب را تعیین می‌کند. بزرگ‌نمایی با FinderShortcutMini و جابه‌جایی بین تب‌ها با خود Chrome انجام می‌شود.
 
 | میانبر | عملکرد |
 | --- | --- |
@@ -156,7 +157,20 @@ Karabiner پنج میانبر اول را تنظیم می‌کند. فایل Set
 | Ctrl + F | جست‌وجو در صفحه |
 | Ctrl + L | رفتن به نوار آدرس |
 | Ctrl + J | باز کردن دانلودها |
-| Ctrl + R | بارگذاری مجدد بدون استفاده از کش |
+| Ctrl + R | بارگذاری مجدد عادی |
+| Ctrl + Shift + R یا Shift + F5 | بارگذاری مجدد بدون کش |
+| Ctrl + D / Ctrl + Shift + D | بوکمارک تب فعلی یا همهٔ تب‌ها |
+| Ctrl + Shift + B / Ctrl + Shift + O | نمایش نوار بوکمارک یا مدیریت بوکمارک‌ها |
+| Ctrl + H | تاریخچهٔ مرور |
+| Ctrl + 1 تا 8 / Ctrl + 9 | رفتن به تب شماره‌دار یا آخرین تب |
+| Ctrl + Shift + W | بستن پنجرهٔ فعلی |
+| Ctrl + P / Ctrl + O | چاپ یا باز کردن فایل |
+| Ctrl + U | مشاهدهٔ سورس صفحه |
+| Ctrl + G / Ctrl + Shift + G | نتیجهٔ بعدی یا قبلی جست‌وجو |
+| Ctrl + Shift + I / Ctrl + Shift + J | ابزارهای توسعه یا کنسول جاوااسکریپت |
+| Ctrl + Shift + Delete | باز کردن پنجرهٔ پاک کردن داده‌های مرور |
+| Ctrl + + / Ctrl + − / Ctrl + 0 | بزرگ‌نمایی، کوچک‌نمایی یا بازگشت به ۱۰۰٪ |
+| Ctrl + کلیک / Ctrl + Shift + کلیک | باز کردن لینک در تب پس‌زمینه یا رفتن به تب جدید |
 | F5 | بارگذاری مجدد عادی |
 | Ctrl + Shift + N | باز کردن پنجرهٔ ناشناس |
 | Ctrl + Shift + T | باز کردن آخرین تب یا پنجرهٔ بسته‌شده |
@@ -331,7 +345,7 @@ python3 install.py --apply
 mkdir -p "$HOME/.config/karabiner/assets/complex_modifications"
 cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
 
-در Karabiner-Elements → Complex Modifications → Add predefined rule هر نه گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
+در Karabiner-Elements → Complex Modifications → Add predefined rule هر ده گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
 
 ۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. گزینه‌های Settings/vscode/terminal-settings.json و Settings/vscode/editor-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
 

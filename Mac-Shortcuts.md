@@ -27,6 +27,7 @@
 | کلیک وسط موس روی محتوای قابل اسکرول | اسکرول خودکار با حرکت موس، توقف با کلیک یا Esc | FinderShortcutMini |
 | `Win + E` | باز کردن پوشهٔ Home در Finder | FinderShortcutMini |
 | `Win + V` | تاریخچهٔ کلیپ‌بورد | Karabiner و FinderShortcutMini |
+| `Esc` در Apps یا تاریخچهٔ کلیپ‌بورد | بستن کامل پنل Spotlight با یک فشار | FinderShortcutMini |
 | `Win + Shift + 3` | اسکرین‌شات انتخابی، کپی، ذخیره و پیش‌نمایش | FinderShortcutMini |
 | `Ctrl + Shift + L` در Finder | کپی لینک پوشه‌های انتخاب‌شده | FinderShortcutMini |
 | `Ctrl + Backspace/Delete` | حذف کلمهٔ قبلی یا بعدی | FinderShortcutMini |
@@ -107,7 +108,8 @@
 | `Ctrl + N` | باز کردن پنجرهٔ جدید (Override) |
 | `Ctrl + Shift + N` | باز کردن پنجرهٔ Incognito (Override) |
 | `F5` | Reload معمولی صفحه (Override) |
-| `Ctrl + R` | Hard Refresh صفحه بدون کش (Override) |
+| `Ctrl + R` | بارگذاری عادی با F5 |
+| `Ctrl + Shift + R` یا `Shift + F5` | بارگذاری بدون کش |
 | `Ctrl + F` | جست‌وجو در صفحه (Override) |
 | `Ctrl + L` | انتقال فوکوس به نوار آدرس (Override) |
 | `Ctrl + ←` | حرکت به کلمهٔ قبلی |
@@ -1698,7 +1700,7 @@ defaults read com.google.Chrome NSUserKeyEquivalents
 
 نشانه‌ها در `NSUserKeyEquivalents`: `^` برای Ctrl، `$` برای Shift، `~` برای Option و `@` برای Command. نویسهٔ `…` (U+2026) در نام‌های `Find…` و `Open Location…` همان Ellipsis منوی بومی Chrome است؛ با سه نقطهٔ عادی جایگزین نشود مگر اینکه عنوان منوی نسخهٔ مقصد همین باشد.
 
-یک Key Equivalent برای هر فرمان منو قابل تخصیص است. به همین دلیل `F5` روی `Reload This Page` و `Ctrl + R` روی `Force Reload This Page` قرار گرفت. برای `Reopen Closed Tab` و `Reopen Closed Window` هر دو عنوان ثبت شدند چون فرمان منو بسته به آخرین مورد بسته‌شده تغییر می‌کند.
+برای هر فرمان منو یک میانبر قابل تخصیص است. در تنظیم فعلی Karabiner، Ctrl + R به F5 و Ctrl + Shift + R به Ctrl + R منوی Chrome تبدیل می‌شود. به همین دلیل `F5` روی `Reload This Page` و `Ctrl + R` روی `Force Reload This Page` قرار گرفت. برای `Reopen Closed Tab` و `Reopen Closed Window` هر دو عنوان ثبت شدند چون فرمان منو بسته به آخرین مورد بسته‌شده تغییر می‌کند.
 
 پس از ذخیره، Chrome را با تأیید کاربر از طریق `chrome://restart` در یک تب جدید بازراه‌اندازی کنید تا تب‌ها بازیابی شوند؛ در صورت نمایش Profile Picker، پروفایل قبلی کاربر را باز کنید. باز و بسته کردن یک تب آزمایشی، بازگرداندن آن، فوکوس نوار آدرس و باز شدن Downloads در این سیستم تأیید شدند. برای تفکیک Reload و Hard Refresh، یک HTTP server محلی آزمایشی راه‌اندازی شد؛ درخواست F5 دارای `Cache-Control: max-age=0` و درخواست Ctrl+R دارای `Cache-Control: no-cache` و `Pragma: no-cache` بود. صفحهٔ واقعی کاربر برای آزمایش نیازی به بازخوانی ندارد.
 
@@ -2073,7 +2075,7 @@ FinderShortcut در سطح نشست کاربر، ابتدا فرمان فعال 
 
 ### ۲۵. وضعیت فعلی Karabiner و WindowSwitcher
 
-FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۹ گروه و ۴۵ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
+FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۱۰ گروه و ۱۲۱ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 
 Ctrl + Y طبق JSON ریپو به Cmd + Shift + Z تبدیل می‌شود. در README خروجی Cmd + Shift + Y نوشته شده است. در Chrome کلیدهای Ctrl + T/W/N/F/L توسط Karabiner به Command تبدیل می‌شوند و تنظیمات متداخل منوی Chrome حذف شده‌اند. برای Win + L از قفل بومی macOS استفاده شده چون CGSession روی این مک وجود ندارد. برای حفظ میانبرهای شِل و ادیتورها، قواعد عمومی ویرایش در Terminal، Rider و VS Code مستثنا هستند.
 
@@ -2087,7 +2089,9 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.codex.f
 
 ### ۲۶. FinderShortcutMini و Karabiner
 
-نسخهٔ قدیمی FinderShortcut غیرفعال است. [FinderShortcutMini](Source/FinderShortcutMini/main.swift) با LaunchAgent جداگانه هنگام ورود به حساب اجرا می‌شود. در پروفایل Karabiner، Win + V به یک کلید داخلی F18 با چهار Modifier می‌رسد و Mini تاریخچهٔ Spotlight را باز می‌کند. Ctrl + V در برنامه‌ها برای Paste است. Mini برای Ctrl + Shift + Z قاعده‌ای ندارد. Ctrl + Y در Karabiner به Command + Shift + Z تبدیل می‌شود.
+گروه Chrome در بالای قواعد Karabiner فقط در com.google.Chrome فعال است. این گروه Ctrl + D را به فرمان بوکمارک و Ctrl + Shift + D را به بوکمارک همهٔ تب‌ها تبدیل می‌کند. برای بوکمارک، Karabiner به‌ترتیب F16 و F17 را به منوی Chrome می‌فرستد. Win + D همچنان دسکتاپ را نمایش می‌دهد. برای اعمال تنظیمات منو Chrome را دوباره باز کنید. فهرست کامل در بخش Chrome راهنماهای README.md و README.txt است. برای کلیک روی لینک از موس فعال در Karabiner استفاده کنید.
+
+نسخهٔ قدیمی FinderShortcut غیرفعال است. [FinderShortcutMini](Source/FinderShortcutMini/main.swift) با LaunchAgent جداگانه هنگام ورود به حساب اجرا می‌شود. در پروفایل Karabiner، Win + V با Caps Lock روشن یا خاموش به یک کلید داخلی F18 با چهار Modifier می‌رسد و Mini تاریخچهٔ Spotlight را باز می‌کند. Ctrl + V در برنامه‌ها برای Paste است. Mini برای Ctrl + Shift + Z قاعده‌ای ندارد. Ctrl + Y در Karabiner به Command + Shift + Z تبدیل می‌شود.
 
 Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + ←/→ تبدیل می‌شود و فقط برای حرکت کلمه‌به‌کلمه است. در Terminal اپل، Karabiner از Escape سپس B یا F برای حرکت در zsh استفاده می‌کند. Rider و VS Code میانبرهای خود را اجرا می‌کنند. Win Snap در WindowSwitcher مدیریت می‌شود. فقط Ctrl + Home و Ctrl + End در Mini به‌عنوان رویداد ویرایش علامت‌گذاری می‌شوند. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 

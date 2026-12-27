@@ -4,6 +4,10 @@
 <dict>
 	<key>NSUserKeyEquivalents</key>
 	<dict>
+		<key>Bookmark All Tabs…</key>
+		<string></string>
+		<key>Bookmark This Tab…</key>
+		<string></string>
 		<key>Downloads</key>
 		<string>^j</string>
 		<key>Force Reload This Page</key>

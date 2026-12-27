@@ -44,6 +44,7 @@ final class EditingShortcuts {
     private var source: CFRunLoopSource?
     private var retryTimer: Timer?
     private var remappedKeys = [CGKeyCode: RemappedKey]()
+    private let spotlight = SpotlightDismissal()
     private var copyingFolderLink = false
     private var zoomScrollPoints = 0.0
     private var reportedPending = false
@@ -82,6 +83,7 @@ final class EditingShortcuts {
                 guard let context else { return Unmanaged.passUnretained(event) }
                 let shortcuts = Unmanaged<EditingShortcuts>.fromOpaque(context).takeUnretainedValue()
                 if shortcuts.autoScroll.handle(type: type, event: event) { return nil }
+                if shortcuts.spotlight.handle(type: type, event: event) { return nil }
                 shortcuts.trackWritingDirection(type: type, event: event)
                 if type == .rightMouseDown || type == .rightMouseUp {
                     return shortcuts.handleTerminalClick(type: type, event: event) ? nil : Unmanaged.passUnretained(event)
