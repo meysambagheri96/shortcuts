@@ -115,6 +115,24 @@ F1–F12 act as standard function keys. Hold Fn for the keyboard’s system func
 | Win + Space | Open Spotlight |
 | Win + Shift + 5 | Open the native capture and recording toolbar |
 
+### Function keys
+
+Karabiner maps these unmodified keys. F10 and F11 keep their app-specific behavior in Rider, VS Code, VS Code Insiders, Xcode and Cursor.
+
+| Key | App | Action | Sent by Karabiner |
+| --- | --- | --- | --- |
+| F2 | Finder | Rename the selected item | Return |
+| F3 | Finder | Search files | Cmd + F |
+| F4 | Finder | Open Go to Folder to enter a path | Cmd + Shift + G |
+| F3 | Chrome, Safari | Find the next match | Cmd + G |
+| F5 | Safari | Reload the page | Cmd + R |
+| F6 | Chrome | Cycle focus through toolbars and dialogs | Cmd + Option + ↓ |
+| F10 | macOS | Focus the menu bar | Ctrl + F2 |
+| F11 | Supported apps | Toggle full screen | Ctrl + Cmd + F |
+| F12 | Chrome | Toggle Developer Tools | Cmd + Option + I |
+
+Chrome uses its menu shortcut for F5 and its built-in F7 for caret browsing. F1, F7, F8 and F9 remain app-specific.
+
 ### Finder
 
 | Shortcut | Action |
@@ -271,7 +289,7 @@ This setup was tested on macOS 26 on Apple silicon. WindowSwitcher requires macO
    cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
    ```
 
-   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the eight groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
+   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the nine groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
 6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the two entries from `Settings/vscode/terminal-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English.
 
 ### Verify and recover

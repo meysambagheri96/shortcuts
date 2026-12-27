@@ -109,6 +109,25 @@ macOS
 - Win + Space باز کردن Spotlight
 - Win + Shift + 5 باز کردن ابزار بومی عکس و ضبط صفحه
 
+کلیدهای عملکردی
+---------------
+
+Karabiner کلیدهای زیر را هنگام فشردن بدون کلید کمکی تبدیل می‌کند. در Rider، VS Code، VS Code Insiders، Xcode و Cursor، کلیدهای F10 و F11 در اختیار خود برنامه هستند.
+
+| کلید | برنامه | عملکرد | کلید ارسالی |
+| --- | --- | --- | --- |
+| F2 | Finder | تغییر نام مورد انتخاب‌شده | Return |
+| F3 | Finder | جست‌وجوی فایل | Win + F |
+| F4 | Finder | باز کردن Go to Folder برای وارد کردن مسیر | Win + Shift + G |
+| F3 | Chrome و Safari | رفتن به نتیجهٔ بعدی جست‌وجو | Win + G |
+| F5 | Safari | بارگذاری مجدد صفحه | Win + R |
+| F6 | Chrome | جابه‌جایی فوکوس بین نوار ابزار و پنجره‌های گفت‌وگو | Win + Alt + ↓ |
+| F10 | macOS | انتقال فوکوس به نوار منو | Ctrl + F2 |
+| F11 | برنامه‌های سازگار | ورود و خروج از تمام‌صفحه | Ctrl + Win + F |
+| F12 | Chrome | باز و بسته کردن ابزار توسعه | Win + Alt + I |
+
+کروم از میانبر منو برای F5 و از F7 برای حرکت با نشانگر متنی استفاده می‌کند. عملکرد F1، F7، F8 و F9 به برنامه بستگی دارد.
+
 Finder
 ------
 
@@ -268,7 +287,7 @@ python3 install.py --apply
 mkdir -p "$HOME/.config/karabiner/assets/complex_modifications"
 cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
 
-در Karabiner-Elements → Complex Modifications → Add predefined rule هر هشت گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
+در Karabiner-Elements → Complex Modifications → Add predefined rule هر نه گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
 
 ۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. دو گزینهٔ Settings/vscode/terminal-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
 
