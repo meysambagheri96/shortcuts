@@ -86,12 +86,14 @@ Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تب
 - Ctrl + Z / Y برای واگرد و بازانجام. بازانجام Cmd + Shift + Z را می‌فرستد.
 - Ctrl + T / W برای تب جدید و بستن
 - Ctrl + L برای رفتن به نوار آدرس در مرورگرهای پشتیبانی‌شده
-- Ctrl + ← / → برای حرکت بین کلمات، از جمله در Chrome، بدون جابه‌جایی در تاریخچهٔ مرورگر
+- Ctrl + ← / → برای حرکت به کلمهٔ قبلی یا بعدی در متن قابل ویرایش در سراسر macOS
 - Ctrl + Shift + ← / → برای انتخاب کلمه‌به‌کلمه
 - Shift + Home / End برای انتخاب تا ابتدا یا انتهای سطر
 - Ctrl + Shift + Home / End برای انتخاب تا ابتدا یا انتهای سند
 - Alt + F4 برای خروج عادی از برنامه با Cmd + Q
 - Win + L برای قفل صفحه با Ctrl + Cmd + Q
+
+در برنامه‌های عمومی، Karabiner برای Ctrl + ←/→ فرمان Option + ←/→ را می‌فرستد. Terminal از فرمان‌های شِل و Rider و VS Code از کی‌مپ خودشان استفاده می‌کنند.
 
 کلید فیزیکی Win + V از طریق ترکیب اختصاصی F18 به FinderShortcutMini می‌رسد. بنابراین Cmd + V تولیدشده با Ctrl + V برای Paste در دسترس است. Mini اجرای Ctrl + Shift + Z را به برنامه واگذار می‌کند.
 
@@ -103,7 +105,7 @@ macOS و Finder
 - Print Screen کپی کل صفحه
 - Win + Print Screen ذخیرهٔ کل صفحه در ~/Pictures/Screenshots
 - Ctrl + Shift + T در Finder باز کردن Terminal در پوشهٔ انتخابی با سرویس macOS
-- Alt + Win + C در Finder کپی مسیر فایل یا پوشه
+- Ctrl + Shift + L در Finder کپی نشانی پوشه‌های انتخاب‌شده با FinderShortcutMini
 - Win + Space باز کردن Spotlight
 - Win + Shift + 5 باز کردن ابزار بومی عکس و ضبط صفحه
 
