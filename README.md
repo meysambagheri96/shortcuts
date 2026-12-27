@@ -80,7 +80,7 @@ Home and End follow the current line, including Persian text. Web editors can ex
 
 [Karabiner rules](Settings/karabiner/shortcuts.json) · [Native macOS bindings](Settings/preferences/custom-native-hotkeys.plist)
 
-Karabiner translates the **physical Ctrl shortcut** into the corresponding macOS command. Command shortcuts remain available except for the overrides in this guide. The general mappings exclude terminals, Rider and VS Code so their own keymaps can handle those commands.
+The 25 Karabiner rules requiring Ctrl also accept Caps Lock. Karabiner translates the **physical Ctrl shortcut** into the corresponding macOS command. Command shortcuts remain available except for the overrides in this guide. The general mappings exclude terminals, Rider and VS Code so their own keymaps can handle those commands.
 
 | Press | Action |
 | --- | --- |
@@ -198,14 +198,47 @@ The [Windows keymap](Settings/vscode/keybindings.json) from VS Code 1.151.1 defi
 | `Ctrl + ←` | Move one word left |
 | `Ctrl + →` | Move one word right |
 | `F12` | Go to definition |
-| `Ctrl + Shift + B` | Run the build task |
-| `F5` | Start debugging or continue |
+| `Ctrl + Click` | Go to definition with a mouse or trackpad |
+| `Ctrl + Mouse wheel` | Zoom the editor text only |
+| `Ctrl + Shift + B` | Build .NET in macOS Terminal with the custom user task |
+| `F5` in a SQL editor | Run the selected text with MSSQL. **With no selection, F5 runs the entire script.** |
+| `F5` outside SQL | Start debugging or continue a paused session |
 | `Shift + F5` | Stop debugging |
 | `F9` | Toggle a breakpoint |
 | ``Ctrl + ` `` | Toggle the integrated terminal |
 | ``Ctrl + Shift + ` `` | Create a terminal |
 | `Ctrl + V` | Paste in the integrated terminal |
 | `Ctrl + Shift + C` | Copy the terminal selection |
+
+#### VS Code setup on this Mac
+
+The following settings are local additions to the portable keymap. Merge them into your user settings with C# Dev Kit, C# and MSSQL installed.
+
+```json
+{
+  "editor.multiCursorModifier": "alt",
+  "editor.mouseWheelZoom": true,
+  "dotnet.automaticallySyncWithActiveItem": true,
+  "csharp.debug.console": "externalTerminal",
+  "terminal.external.osxExec": "Terminal.app"
+}
+```
+
+Solution Explorer follows the active file in the loaded solution. For Ctrl + Click, enable **Modify events** for the mouse and trackpad in Karabiner. In VS Code only (bundle ID `com.microsoft.VSCode`), map Control + button1 to Command + button1. Alt + Click adds a cursor.
+
+Append this entry after the debug bindings in `keybindings.json` so SQL takes precedence only while its editor has focus.
+
+```json
+{
+  "key": "f5",
+  "command": "mssql.runQuery",
+  "when": "editorTextFocus && editorLangId == 'sql' && !notebookEditorFocused"
+}
+```
+
+The local user task `Build .NET in macOS Terminal` uses `dotnet-terminal-build.sh` in the VS Code User directory. It builds a single root solution or, if none exists, a single root project. It reports errors to Problems. The task and script are local files. Project-specific build and prelaunch tasks can still use the integrated terminal.
+
+For automatic .NET console debugging, F5 uses the external terminal setting. For an explicit `coreclr` launch, set `"console": "externalTerminal"` in the launch configuration. Check this separately for web projects.
 
 ### JetBrains Rider
 

@@ -77,7 +77,7 @@ Home و End از سطر فعلی، از جمله سطر فارسی، پیروی 
 
 قواعد Karabiner در Settings/karabiner/shortcuts.json و میانبرهای بومی در Settings/preferences/custom-native-hotkeys.plist هستند.
 
-Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تبدیل می‌کند. میانبرهای معمول Command به‌جز موارد مشخص‌شده همچنان کار می‌کنند. قواعد عمومی برای ترمینال‌ها، Rider و VS Code استثنا دارند تا کی‌مپ خودشان عمل کند.
+۲۵ قاعدهٔ Karabiner که به Ctrl نیاز دارند با Caps Lock روشن هم فعال می‌شوند. Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تبدیل می‌کند. میانبرهای معمول Command به‌جز موارد مشخص‌شده همچنان کار می‌کنند. قواعد عمومی برای ترمینال‌ها، Rider و VS Code استثنا دارند تا کی‌مپ خودشان عمل کند.
 
 - Ctrl + A / C / X / V برای انتخاب همه، کپی، برش و چسباندن
 - Ctrl + B / I برای ضخیم و ایتالیک کردن
@@ -199,14 +199,43 @@ Visual Studio Code
 | Ctrl + ← | حرکت یک کلمه به چپ |
 | Ctrl + → | حرکت یک کلمه به راست |
 | F12 | رفتن به تعریف |
-| Ctrl + Shift + B | اجرای تسک بیلد |
-| F5 | شروع یا ادامهٔ دیباگ |
+| Ctrl + کلیک | رفتن به تعریف با موس یا ترک‌پد |
+| Ctrl + چرخ موس | تغییر اندازهٔ متن ادیتور |
+| Ctrl + Shift + B | بیلد ‎.NET‎ در Terminal مک با تسک سفارشی کاربر |
+| F5 در ادیتور SQL | اجرای متن انتخاب‌شده با MSSQL. اگر چیزی انتخاب نشده باشد، کل اسکریپت اجرا می‌شود. |
+| F5 خارج از SQL | شروع یا ادامهٔ دیباگ |
 | Shift + F5 | پایان دیباگ |
 | F9 | فعال یا غیرفعال کردن نقطهٔ توقف |
 | Ctrl + ` | نمایش یا مخفی کردن ترمینال داخلی |
 | Ctrl + Shift + ` | ساخت ترمینال جدید |
 | Ctrl + V | چسباندن در ترمینال داخلی |
 | Ctrl + Shift + C | کپی متن انتخاب‌شده در ترمینال داخلی |
+
+تنظیمات محلی VS Code
+
+با نصب C# و C# Dev Kit و MSSQL، این گزینه‌ها را در settings.json کاربر ادغام کنید.
+
+{
+  "editor.multiCursorModifier": "alt",
+  "editor.mouseWheelZoom": true,
+  "dotnet.automaticallySyncWithActiveItem": true,
+  "csharp.debug.console": "externalTerminal",
+  "terminal.external.osxExec": "Terminal.app"
+}
+
+Solution Explorer فایل فعال در سولوشن باز را دنبال می‌کند. در Karabiner گزینهٔ Modify events را برای موس و ترک‌پد فعال کنید. فقط در VS Code با شناسهٔ com.microsoft.VSCode، ترکیب Control + button1 را به Command + button1 تبدیل کنید. با Alt + کلیک نشانگر دیگری اضافه می‌شود.
+
+برای اولویت اجرای SQL هنگام تمرکز روی ادیتور آن، این ورودی را بعد از میانبرهای دیباگ در keybindings.json اضافه کنید.
+
+{
+  "key": "f5",
+  "command": "mssql.runQuery",
+  "when": "editorTextFocus && editorLangId == 'sql' && !notebookEditorFocused"
+}
+
+تسک کاربری Build .NET in macOS Terminal از اسکریپت dotnet-terminal-build.sh در پوشهٔ User برنامه استفاده می‌کند. اگر در ریشه یک سولوشن باشد آن را بیلد می‌کند و در نبود سولوشن، یک پروژهٔ تکی را بیلد می‌کند. خطاها در Problems نمایش داده می‌شوند. تسک و اسکریپت محلی هستند. تسک‌های اختصاصی پروژه و بیلد پیش از دیباگ ممکن است همچنان از ترمینال داخلی استفاده کنند.
+
+برای دیباگ خودکار پروژه‌های کنسولی ‎.NET‎، کلید F5 از تنظیم ترمینال خارجی استفاده می‌کند. در پیکربندی صریح coreclr، گزینهٔ "console": "externalTerminal" را در تنظیم اجرای پروژه قرار دهید. برای پروژه‌های وب این مورد را جداگانه بررسی کنید.
 
 JetBrains Rider
 ---------------
