@@ -77,6 +77,8 @@ Direction controls depend on editor support. TextEdit supports them, while Chrom
 
 ## Keyboard overrides
 
+[Configuration notes for maintainers](Settings/README.md) explain the rule order, app exceptions and dependencies between tools.
+
 [Karabiner rules](Settings/karabiner/shortcuts.json) · [Native macOS bindings](Settings/preferences/custom-native-hotkeys.plist)
 
 The Karabiner rules requiring Ctrl also accept Caps Lock. Karabiner translates the **physical Ctrl shortcut** into the corresponding macOS command. Command shortcuts remain available except for the overrides in this guide. The general mappings exclude terminals, Rider and VS Code so their own keymaps can handle those commands.
@@ -177,6 +179,7 @@ Karabiner applies the Chrome-only group first. It maps physical Ctrl shortcuts t
 | `Ctrl + Shift + N` | Open an Incognito window |
 | `Ctrl + Shift + T` | Reopen the last closed tab or window |
 | `Ctrl + mouse wheel` | Zoom in or out |
+| `Alt + ← / →` | Previous / next page in the current tab (Cmd + [ / ]) |
 | `Ctrl + ← / →` | Move by word in editable text |
 | `Ctrl + Tab` | Next tab |
 | `Ctrl + Shift + Tab` | Previous tab |
@@ -344,7 +347,7 @@ This setup was tested on macOS 26 on Apple silicon. WindowSwitcher requires macO
    python3 install.py --apply
    ```
 
-   The installer backs up destination files and preferences under `Backups/before-*`, installs WindowSwitcher and FinderShortcutMini, registers both LaunchAgents and applies native macOS, Chrome and available Rider settings. If several Rider profiles exist, pass `--rider` with the full path of the intended profile. The original FinderShortcut is retained for recovery and should stay disabled.
+   The installer backs up destination files and preferences under `Backups/YYYY-MM-DD_HH-MM-SS`, installs WindowSwitcher and FinderShortcutMini, registers both LaunchAgents and applies native macOS, Chrome and available Rider settings. If several Rider profiles exist, pass `--rider` with the full path of the intended profile. The original FinderShortcut is retained for recovery and should stay disabled.
 
 4. In **System Settings → Privacy & Security**, grant both helpers **Accessibility** and **Screen & System Audio Recording**. Allow Finder automation for Mini if prompted. Reopen the helpers if macOS asks. They start automatically at login. If a rebuilt version loses access, remove its old entry and add the installed copy again.
 5. **Install the Karabiner rules separately.** Back up `~/.config/karabiner/karabiner.json`. Copy the portable rules into Karabiner’s import directory.
@@ -372,4 +375,4 @@ done
 osascript -e 'tell application id "com.local.codex.window-switcher" to quit'
 ```
 
-Restore the affected preferences and editor files from your own backups. The [archive](Backups/Mac-Shortcuts-Backup.zip) contains historical versions for the original Mac. The [Persian technical guide](Mac-Shortcuts.md) includes implementation notes and earlier configurations. [Transfer prompt](PROMPT.md) is available for an assistant-guided setup.
+Local snapshots use `Backups/YYYY-MM-DD_HH-MM-SS` in Mac local time. Each snapshot has a README.txt describing the change. A second snapshot within the same second adds a microsecond suffix. Restore the affected preferences and editor files from your own backups. The [archive](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) contains historical versions for the original Mac. The [Persian technical guide](Mac-Shortcuts.md) includes implementation notes and earlier configurations. [Transfer prompt](PROMPT.md) is available for an assistant-guided setup.

@@ -1,9 +1,17 @@
+// Active FinderShortcutMini component, started by the per-user LaunchAgent.
+// Implement the Windows-style minimize/restore gesture on an ordinary Dock application icon. Only a window
+// minimized by this helper is eligible for the matching restore. macOS still owns launching, menus and
+// dragging. The helper does not maximize or resize the window.
+
 import AppKit
 import ApplicationServices
 
 /// Adds a minimize/restore toggle to ordinary application-icon clicks in Dock.
 /// Dock still receives every mouse event and handles launching, dragging and menus.
 final class DockClickToggle {
+    // Capture the target process, exact AX window, desired operation, position and timestamp at
+    // mouse-down. Dock can change focus by mouse-up, so looking up the target only at release could
+    // minimize the wrong window.
     private struct Click {
         let application: NSRunningApplication
         let window: AXUIElement
@@ -19,10 +27,14 @@ final class DockClickToggle {
     private var source: CFRunLoopSource?
     private var retryTimer: Timer?
 
+    // Share the same AppSwitchWindowRestorer used by the entry point. Its pending reopen must be cancelled
+    // when this gesture deliberately minimizes a window.
     init(restorer: AppSwitchWindowRestorer) {
         self.restorer = restorer
     }
 
+    // Try installation immediately and retry every three seconds if access is not ready. The retry timer
+    // is only needed until the first successful tap installation.
     func start() {
         installIfPossible()
         if tap == nil {
@@ -34,6 +46,9 @@ final class DockClickToggle {
         }
     }
 
+    // Use a listen-only session tap for left-button down and up. The original event always continues to
+    // Dock. Keep the port and run-loop source alive and install them in common modes so tracking continues
+    // during menu and mouse interactions. Cancel retries after installation.
     private func installIfPossible() {
         guard tap == nil else { return }
         let mask = (CGEventMask(1) << CGEventType.leftMouseDown.rawValue) |
@@ -59,6 +74,13 @@ final class DockClickToggle {
         FileHandle.standardError.write(Data("Dock click minimize/restore enabled.\n".utf8))
     }
 
+    // On mouse-down, require an unmodified single click on a running application's Dock item. Prefer a
+    // remembered window only while it is still minimized; otherwise require the clicked app to be
+    // frontmost and its standard window to be visible. Discard stale records.
+    // On mouse-up, require the same target, less than ten points of movement and less than 700 ms elapsed.
+    // This rejects drags and held clicks. Defer the action for 100 ms when minimizing or 300 ms when
+    // restoring so Dock can finish its own response. A disabled tap clears any incomplete gesture before
+    // re-enabling itself.
     private func handle(_ type: CGEventType, event: CGEvent) {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             mouseDown = nil
@@ -102,6 +124,12 @@ final class DockClickToggle {
         }
     }
 
+    // After Dock has handled the click, verify that the application is still alive and frontmost. When
+    // restoring, use AXMinimized and AXRaise only if Dock has not already restored the saved window. Do
+    // not write its frame.
+    // When minimizing, cancel the pending app reopen and press the native yellow button to retain the Dock
+    // animation. Fall back to AXMinimized if the button is unavailable. Record the window only after a
+    // successful operation.
     private func finish(_ click: Click) {
         let pid = click.application.processIdentifier
         guard !click.application.isTerminated,
@@ -127,6 +155,9 @@ final class DockClickToggle {
         }
     }
 
+    // Hit-test the Dock process at the screen coordinate. Accept only AXApplicationDockItem elements with
+    // a bundle URL, then match the running app by bundle ID and resolved URL. The path check distinguishes
+    // different copies of an app; folders, Trash and unopened apps are ignored.
     private func dockApplication(at location: CGPoint) -> NSRunningApplication? {
         guard let dock = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.dock").first else { return nil }
         let dockElement = AXUIElementCreateApplication(dock.processIdentifier)
@@ -142,6 +173,9 @@ final class DockClickToggle {
         }
     }
 
+    // Prefer the focused window and fall back to the main one for apps that do not expose focus. Check
+    // AXStandardWindow so a sheet, palette or menu is not mistaken for a document window. Bound
+    // Accessibility calls to avoid stalling mouse handling.
     private func focusedWindow(of pid: pid_t) -> AXUIElement? {
         let application = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(application, 0.15)
@@ -151,21 +185,30 @@ final class DockClickToggle {
         return window
     }
 
+    // Read the current AXMinimized value rather than trusting cached state. A nil result means the window
+    // is unavailable or the app does not expose the attribute, and must not be interpreted as a visible
+    // window.
     private func minimized(_ window: AXUIElement) -> Bool? {
         (attribute(window, kAXMinimizedAttribute as String) as? NSNumber)?.boolValue
     }
 
+    // Check the Core Foundation type ID before casting to AXUIElement. An attribute with a different value
+    // type cannot safely be used as a window or button reference.
     private func elementAttribute(_ element: AXUIElement, _ name: String) -> AXUIElement? {
         guard let value = attribute(element, name), CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
         return value as! AXUIElement
     }
 
+    // Read the requested AX attribute and return nil on any API failure. The caller decides whether to use
+    // a fallback or abandon the gesture.
     private func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else { return nil }
         return value
     }
 
+    // Invalidate the retry timer and event tap, detach the run-loop source and discard any remembered
+    // windows or incomplete clicks. No window is restored merely because the service exits.
     func stop() {
         retryTimer?.invalidate()
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }

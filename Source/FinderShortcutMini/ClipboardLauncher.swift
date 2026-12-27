@@ -1,3 +1,8 @@
+// Active FinderShortcutMini component, started by the per-user LaunchAgent.
+// Open the macOS Spotlight Clipboard History panel for Win + V. Spotlight owns the history and its UI.
+// This helper does not read or store clipboard entries. The current Mini receives an internal F18 chord
+// from Karabiner; the legacy service intercepts Command + V in its editing tap.
+
 import AppKit
 import Carbon
 import CoreGraphics
@@ -7,6 +12,9 @@ final class ClipboardLauncher {
     private var opening = false
     private var requestedConsent = false
 
+    // Ask macOS for event-posting access once per process. A successful preflight avoids an unnecessary
+    // prompt. Record the result on stderr for the LaunchAgent log. A denied request is not retried on
+    // every keystroke; after the user grants access, open() checks the current state again.
     func requestConsent() {
         guard !requestedConsent else { return }
         requestedConsent = true
@@ -16,6 +24,12 @@ final class ClipboardLauncher {
         FileHandle.standardError.write(Data((status + "\n").utf8))
     }
 
+    // Ignore overlapping activations and check permission before generating any input. Send Cmd + Space
+    // through the HID event stream to open ordinary Spotlight rather than the Apps grid. Wait 180 ms for
+    // the process to receive focus, then address Cmd + 4 to Spotlight alone.
+    // The additional 200 ms debounce prevents a second Win + V from toggling Spotlight while its view is
+    // changing. If the event pair cannot be created, release the guard immediately. The delays are
+    // heuristics, not confirmation that Clipboard History is enabled.
     func open() {
         guard !opening else { return }
         guard CGPreflightPostEventAccess() else {
@@ -49,12 +63,19 @@ final class ClipboardLauncher {
         }
     }
 
+    // Send the Cmd + 4 down/up pair to the supplied Spotlight PID. Broadcasting this chord can select tab
+    // four in the previously active browser. If the process is missing or event allocation fails, leave
+    // the current app untouched.
     private func selectClipboard(in pid: pid_t) {
         guard let (down, up) = commandEvents(for: CGKeyCode(kVK_ANSI_4)) else { return }
         down.postToPid(pid)
         up.postToPid(pid)
     }
 
+    // Use a private event source so physically held modifiers do not become part of the synthesized
+    // shortcut. Both events carry Command. Supply the ASCII digit explicitly for the 4 key so a Persian
+    // input source does not turn the shortcut into a different character. Return nil if either event is
+    // unavailable.
     private func commandEvents(for key: CGKeyCode) -> (CGEvent, CGEvent)? {
         let source = CGEventSource(stateID: .privateState)
         guard let down = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: true),
@@ -70,6 +91,8 @@ final class ClipboardLauncher {
         return (down, up)
     }
 
+    // Release the in-progress guard on the main queue. This marks the end of the launch attempt, not a
+    // successful read of the Clipboard view.
     private func finish() {
         opening = false
     }

@@ -1,0 +1,3 @@
+# Local snapshots can contain machine-specific settings and private data.
+/Backups/20*/
+!/Backups/2026-12-27_16-04-20/

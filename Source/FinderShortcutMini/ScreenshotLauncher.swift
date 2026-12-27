@@ -1,3 +1,8 @@
+// Active FinderShortcutMini component, started by the per-user LaunchAgent.
+// Handle Win + Shift + 3 as one operation: select a region, save the PNG in Pictures/Screenshots, copy the
+// image and offer an editing preview. Win + 3 and Print Screen use separate macOS settings. Screen
+// Recording permission is required for the capture.
+
 import AppKit
 import Carbon
 import CoreGraphics
@@ -14,15 +19,23 @@ final class ScreenshotLauncher: NSObject {
     private var previewTimer: Timer?
     private var previewURL: URL?
 
+    // Reuse the entry point's Carbon signature and event target so the screenshot command is dispatched by
+    // the existing hotkey handler. The distinct event ID prevents collisions with Win + E and clipboard
+    // history.
     init(signature: OSType, target: EventTargetRef) {
         self.signature = signature
         self.target = target
     }
 
+    // Write status and failure messages to stderr for the LaunchAgent log. Do not include image data or
+    // pasteboard contents.
     private func log(_ message: String) {
         FileHandle.standardError.write(Data((message + "\n").utf8))
     }
 
+    // Register Command + Shift + 3 as an exclusive Carbon hotkey. Return the OSStatus so the entry point
+    // can report conflicts without preventing the other shortcuts from starting. Keep the returned
+    // reference for unregister().
     @discardableResult
     func register() -> OSStatus {
         RegisterEventHotKey(
@@ -32,6 +45,12 @@ final class ScreenshotLauncher: NSObject {
         )
     }
 
+    // Reject a second invocation while the interactive selection is running. Remove the old preview and
+    // create Pictures/Screenshots under the current account. Use a stable timestamp and a numeric suffix
+    // if another file already has that name.
+    // Run Apple's screencapture with interactive selection and PNG output. The completion callback returns
+    // to the main queue because preview state and AppKit must be updated there. A launch failure clears
+    // the process reference so a later try can succeed.
     func capture() {
         guard captureProcess == nil else { return }
         hidePreview()
@@ -73,6 +92,10 @@ final class ScreenshotLauncher: NSObject {
         }
     }
 
+    // Clear the running-process guard, then require a successful exit and a readable, valid image before
+    // modifying the pasteboard. Cancellation or missing capture permission must leave the previous
+    // clipboard intact. Publish PNG and, where available, TIFF for apps that expect that format. Only then
+    // show the preview.
     private func didCapture(_ url: URL, status: Int32) {
         captureProcess = nil
         guard status == 0, let data = try? Data(contentsOf: url),
@@ -89,6 +112,10 @@ final class ScreenshotLauncher: NSObject {
         showPreview(image, url: url)
     }
 
+    // Select the display under the pointer and use its visible frame to avoid the menu bar and Dock. The
+    // nonactivating panel stays above the current app without taking its keyboard focus. Retain the file
+    // URL until the user clicks the thumbnail or the seven-second timer expires. The image is already on
+    // disk and in the clipboard.
     private func showPreview(_ image: NSImage, url: URL) {
         hidePreview()
         let screen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main
@@ -138,6 +165,8 @@ final class ScreenshotLauncher: NSObject {
         RunLoop.main.add(timer, forMode: .common)
     }
 
+    // Capture the saved URL before hiding the panel because hidePreview clears it. Open that file in
+    // Apple's Preview app for editing. This works even if the user has since copied something else.
     @objc private func openPreview() {
         guard let url = previewURL else { return }
         hidePreview()
@@ -147,6 +176,8 @@ final class ScreenshotLauncher: NSObject {
         NSWorkspace.shared.open([url], withApplicationAt: preview, configuration: configuration)
     }
 
+    // Invalidate the old timer, order the panel out and release the URL. This prevents a timer from a
+    // previous screenshot from dismissing a newer preview.
     private func hidePreview() {
         previewTimer?.invalidate()
         previewTimer = nil
@@ -155,6 +186,8 @@ final class ScreenshotLauncher: NSObject {
         previewURL = nil
     }
 
+    // Dismiss the preview, terminate any pending capture and unregister the Carbon reference. This
+    // releases the shortcut when the helper exits or is replaced.
     func unregister() {
         hidePreview()
         captureProcess?.terminate()

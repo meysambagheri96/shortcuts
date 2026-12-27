@@ -176,6 +176,7 @@ Google Chrome
 | Ctrl + Shift + N | باز کردن پنجرهٔ ناشناس |
 | Ctrl + Shift + T | باز کردن آخرین تب یا پنجرهٔ بسته‌شده |
 | Ctrl + چرخ موس | بزرگ‌نمایی یا کوچک‌نمایی |
+| Alt + ← / → | صفحهٔ قبلی یا بعدی در همان تب با Cmd + [ و Cmd + ] |
 | Ctrl + ← / → | حرکت کلمه‌به‌کلمه در متن قابل ویرایش |
 | Ctrl + Tab | تب بعدی |
 | Ctrl + Shift + Tab | تب قبلی |
@@ -337,7 +338,7 @@ python3 install.py
 
 python3 install.py --apply
 
-اسکریپت از فایل‌ها و تنظیمات مقصد در Backups/before-* بکاپ می‌گیرد، WindowSwitcher و FinderShortcutMini را نصب و هر دو LaunchAgent را ثبت می‌کند. تنظیمات بومی macOS، Chrome و پروفایل موجود Rider را هم اعمال می‌کند. اگر چند پروفایل Rider دارید، مسیر کامل پروفایل موردنظر را با --rider مشخص کنید. FinderShortcut قدیمی برای بازیابی نگهداری می‌شود و باید غیرفعال بماند.
+اسکریپت از فایل‌ها و تنظیمات مقصد در Backups/YYYY-MM-DD_HH-MM-SS بکاپ می‌گیرد، WindowSwitcher و FinderShortcutMini را نصب و هر دو LaunchAgent را ثبت می‌کند. تنظیمات بومی macOS، Chrome و پروفایل موجود Rider را هم اعمال می‌کند. اگر چند پروفایل Rider دارید، مسیر کامل پروفایل موردنظر را با --rider مشخص کنید. FinderShortcut قدیمی برای بازیابی نگهداری می‌شود و باید غیرفعال بماند.
 
 ۴. در System Settings → Privacy & Security برای هر دو برنامه مجوزهای Accessibility و Screen & System Audio Recording را فعال کنید. در صورت درخواست، دسترسی Automation به Finder را برای Mini بدهید. اگر مک خواست برنامه‌ها را دوباره اجرا کنید. هر دو هنگام ورود به حساب خودکار اجرا می‌شوند. اگر نسخهٔ تازه مجوز را از دست داد، ورودی قدیمی را حذف و فایل نصب‌شده را دوباره اضافه کنید.
 
@@ -364,4 +365,4 @@ for job in finder-shortcut-mini window-switcher; do
 done
 osascript -e 'tell application id "com.local.codex.window-switcher" to quit'
 
-تنظیمات و فایل‌های ویرایشگر را از بکاپ‌های خودتان بازیابی کنید. Backups/Mac-Shortcuts-Backup.zip نسخه‌های قبلی مک مبدأ را دارد. Mac-Shortcuts.md راهنمای فنی فارسی و تاریخچهٔ تنظیمات است. برای نصب با کمک ایجنت از PROMPT.md استفاده کنید.
+بکاپ‌های محلی در Backups/YYYY-MM-DD_HH-MM-SS به وقت محلی مک مرتب می‌شوند. README.txt هر پوشه تغییر مربوط را توضیح می‌دهد. اگر دو بکاپ در یک ثانیه ایجاد شوند، به نام دوم میکروثانیه اضافه می‌شود. راهنمای نگهداری قواعد در Settings/README.md است. تنظیمات و فایل‌های ویرایشگر را از بکاپ‌های خودتان بازیابی کنید. Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip نسخه‌های قبلی مک مبدأ را دارد. Mac-Shortcuts.md راهنمای فنی فارسی و تاریخچهٔ تنظیمات است. برای نصب با کمک ایجنت از PROMPT.md استفاده کنید.

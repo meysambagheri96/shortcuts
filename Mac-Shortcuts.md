@@ -113,6 +113,7 @@
 | `Ctrl + Shift + R` یا `Shift + F5` | بارگذاری بدون کش |
 | `Ctrl + F` | جست‌وجو در صفحه (Override) |
 | `Ctrl + L` | انتقال فوکوس به نوار آدرس (Override) |
+| `Alt + ←/→` | صفحهٔ قبلی یا بعدی در همان تب با Cmd + [ و Cmd + ] |
 | `Ctrl + ←` | حرکت به کلمهٔ قبلی |
 | `Ctrl + →` | حرکت به کلمهٔ بعدی |
 | `Win + ←/→` | عملکرد Back/Forward غیرفعال در Chrome خارج از فیلد متن |
@@ -136,7 +137,7 @@
 
 ## بکاپ میانبرهای سفارشی
 
-[بکاپ جامع تمام میانبرهای فعلی و راهنمای بازیابی](Backups/Mac-Shortcuts-Backup.zip)
+[بکاپ جامع تمام میانبرهای فعلی و راهنمای بازیابی](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip)
 
 این فایل شامل تنظیمات فعلی macOS، Chrome و Rider، سرویس‌های FinderShortcut و WindowSwitcher با سورس و نسخهٔ اجرایی، مستندات و اطلاعات لازم برای بازگرداندن تنظیمات پیشین است.
 
@@ -237,7 +238,7 @@ mkdir -p "$install_dir" "$HOME/Library/LaunchAgents"
 install -m 755 "$build_dir/FinderShortcut" "$install_dir/FinderShortcut"
 ```
 
-فایل `~/Library/LaunchAgents/com.local.codex.finder-shortcut.plist` را با مقادیر زیر بسازید. مسیرهای `ProgramArguments` و `StandardErrorPath` را به‌صورت مطلق با Home کاربر مقصد جایگزین کنید. نمونهٔ plist نصب‌شده در پوشهٔ `finder-helper` در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارد.
+فایل `~/Library/LaunchAgents/com.local.codex.finder-shortcut.plist` را با مقادیر زیر بسازید. مسیرهای `ProgramArguments` و `StandardErrorPath` را به‌صورت مطلق با Home کاربر مقصد جایگزین کنید. نمونهٔ plist نصب‌شده در پوشهٔ `finder-helper` در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) قرار دارد.
 
 | کلید | مقدار |
 |---|---|
@@ -1791,7 +1792,7 @@ launchctl bootout "gui/$(id -u)/com.local.codex.finder-shortcut"
 
 برای میانبرهای بومی، کلیدهای `28`، `29`، `30`، `31`، `36`، `79`، `80`، `81`، `82` و `160` در دامنهٔ `com.apple.symbolichotkeys`، ورودی Terminal در دامنهٔ `pbs` و فقط Menu Titleهای تغییرکرده در `com.google.Chrome` باید با بکاپ دستگاه مقصد ریورت شوند. پس از ریورت، تنظیمات را Refresh و برنامه‌های مرتبط را در صورت نیاز بازراه‌اندازی کنید. لغو دستی Accessibility سرویس از System Settings نیز ممکن است.
 
-[بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) شامل پوشهٔ `original-defaults`، اسکریپت بازیابی قبلی و راهنمای تکمیلی برای تنظیمات جدید است. اجرای `Restore-macOS-shortcuts.command --check` فقط اقدامات مربوط به اسکریپت قبلی را نمایش می‌دهد. برای بازگرداندن همهٔ تغییرات، راهنمای `README.md` و اطلاعات تکمیلی همان پوشه را بخوانید.
+[بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) شامل پوشهٔ `original-defaults`، اسکریپت بازیابی قبلی و راهنمای تکمیلی برای تنظیمات جدید است. اجرای `Restore-macOS-shortcuts.command --check` فقط اقدامات مربوط به اسکریپت قبلی را نمایش می‌دهد. برای بازگرداندن همهٔ تغییرات، راهنمای `README.md` و اطلاعات تکمیلی همان پوشه را بخوانید.
 
 
 ### ۷. جابه‌جایی تک‌تک پنجره‌ها با Alt + Tab و WindowSwitcher
@@ -1817,7 +1818,7 @@ launchctl bootout "gui/$(id -u)/com.local.codex.finder-shortcut"
 
 در آغاز Alt + Tab، پنجرهٔ فعال در ابتدای فهرست قرار می‌گیرد و پنجره‌های مشاهده‌شده بر حسب آخرین بازدید مرتب می‌شوند. تا پایان انتخاب، ترتیب ثابت است. پنجره‌های بازدیدنشده از زمان اجرای سرویس بر اساس ترتیب پنجره‌های macOS نمایش داده می‌شوند. پس از انتخاب موفق، پنجرهٔ انتخاب‌شده به صدر فهرست بازدیدها منتقل می‌شود. در نتیجه یک Alt + Tab معمولاً به آخرین پنجرهٔ مشاهده‌شده برمی‌گردد؛ کلیک چپ و کلیک وسط همچنان رفتار قبلی را دارند.
 
-نسخهٔ فعلی WindowSwitcher و سورس آن در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) ذخیره شده‌اند.
+نسخهٔ فعلی WindowSwitcher و سورس آن در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) ذخیره شده‌اند.
 
 **بستن فوری پنل هنگام رها کردن Alt**
 
@@ -1855,7 +1856,7 @@ tail "$switcher_dir/registration.log"
 - به‌جز Ctrl + V در Terminal اپل، در ترمینال‌های مستقل (Terminal، iTerm2، Warp، Ghostty، Kitty و Alacritty) میانبرهای اصلی Ctrl حفظ می‌شوند. در ترمینال داخلی IDEهای دیگر، نگاشت سراسری ممکن است ورودی استاندارد ترمینال را تغییر دهد.
 - هر دو مجوز قبلی و جدید با وضعیت گزارش‌شده در `registration.log` بررسی می‌شوند. پیام `Editing shortcuts enabled: Ctrl+A/C/X/V/S/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).` نشانهٔ نصب Event Tap است. در صورت تغییر فایل اجرایی ad-hoc-signed، Accessibility قدیمی ممکن است نامعتبر شود. ورودی `FinderShortcut` را در Privacy & Security → Accessibility حذف و فایل اجرایی دقیق `~/Library/Application Support/Codex/FinderShortcut/FinderShortcut` را مجدداً اضافه کنید. اگر Event Tap پس از اعطای Accessibility فعال نشود، درخواست Input Monitoring بررسی می‌شود.
 - این قابلیت با همان LaunchAgent موجود اجرا می‌شود. WindowSwitcher جداگانه است. تغییر میانبرهای بومی Spaces برای کلیدهای جهت در بخش ۹ ثبت شده است.
-- نسخهٔ فعلی FinderShortcut، سورس و LaunchAgent در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند.
+- نسخهٔ فعلی FinderShortcut، سورس و LaunchAgent در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) قرار دارند.
 
 
 ### ۹. حرکت بین کلمات با Ctrl و جابه‌جایی Spaces با Ctrl + Win
@@ -1875,7 +1876,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dic
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 ```
 
-پس از کامپایل و جایگزینی FinderShortcut طبق بخش ۲، سرویس را بارگذاری کنید و Accessibility را دوباره ثبت کنید. اگر مجوز ارسال رویداد برای Win + V هنوز در لاگ Pending است، پس از اعطای مجوز سرویس را مجدداً راه‌اندازی کنید. تنظیمات فعلی و مقادیر اولیهٔ IDهای Spaces در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند.
+پس از کامپایل و جایگزینی FinderShortcut طبق بخش ۲، سرویس را بارگذاری کنید و Accessibility را دوباره ثبت کنید. اگر مجوز ارسال رویداد برای Win + V هنوز در لاگ Pending است، پس از اعطای مجوز سرویس را مجدداً راه‌اندازی کنید. تنظیمات فعلی و مقادیر اولیهٔ IDهای Spaces در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) قرار دارند.
 
 
 #### انتخاب کلمه‌به‌کلمه با Ctrl + Shift + ←/→
@@ -1888,7 +1889,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 '<dic
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 ```
 
-مقادیر فعلی و اولیهٔ IDهای 80 و 82 نیز در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) موجودند.
+مقادیر فعلی و اولیهٔ IDهای 80 و 82 نیز در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) موجودند.
 
 
 #### حذف کلمهٔ قبلی با Ctrl + Backspace
@@ -1948,7 +1949,9 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 در نسخهٔ قدیمی FinderShortcut، جهت سطر در EditingShortcuts.swift تشخیص داده می‌شد. برای روش فعلی Karabiner و WindowSwitcher به بخش ۲۸ مراجعه کنید.
 
-### ۱۲. Back و Forward در Chrome با Ctrl + ←/→
+### ۱۲. تاریخچهٔ مرور در Chrome
+
+در نسخهٔ فعلی، Karabiner فقط در Chrome ترکیب Alt + ← را به Cmd + [ و Alt + → را به Cmd + ] تبدیل می‌کند. Ctrl + جهت برای حرکت بین کلمات و Win + جهت برای تغییر اندازهٔ پنجره است. توضیح زیر مربوط به نسخهٔ قدیمی FinderShortcut است.
 
 وقتی برنامهٔ فعال Chrome باشد و فوکوس خارج از فیلد قابل ویرایش متن باشد، Ctrl + ← و Ctrl + → به Command + Left/Right تبدیل می‌شوند تا Back و Forward بومی مرورگر اجرا شود. هنگام ویرایش متن، همین ترکیب‌ها همچنان به Option + Left/Right تبدیل می‌شوند تا مکان‌نما کلمه‌به‌کلمه حرکت کند. Ctrl + Shift + جهت برای انتخاب کلمه‌به‌کلمه حفظ شده است. در برنامه‌های دیگر رفتار قبلی ادامه دارد. عملکرد Back و Forward با Ctrl + جهت در Chrome به تأیید کاربر رسید. سپس ترکیب اصلی Win + Left/Right برای تاریخچهٔ مرورگر در خارج از فیلدهای متنی غیرفعال شد؛ رویداد فشار و رها کردن این کلیدها فقط در این حالت مصرف می‌شود. در متن و سایر برنامه‌ها رفتار بومی Win + جهت حفظ می‌شود. غیرفعال شدن Win + جهت برای تاریخچه و عملکرد Ctrl + جهت توسط کاربر تأیید شد.
 
@@ -1957,7 +1960,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 `DockClickToggle.swift` به سرویس `FinderShortcut` اضافه شد. یک Event Tap از نوع listen-only، رویدادهای کلیک چپ بدون Modifier را مشاهده می‌کند. با Accessibility و `AXUIElementCopyElementAtPosition`، آیکون برنامه در Dock و هویت برنامهٔ فعال شناسایی می‌شوند. کلیک روی آیکون برنامهٔ فعال، دکمهٔ Minimize بومی پنجره را اجرا می‌کند و همان پنجره برای بازیابی نگه داشته می‌شود. در کلیک بعدی، Dock ابتدا فرصت بازیابی عادی را دارد. در صورت نیاز سرویس مقدار `AXMinimized` همان پنجره را باز می‌گرداند. اندازه و موقعیت پنجره توسط این سرویس تغییر نمی‌کند. درخواست Reopen در حال انتظار پیش از Minimize لغو می‌شود تا با کلیک Dock تداخل نکند.
 
-هر دو رفتار Minimize و بازگشت با اندازهٔ قبلی توسط کاربر تأیید شده‌اند. سرویس با LaunchAgent قبلی اجرا می‌شود و مجوز Accessibility نسخهٔ جدید نیز تأیید شده است. برای ریورت مستقل این تغییر، نسخهٔ قبل از Dock Toggle در `rollback-dock-toggle/` در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارد.
+هر دو رفتار Minimize و بازگشت با اندازهٔ قبلی توسط کاربر تأیید شده‌اند. سرویس با LaunchAgent قبلی اجرا می‌شود و مجوز Accessibility نسخهٔ جدید نیز تأیید شده است. برای ریورت مستقل این تغییر، نسخهٔ قبل از Dock Toggle در `rollback-dock-toggle/` در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) قرار دارد.
 
 
 ### ۱۴. چیدمان پنجره‌ها با Win + جهت‌ها (Window Snap)
@@ -2008,7 +2011,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 ۳۸ سناریوی انتقال و هندسه در نسخهٔ 0.6.0 و ۴۴ سناریو در نسخهٔ 0.6.1 آزمایش و تأیید شدند. در تست عملی TextEdit، تغییر نیمه به ربع، انتقال افقی به ربع مقابل، بازگشت به نیمه، Maximize، Minimize مستقیم، جلوگیری از حرکت پنجرهٔ Minimize‌شده در ترکیب جاری، Restore با اندازهٔ قبلی، سپس Maximize از ربع پایین در نسخهٔ قبلی تأیید شدند. تست Ctrl + Shift + End نیز محدودهٔ متن را بدون تغییر اندازه یا موقعیت پنجره انتخاب کرد. لاگ اجرای Alt + Tab، فعال بودن پیش‌نمایش و موفقیت انتخاب پنجره را گزارش کرد.
 
-نسخهٔ فعلی و تمام سورس‌های آن در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند. `rollback-snap-horizontal/` نسخهٔ 0.5.2 پیش از اصلاح جامع این انتقال‌ها را در خود دارد. `rollback-window-snap/` نسخه‌های قبل از اضافه شدن Snap را در اختیار می‌گذارد.
+نسخهٔ فعلی و تمام سورس‌های آن در [بکاپ جامع](Backups/2026-12-27_16-04-20/Mac-Shortcuts-Backup.zip) قرار دارند. `rollback-snap-horizontal/` نسخهٔ 0.5.2 پیش از اصلاح جامع این انتقال‌ها را در خود دارد. `rollback-window-snap/` نسخه‌های قبل از اضافه شدن Snap را در اختیار می‌گذارد.
 
 نسخهٔ 0.6.1 مسیر حرکت بالا از ربع پایین را اصلاح کرد. با Win نگه‌داشته‌شده، Right → Down → Up → Up به ترتیب نیمهٔ راست، ربع پایین راست، نیمهٔ راست و Maximize است. Right → Up → Down → Down → Up → Up → Up پس از کوچک‌سازی، ربع پایین راست را بازیابی می‌کند، سپس به نیمهٔ راست و در پایان Maximize می‌رسد. قرینهٔ چپ نیز همین رفتار را دارد. Win + Up با یک ترکیب تازه در ربع پایین همچنان مستقیماً Maximize می‌کند. هر دو توالی توسط کاربر تأیید شدند و ۴۴ آزمون منطقی و هندسی موفق بودند. نسخهٔ 0.6.0 قبل از این اصلاح در `rollback-snap-quarter-vertical/` ذخیره شده است.
 
@@ -2076,7 +2079,7 @@ FinderShortcut در سطح نشست کاربر، ابتدا فرمان فعال 
 
 ### ۲۵. وضعیت فعلی Karabiner و WindowSwitcher
 
-FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۱۰ گروه و ۱۲۲ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
+FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۱۰ گروه و ۱۲۴ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 
 Ctrl + Y طبق JSON ریپو به Cmd + Shift + Z تبدیل می‌شود. در README خروجی Cmd + Shift + Y نوشته شده است. در Chrome کلیدهای Ctrl + T/W/N/F/L توسط Karabiner به Command تبدیل می‌شوند و تنظیمات متداخل منوی Chrome حذف شده‌اند. برای Win + L از قفل بومی macOS استفاده شده چون CGSession روی این مک وجود ندارد. برای حفظ میانبرهای شِل و ادیتورها، قواعد عمومی ویرایش در Terminal، Rider و VS Code مستثنا هستند.
 

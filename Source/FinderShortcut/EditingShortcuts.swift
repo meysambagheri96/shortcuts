@@ -1,3 +1,8 @@
+// Historical FinderShortcut event tap retained for recovery. This implementation predates the split
+// between Karabiner, FinderShortcutMini and WindowSwitcher. Do not install it beside the current service.
+// Its Chrome history shortcuts, plain Home/End handling and direct interception of Command + V differ from
+// the current rules.
+
 import AppKit
 import Carbon
 import CoreGraphics
@@ -5,6 +10,10 @@ import CoreGraphics
 /// Translates only the explicitly configured editing shortcuts in the session.
 /// Line navigation reads a bounded text range only to infer writing direction.
 final class EditingShortcuts {
+    // Track a possible same-side Ctrl + Shift gesture separately from ordinary shortcuts. idle has no
+    // candidate, first remembers the first physical modifier, armed remembers the direction and original
+    // process, and blocked waits for all modifiers to be released. A third key must invalidate the
+    // candidate so word selection never changes paragraph direction.
     private enum DirectionGesture {
         case idle
         case first(CGKeyCode)
@@ -13,11 +22,18 @@ final class EditingShortcuts {
     }
 
     private var directionGesture = DirectionGesture.idle
+    // Keep the translated key code, modifiers and optional Unicode character together. The key-up event
+    // must repeat the same mapping even if the user has released a modifier or changed focus since
+    // key-down.
     private struct RemappedKey {
         let code: CGKeyCode
         let flags: CGEventFlags
         let character: UniChar?
 
+        // Rewrite the existing event instead of adding a second keystroke. Mark it with the shared editing
+        // identifier so WindowSwitcher does not interpret a synthesized Command + arrow as a window
+        // resize. Set the Unicode character only when a specific character is required by the receiving
+        // editor.
         func apply(to event: CGEvent) {
             // WindowSwitcher recognizes this marker on editing events that
             // happen to translate to Command+Arrow.
@@ -54,6 +70,8 @@ final class EditingShortcuts {
     private lazy var nativeControlApps = terminalApps.union(["com.jetbrains.rider", "com.microsoft.VSCode"])
     private let clipboardLauncher: ClipboardLauncher
 
+    // Inject the same ClipboardLauncher instance used by the entry point. This keeps the consent prompt
+    // and the in-progress guard shared between startup and the Win + V event handler.
     init(clipboardLauncher: ClipboardLauncher) {
         self.clipboardLauncher = clipboardLauncher
     }
@@ -70,10 +88,15 @@ final class EditingShortcuts {
     private var reportedPending = false
     private var requestedListening = false
 
+    // Send diagnostics to the LaunchAgent's stderr log. Avoid logging typed text, paths copied to the
+    // clipboard or individual key presses.
     private func log(_ message: String) {
         FileHandle.standardError.write(Data((message + "\n").utf8))
     }
 
+    // Install the event tap immediately. When macOS has not yet granted access, retry every three seconds
+    // on the main run loop. A successful installation invalidates the timer so only one tap handles each
+    // event.
     func start() {
         installIfPossible()
         if tap == nil {
@@ -85,6 +108,11 @@ final class EditingShortcuts {
         }
     }
 
+    // Create a session-level tap that can rewrite or consume events. Retain the tap and attach its source
+    // in common run-loop modes. The callback must pass unhandled events through and return nil only for
+    // gestures claimed by this helper. Keep contextual checks before the general key translator.
+    // If installation fails, report it once and request input monitoring only when posting is allowed but
+    // listening is not. Do not retry permission prompts on every timer tick.
     private func installIfPossible() {
         guard tap == nil else { return }
         let mask = (CGEventMask(1) << CGEventType.keyDown.rawValue) |
@@ -140,6 +168,10 @@ final class EditingShortcuts {
         log("Editing shortcuts enabled: system-wide menu and key undo/redo, Terminal right-click copy and Ctrl+V paste, VS Code native bindings, Win+V Clipboard History except terminals, Ctrl+A/B/C/I/X/V/S/Y/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).")
     }
 
+    // Use physical left/right modifier key codes to recognize either order of Ctrl and Shift on the same
+    // side. Record the PID when the pair is complete and apply the direction only when both modifiers have
+    // been released. Mixed sides, other modifiers, repeated presses or a third key invalidate the gesture
+    // until the modifiers are clear. Key-up alone is not a new gesture.
     private func trackWritingDirection(type: CGEventType, event: CGEvent) {
         let modifiers = event.flags.intersection([.maskControl, .maskShift, .maskAlternate, .maskCommand])
         guard type == .flagsChanged else {
@@ -181,6 +213,10 @@ final class EditingShortcuts {
         }
     }
 
+    // Recheck that the original process is frontmost and that an editable field has focus. Leave terminal
+    // and IDE keymaps in charge of their own shortcuts. AppKit uses Ctrl + Cmd + Left for right-to-left
+    // and Ctrl + Cmd + Right for left-to-right. Send both events directly to that PID so Mission Control
+    // cannot switch Spaces. Editors without the matching AppKit action may ignore this command.
     private func setWritingDirection(right: Bool, pid: pid_t) {
         guard let app = NSWorkspace.shared.frontmostApplication, app.processIdentifier == pid,
               !nativeControlApps.contains(app.bundleIdentifier ?? ""),
@@ -199,6 +235,9 @@ final class EditingShortcuts {
         }
     }
 
+    // In the legacy configuration, consume physical Command + Left/Right outside Chrome text inputs to
+    // avoid duplicate history shortcuts. Preserve the matching release and the events marked as
+    // synthesized editing commands. Leave an unknown focus state alone.
     private func suppressNativeChromeHistory(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp else { return false }
         let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
@@ -214,6 +253,10 @@ final class EditingShortcuts {
         return true
     }
 
+    // The legacy helper intercepts unmodified Home/End and delivers a Command + arrow directly to the
+    // focused editor. It reverses the physical direction for right-to-left lines. Outside editable text,
+    // suppress both halves to prevent page scrolling. Remember the target PID and mapping for repeats and
+    // release so a focus change cannot redirect the second half of a gesture.
     private func handleLineNavigation(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp else { return false }
         let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
@@ -260,11 +303,17 @@ final class EditingShortcuts {
         return true
     }
 
+    // Return true for a recognized text input, false for a known non-input, or nil if focus or its role
+    // cannot be read. The distinction matters because a missing Accessibility response must not be
+    // interpreted as permission to navigate away from the editor.
     private func focusedTextInput(in pid: pid_t) -> Bool? {
         guard let field = focusedElement(in: pid) else { return nil }
         return isTextInput(field)
     }
 
+    // Ask the specified process for its focused accessibility element, with a bounded timeout. Validate
+    // the returned Core Foundation type before casting. If an app exposes only its window or web
+    // container, the caller may not have enough information to handle a text-specific shortcut.
     private func focusedElement(in pid: pid_t) -> AXUIElement? {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.12)
@@ -274,6 +323,9 @@ final class EditingShortcuts {
         return (focusedValue as! AXUIElement)
     }
 
+    // Recognize standard text fields, text areas and combo boxes. For custom controls, use AXEditable when
+    // available. This is a role check, not a read of the text content or a test of whether a particular
+    // editing action is enabled.
     private func isTextInput(_ focused: AXUIElement) -> Bool? {
         var role: CFTypeRef?
         guard AXUIElementCopyAttributeValue(focused, kAXRoleAttribute as CFString, &role) == .success,
@@ -288,12 +340,19 @@ final class EditingShortcuts {
     private static let strongCharacter = try! NSRegularExpression(pattern: #"\p{bc=R}|\p{bc=AL}|\p{bc=L}"#)
     private static let rightToLeft = try! NSRegularExpression(pattern: #"\p{bc=R}|\p{bc=AL}"#)
 
+    // Find the first strong bidirectional character and classify it as R or AL for right-to-left. Leading
+    // punctuation and digits are neutral for this decision. An empty line or a line with no strong
+    // character uses the left-to-right fallback.
     private static func isRTL(_ line: String) -> Bool {
         let range = NSRange(line.startIndex..., in: line)
         guard let first = strongCharacter.firstMatch(in: line, range: range) else { return false }
         return rightToLeft.firstMatch(in: line, range: first.range) != nil
     }
 
+    // Skip secure fields. Prefer the AX range for the insertion line when it is valid and contains the
+    // caret. For editors without line numbers, read only a bounded region around the current selection and
+    // isolate the line in UTF-16 coordinates. Return false if the required accessibility data is
+    // unavailable.
     private func isRightToLeftLine(_ field: AXUIElement) -> Bool {
         AXUIElementSetMessagingTimeout(field, 0.025)
         var value: CFTypeRef?
@@ -331,6 +390,9 @@ final class EditingShortcuts {
         return Self.isRTL(buffer.substring(with: current))
     }
 
+    // Request the text for a specific AX range using the parameterized string attribute. A missing range
+    // or unsupported attribute returns nil. The content is used immediately for direction detection and is
+    // never logged.
     private func string(in field: AXUIElement, range: CFRange) -> String? {
         var range = range
         guard let parameter = AXValueCreate(.cfRange, &range) else { return nil }
@@ -340,6 +402,12 @@ final class EditingShortcuts {
         return result as? String
     }
 
+    // Handle Ctrl + wheel only in Google Chrome and only without Command, Option or Shift. Reset
+    // accumulated motion when the context changes or the direction reverses. Consume trackpad momentum to
+    // avoid continuing to zoom after the user stops scrolling.
+    // Discrete wheels provide steps directly. For continuous input, accumulate point deltas until they
+    // reach the threshold, then retain the unused fraction. Cap each event at three steps so
+    // high-resolution devices cannot jump through all zoom levels at once.
     private func handleChromeZoomScroll(_ event: CGEvent) -> Bool {
         let flags = event.flags
         guard flags.contains(.maskControl),
@@ -371,6 +439,9 @@ final class EditingShortcuts {
         return postChromeZoom(in: delta > 0, steps: min(3, Int(abs(delta))), pid: application.processIdentifier)
     }
 
+    // Translate each step into a down/up pair sent only to Chrome. Use Command + keypad plus for zoom in
+    // because it works without generating Shift on different keyboard layouts. Use Command + minus for
+    // zoom out. Return false on event creation failure so the caller can fall back to normal scrolling.
     private func postChromeZoom(in zoomIn: Bool, steps: Int, pid: pid_t) -> Bool {
         // Chrome accepts Command+keypad-plus as Zoom In regardless of the
         // active keyboard layout. It does not need a synthesized Shift key.
@@ -389,6 +460,9 @@ final class EditingShortcuts {
     }
 
     // Consume both events so Finder never changes the selection for this shortcut.
+    // Claim Ctrl + Shift + L only while Finder is active. Consume both halves of the gesture, suppress
+    // auto-repeat and defer AppleScript execution to the main queue. A held key must not repeatedly
+    // replace the clipboard.
     private func handleFinderFolderLink(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp,
               event.getIntegerValueField(.keyboardEventKeycode) == Int64(kVK_ANSI_L) else { return false }
@@ -408,6 +482,11 @@ final class EditingShortcuts {
         return true
     }
 
+    // Recheck the active application before running Finder's selection query. Use the actual selection and
+    // accept only folders or disks; do not navigate into a selected item or infer a parent folder from the
+    // window. Preserve the selection and copy one validated file URL per line.
+    // On a scripting error, empty selection or invalid URL, report the failure without clearing the
+    // clipboard. The log records only the error number or item count.
     private func copyFinderFolderLinks() {
         guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return }
         let script = NSAppleScript(source: """
@@ -447,6 +526,10 @@ final class EditingShortcuts {
         }
     }
 
+    // Convert a plain right-click to Copy only when Apple Terminal has a nonempty selection and the
+    // hit-tested element is the same focused terminal field. This avoids copying text when the user clicks
+    // a title bar, a different window or a context-menu target. Consume the matching mouse-up only if the
+    // down event was claimed.
     private func handleTerminalClick(type: CGEventType, event: CGEvent) -> Bool {
         if type == .rightMouseUp {
             defer { copiedTerminalSelection = false }
@@ -476,6 +559,13 @@ final class EditingShortcuts {
         return true
     }
 
+    // Detect physical Command + V and Command + Q before general Ctrl handling. Exclude terminal paste and
+    // synthetic editing events from clipboard history. For undo/redo, prefer enabled menu actions; for
+    // other editing and Chrome commands, use the app-specific menu path and fall back to a targeted
+    // keyboard event when a matching letter exists.
+    // Normalize physical letter keys where a Persian layout would otherwise produce a different character.
+    // Keep the special Finder service and Rider keymap handling separate. Track consumed keys so releases
+    // and auto-repeat cannot trigger a second command.
     private func handlePhysicalShortcut(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp else { return false }
         let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
@@ -592,6 +682,9 @@ final class EditingShortcuts {
         return true
     }
 
+    // Request a normal application termination only for the still-active regular application. Exclude
+    // Finder and already-terminated processes. The application may prompt to save changes or decline the
+    // request; this is not a forced quit.
     private func quitApplication(_ app: NSRunningApplication) {
         guard app.activationPolicy == .regular, app.bundleIdentifier != "com.apple.finder",
               !app.isTerminated, NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
@@ -600,6 +693,10 @@ final class EditingShortcuts {
         log("Win+Q application quit requested: \(requested).")
     }
 
+    // Follow the supplied English menu path in the still-frontmost application. Accessibility may expose a
+    // single intermediate menu wrapper; unwrap it before matching the next title. Press only a matching
+    // enabled item. Return false for a missing or disabled item so the caller can decide whether a
+    // keyboard fallback is appropriate. Localized menu titles require corresponding changes here.
     private func pressMenu(_ path: [String], app: NSRunningApplication) -> Bool {
         guard !app.isTerminated, NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return false }
         let application = AXUIElementCreateApplication(app.processIdentifier)
@@ -642,6 +739,10 @@ final class EditingShortcuts {
         return status == .success || status == .cannotComplete
     }
 
+    // Reset transient state after an event tap interruption. For eligible Ctrl navigation, translate word
+    // movement and word deletion to Option, document boundaries to Command + Up/Down, and unshifted Chrome
+    // history outside a text field to Command + Left/Right. Preserve Shift when selecting text. Store the
+    // mapping until key-up and keep terminal and IDE exceptions intact.
     private func handle(type: CGEventType, event: CGEvent) {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             remappedKeys.removeAll()
@@ -695,6 +796,8 @@ final class EditingShortcuts {
         mapping.apply(to: event)
     }
 
+    // Cancel retry work and detach the event tap and its run-loop source. Clear any pending key
+    // translations and gesture state so the next start cannot consume a release from the previous session.
     func stop() {
         retryTimer?.invalidate()
         retryTimer = nil
@@ -708,5 +811,7 @@ final class EditingShortcuts {
         suppressedChromeHistoryKeys.removeAll()
     }
 
+    // Use the same cleanup path when the object is released. Explicit shutdown may already have run, so
+    // stop() must be safe with no remaining tap or timer.
     deinit { stop() }
 }
