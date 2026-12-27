@@ -57,7 +57,6 @@ FinderShortcutMini
 - Ctrl + Shift + L در Finder نشانی file:// پوشه‌های انتخاب‌شده را بدون تغییر انتخاب، هرکدام در یک خط، کپی می‌کند.
 - Win + V تاریخچهٔ کلیپ‌بورد Spotlight را باز می‌کند. ابتدا Clipboard History را در Spotlight فعال کنید.
 - Ctrl + V متن را می‌چسباند و در Terminal اپل هم کار می‌کند.
-- Win + Shift + 3 محدودهٔ انتخابی را در ~/Pictures/Screenshots ذخیره و کپی می‌کند و پیش‌نمایش قابل کلیک برای ویرایش نشان می‌دهد.
 - Ctrl + Backspace یا Delete کلمهٔ قبلی یا بعدی را حذف می‌کند.
 - Home و End به ابتدا و انتهای سطر می‌روند. بیرون از متن قابل ویرایش، اسکرول صفحه را متوقف می‌کنند.
 - Ctrl + Home و Ctrl + End به ابتدا و انتهای سند می‌روند.
@@ -102,12 +101,17 @@ macOS و Finder
 
 - Win + 1 نمایش Apps
 - Win + 3 انتخاب محدوده و کپی تصویر
+- Win + Shift + 3 انتخاب محدوده، کپی فوری، ذخیره در ~/Pictures/Screenshots و نمایش پیش‌نمایش قابل کلیک برای ویرایش
 - Print Screen کپی کل صفحه
 - Win + Print Screen ذخیرهٔ کل صفحه در ~/Pictures/Screenshots
 - Ctrl + Shift + T در Finder باز کردن Terminal در پوشهٔ انتخابی با سرویس macOS
 - Ctrl + Shift + L در Finder کپی نشانی پوشه‌های انتخاب‌شده با FinderShortcutMini
 - Win + Space باز کردن Spotlight
 - Win + Shift + 5 باز کردن ابزار بومی عکس و ضبط صفحه
+
+اگر با Win + Shift + 3 محدوده را انتخاب می‌کنید ولی تصویر ساخته نمی‌شود، مجوز FinderShortcutMini را در System Settings → Privacy & Security → Screen & System Audio Recording بررسی کنید. پس از ساخت نسخهٔ جدید، ورودی قبلی را حذف و فایل نصب‌شده در مسیر زیر را دوباره اضافه کنید. اگر Quit & Reopen ظاهر شد آن را بزنید. مجوز Accessibility به‌تنهایی برای ثبت تصویر کافی نیست.
+
+~/Library/Application Support/Codex/FinderShortcutMini/FinderShortcutMini
 
 میانبرهای برنامه‌ها
 ------------------

@@ -63,7 +63,6 @@ WindowSwitcher resizes the focused standard window on its current display. It us
 | Ctrl + Shift + L in Finder | Copy the selected folders’ `file://` URLs, one per line, without changing the selection |
 | Win + V | Open Spotlight Clipboard History. Enable Clipboard History in Spotlight first |
 | Ctrl + V | Paste, including in Apple Terminal |
-| Win + Shift + 3 | Select a region, save it in `~/Pictures/Screenshots`, copy it and show a clickable editing preview |
 | Ctrl + Backspace / Delete | Delete the previous / next word |
 | Home / End | Move to the start / end of the current line. Outside editable text, suppress page scrolling |
 | Ctrl + Home / End | Move to the start / end of the document |
@@ -108,12 +107,15 @@ The physical **Win + V** goes through a dedicated F18 combination to FinderShort
 | --- | --- |
 | Win + 1 | Show Apps |
 | Win + 3 | Select a region and copy it to the clipboard |
+| **Win + Shift + 3** | Select a region, copy it immediately, save it in `~/Pictures/Screenshots` and click the preview to edit it |
 | Print Screen | Copy the whole screen |
 | Win + Print Screen | Save the whole screen in `~/Pictures/Screenshots` |
 | Ctrl + Shift + T in Finder | Open Terminal in the selected folder through the macOS service |
 | Ctrl + Shift + L in Finder | Copy the selected folder URLs with FinderShortcutMini |
 | Win + Space | Open Spotlight |
 | Win + Shift + 5 | Open the native capture and recording toolbar |
+
+**If Win + Shift + 3 lets you select a region but produces no image**, check **System Settings → Privacy & Security → Screen & System Audio Recording** for FinderShortcutMini. After a rebuild, remove the old entry and add the installed executable at `~/Library/Application Support/Codex/FinderShortcutMini/FinderShortcutMini`. Choose **Quit & Reopen** if prompted. Accessibility alone does not grant screen capture.
 
 ### Application keymaps
 
