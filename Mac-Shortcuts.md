@@ -29,6 +29,7 @@
 | `Win + V` | تاریخچهٔ کلیپ‌بورد | Karabiner و FinderShortcutMini |
 | `Esc` در Apps یا تاریخچهٔ کلیپ‌بورد | بستن کامل پنل Spotlight با یک فشار | FinderShortcutMini |
 | `Win + Shift + 3` | اسکرین‌شات انتخابی، کپی، ذخیره و پیش‌نمایش | FinderShortcutMini |
+| `Delete` در Finder | انتقال فایل‌ها و پوشه‌های انتخاب‌شده به سطل زباله | Karabiner → Cmd + Backspace، تأییدشده با کلید فیزیکی |
 | `Ctrl + Shift + L` در Finder | کپی لینک پوشه‌های انتخاب‌شده | FinderShortcutMini |
 | `Ctrl + Backspace/Delete` | حذف کلمهٔ قبلی یا بعدی | FinderShortcutMini |
 | `Ctrl + Shift` هم‌سمت هنگام رها کردن | جهت پاراگراف در ویرایشگرهای سازگار | FinderShortcutMini |
@@ -2075,7 +2076,7 @@ FinderShortcut در سطح نشست کاربر، ابتدا فرمان فعال 
 
 ### ۲۵. وضعیت فعلی Karabiner و WindowSwitcher
 
-FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۱۰ گروه و ۱۲۱ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
+FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۱۰ گروه و ۱۲۲ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 
 Ctrl + Y طبق JSON ریپو به Cmd + Shift + Z تبدیل می‌شود. در README خروجی Cmd + Shift + Y نوشته شده است. در Chrome کلیدهای Ctrl + T/W/N/F/L توسط Karabiner به Command تبدیل می‌شوند و تنظیمات متداخل منوی Chrome حذف شده‌اند. برای Win + L از قفل بومی macOS استفاده شده چون CGSession روی این مک وجود ندارد. برای حفظ میانبرهای شِل و ادیتورها، قواعد عمومی ویرایش در Terminal، Rider و VS Code مستثنا هستند.
 
