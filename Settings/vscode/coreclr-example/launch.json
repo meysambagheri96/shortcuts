@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MyApp — Terminal",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build MyApp",
+      "program": "${workspaceFolder}/MyApp/bin/Debug/net10.0/MyApp.dll",
+      "cwd": "${workspaceFolder}/MyApp",
+      "console": "externalTerminal",
+      "launchSettingsFilePath": "${workspaceFolder}/MyApp/Properties/launchSettings.json",
+      "launchSettingsProfile": "MyApp"
+    }
+  ]
+}

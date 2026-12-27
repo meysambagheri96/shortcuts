@@ -225,7 +225,7 @@ Visual Studio Code
 
 Solution Explorer فایل فعال در سولوشن باز را دنبال می‌کند. در Karabiner گزینهٔ Modify events را برای موس خارجی فعال کنید و برای ترک‌پد داخلی خاموش بگذارید. فقط در VS Code با شناسهٔ com.microsoft.VSCode، قاعده را به موس با شناسهٔ سازندهٔ 2522 و محصول 41040 محدود کنید و ترکیب Control + button1 را به Command + button1 تبدیل کنید. با Alt + کلیک نشانگر دیگری اضافه می‌شود.
 
-برای اولویت اجرای SQL هنگام تمرکز روی ادیتور آن، این ورودی را بعد از میانبرهای دیباگ در keybindings.json اضافه کنید.
+کی‌مپ مخزن این ورودی SQL را دارد. هنگام ادغام دستی، آن را بعد از میانبرهای دیباگ در keybindings.json قرار دهید تا فقط هنگام تمرکز روی ادیتور SQL اولویت داشته باشد.
 
 {
   "key": "f5",
@@ -233,9 +233,18 @@ Solution Explorer فایل فعال در سولوشن باز را دنبال م�
   "when": "editorTextFocus && editorLangId == 'sql' && !notebookEditorFocused"
 }
 
-تسک کاربری Build .NET in macOS Terminal از اسکریپت dotnet-terminal-build.sh در پوشهٔ User برنامه استفاده می‌کند. اگر در ریشه یک سولوشن باشد آن را بیلد می‌کند و در نبود سولوشن، یک پروژهٔ تکی را بیلد می‌کند. خطاها در Problems نمایش داده می‌شوند. تسک و اسکریپت محلی هستند. تسک‌های اختصاصی پروژه و بیلد پیش از دیباگ ممکن است همچنان از ترمینال داخلی استفاده کنند.
+ترمینال جداگانهٔ ‎.NET‎ در macOS
 
-برای دیباگ خودکار پروژه‌های کنسولی ‎.NET‎، کلید F5 از تنظیم ترمینال خارجی استفاده می‌کند. در پیکربندی صریح coreclr، گزینهٔ "console": "externalTerminal" را در تنظیم اجرای پروژه قرار دهید. برای پروژه‌های وب این مورد را جداگانه بررسی کنید.
+برای نصب افزونهٔ محلی External .NET Terminal، از ریشهٔ مخزن این فرمان‌ها را اجرا کنید. پنجرهٔ VS Code را دوباره بارگذاری کنید و اگر مک درخواست کرد، اجازهٔ کنترل Terminal را به VS Code بدهید.
+
+mkdir -p "$HOME/.vscode/extensions/local.dotnet-terminal-focus-1.0.0"
+cp Source/ExternalDotnetTerminal/{package.json,extension.js} "$HOME/.vscode/extensions/local.dotnet-terminal-focus-1.0.0/"
+
+در اجرای coreclr با گزینهٔ "console": "externalTerminal"، خود VS Code برنامه را اجرا می‌کند. افزونه تا ۱۵ ثانیه دنبال پنجره‌ای می‌گردد که نام فایل برنامه در عنوانش باشد. پنجره را یک‌بار به جلو می‌آورد و هر ۷۰۰ میلی‌ثانیه وضعیت نشست را از macOS می‌خواند. با بستن پنجره و تأیید Terminate، پس از پایان نشست، افزونه دستور توقف همان دیباگر را می‌فرستد. گزارش‌ها در Output → External .NET Terminal هستند.
+
+برای API وب، فایل‌های نمونهٔ Settings/vscode/coreclr-example/ را در تنظیمات پوشهٔ .vscode پروژه ادغام کنید. نام MyApp، نسخهٔ net10.0 و نام پروفایل اجرا را با مقادیر پروژه جایگزین کنید. متغیرهای اختصاصی پروژه را در پروفایل محلی نگه دارید. تسک پیش از اجرا در صورت نیاز Terminal را بدون پنجرهٔ شِل راه‌اندازی می‌کند و سپس API را بیلد می‌کند. پیکربندی جدید را در Run and Debug انتخاب کنید و F5 را بزنید. بررسی کنید پس از بستن پنجرهٔ API پنجرهٔ خالی باقی نماند.
+
+برای Ctrl + Shift + B، فایل Settings/vscode/dotnet-terminal-build.sh را در پوشهٔ User برنامه کپی کنید و تسک Settings/vscode/tasks.json را در tasks.json کاربر ادغام کنید. این تسک یک سولوشن در ریشه یا در نبود آن یک پروژه را بیلد می‌کند و خطاها را در Problems نشان می‌دهد. تسک پیش‌فرض فضای کاری ممکن است اولویت داشته باشد. برای اجرای مستقیم، از Tasks: Run Task گزینهٔ Build .NET in macOS Terminal را انتخاب کنید.
 
 JetBrains Rider
 ---------------
@@ -318,7 +327,7 @@ cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_mod
 
 در Karabiner-Elements → Complex Modifications → Add predefined rule هر نه گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
 
-۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. دو گزینهٔ Settings/vscode/terminal-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
+۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. گزینه‌های Settings/vscode/terminal-settings.json و Settings/vscode/editor-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
 
 بررسی و بازیابی
 ---------------

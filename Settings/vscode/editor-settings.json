@@ -1,0 +1,7 @@
+{
+  "editor.multiCursorModifier": "alt",
+  "editor.mouseWheelZoom": true,
+  "dotnet.automaticallySyncWithActiveItem": true,
+  "csharp.debug.console": "externalTerminal",
+  "terminal.external.osxExec": "Terminal.app"
+}

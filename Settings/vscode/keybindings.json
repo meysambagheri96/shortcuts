@@ -9982,5 +9982,10 @@
     "key": "ctrl+y",
     "command": "redo",
     "when": "editorTextFocus && !terminalFocus"
+  },
+  {
+    "key": "f5",
+    "command": "mssql.runQuery",
+    "when": "editorTextFocus && editorLangId == 'sql' && !notebookEditorFocused"
   }
 ]

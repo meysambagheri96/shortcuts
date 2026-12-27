@@ -226,7 +226,7 @@ The following settings are local additions to the portable keymap. Merge them in
 
 Solution Explorer follows the active file in the loaded solution. For Ctrl + Click, enable **Modify events** for the external mouse in Karabiner and leave the built-in trackpad disabled there. In VS Code only (bundle ID `com.microsoft.VSCode`), restrict the rule to the mouse (vendor ID 2522, product ID 41040) and map Control + button1 to Command + button1. Alt + Click adds a cursor.
 
-Append this entry after the debug bindings in `keybindings.json` so SQL takes precedence only while its editor has focus.
+The supplied keymap already includes this SQL entry. When merging manually, keep it after the debug bindings so it takes precedence only while the SQL editor has focus.
 
 ```json
 {
@@ -236,9 +236,20 @@ Append this entry after the debug bindings in `keybindings.json` so SQL takes pr
 }
 ```
 
-The local user task `Build .NET in macOS Terminal` uses `dotnet-terminal-build.sh` in the VS Code User directory. It builds a single root solution or, if none exists, a single root project. It reports errors to Problems. The task and script are local files. Project-specific build and prelaunch tasks can still use the integrated terminal.
+#### External .NET Terminal on macOS
 
-For automatic .NET console debugging, F5 uses the external terminal setting. For an explicit `coreclr` launch, set `"console": "externalTerminal"` in the launch configuration. Check this separately for web projects.
+Copy the [extension source](Source/ExternalDotnetTerminal/) into the local VS Code extensions folder. Reload the VS Code window and allow VS Code to control Terminal if macOS asks.
+
+```bash
+mkdir -p "$HOME/.vscode/extensions/local.dotnet-terminal-focus-1.0.0"
+cp Source/ExternalDotnetTerminal/{package.json,extension.js} "$HOME/.vscode/extensions/local.dotnet-terminal-focus-1.0.0/"
+```
+
+With a `coreclr` launch and `"console": "externalTerminal"`, VS Code starts the program. The extension searches for a Terminal window whose title contains the program filename for up to 15 seconds. It brings that window forward once and checks its macOS terminal session every 700 ms. Closing the window and confirming **Terminate** ends the session and requests a stop for that debugger. See **Output → External .NET Terminal** for diagnostics.
+
+For a web API, merge the [example launch and build tasks](Settings/vscode/coreclr-example/) into the project's `.vscode` directory. Replace `MyApp`, `net10.0` and the launch profile name with the actual values. Keep project-specific environment variables in the local launch profile. The prelaunch task starts Terminal without a shell window if needed, then builds the API. Select the new configuration in **Run and Debug** and press F5. Check that closing the API window leaves no extra shell.
+
+For **Ctrl + Shift + B**, copy [dotnet-terminal-build.sh](Settings/vscode/dotnet-terminal-build.sh) to the VS Code User directory and merge the [user task](Settings/vscode/tasks.json) into its `tasks.json`. This builds one root solution or, if absent, one root project and reports errors to Problems. A workspace default build task can take precedence. Choose **Tasks: Run Task → Build .NET in macOS Terminal** to run it explicitly.
 
 ### JetBrains Rider
 
@@ -323,7 +334,7 @@ This setup was tested on macOS 26 on Apple silicon. WindowSwitcher requires macO
    ```
 
    Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the nine groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
-6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the two entries from `Settings/vscode/terminal-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English.
+6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the entries from `Settings/vscode/terminal-settings.json` and `Settings/vscode/editor-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English.
 
 ### Verify and recover
 

@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build MyApp",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/MyApp/MyApp.csproj",
+        "--configuration",
+        "Debug",
+        "-property:GenerateFullPaths=true"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "never",
+        "revealProblems": "onProblem"
+      },
+      "dependsOn": "Prepare Terminal without opening a shell"
+    },
+    {
+      "label": "Prepare Terminal without opening a shell",
+      "type": "process",
+      "command": "/usr/bin/osascript",
+      "args": [
+        "-e",
+        "if application \"Terminal\" is not running then",
+        "-e",
+        "tell application \"Terminal\" to launch",
+        "-e",
+        "delay 0.5",
+        "-e",
+        "end if"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "showReuseMessage": false
+      }
+    }
+  ]
+}

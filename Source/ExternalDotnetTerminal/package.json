@@ -1,0 +1,17 @@
+{
+  "name": "dotnet-terminal-focus",
+  "publisher": "local",
+  "displayName": "External .NET Terminal",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onDebug",
+    "onDebugResolve:coreclr"
+  ],
+  "extensionKind": [
+    "ui"
+  ]
+}
