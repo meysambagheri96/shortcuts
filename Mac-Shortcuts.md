@@ -8,14 +8,7 @@
 | `Win + 3` | انتخاب محدودهٔ تصویر و کپی مستقیم در کلیپ‌بورد (Snipping Tool) | Override؛ قبلاً `Ctrl + Win + Shift + 4` |
 | `Print Screen` | گرفتن اسکرین‌شات از کل صفحه و کپی در کلیپ‌بورد | Override بومی macOS |
 | `Win + Print Screen` | گرفتن اسکرین‌شات از کل صفحه و ذخیره در `~/Pictures/Screenshots` | Override بومی macOS |
-| `Win + Shift + 3` | اسکرین‌شات انتخابی، کپی فوری، ذخیره در `~/Pictures/Screenshots` و پیش‌نمایش قابل ویرایش | سفارشی در FinderShortcut |
-| `Win + 4` | باز کردن Clipboard History | Override توسط سرویس FinderShortcut |
 | `Win + D` | نمایش دسکتاپ و بازگرداندن پنجره‌ها با فشردن دوباره | Override در تنظیمات macOS |
-| `Win + E` | باز کردن Finder در پوشهٔ Home | Override توسط سرویس FinderShortcut |
-| `Win + Q` | خروج کامل از برنامهٔ فعال | FinderShortcut، درخواست Quit عادی |
-| `Ctrl + Shift + L` | کپی لینک پوشه‌های انتخاب‌شده در Finder بدون تغییر انتخاب، به صورت متن `file:///…` | FinderShortcut فقط در Finder |
-| `Win + Tab` | جابه‌جایی برنامه‌ها و بازیابی پنجرهٔ برنامهٔ انتخاب‌شده | رفتار اصلاح‌شده توسط سرویس FinderShortcut |
-| کلیک مجدد روی آیکون برنامهٔ فعال در Dock | Minimize کردن پنجرهٔ فعال و بازیابی همان پنجره با اندازهٔ قبلی با کلیک بعدی | سفارشی در FinderShortcut |
 | `Alt + Tab` | نمایش پنجره‌های باز به ترتیب آخرین بازدید؛ انتخاب پنجرهٔ قبلی و ورود با رها کردن Alt | سفارشی در WindowSwitcher |
 | `Alt + Shift + Tab` | انتخاب پنجرهٔ قبلی در پنل جابه‌جایی پنجره‌ها | سفارشی در WindowSwitcher |
 | `Alt + Tab` → کلیک چپ موس | انتخاب و باز کردن مستقیم پنجرهٔ موردنظر | سفارشی در WindowSwitcher |
@@ -29,30 +22,27 @@
 | `Win + ↓ + ←` | ربع پایین چپ | سفارشی در WindowSwitcher |
 | `Win + ↓ + →` | ربع پایین راست | سفارشی در WindowSwitcher |
 | `Ctrl + Shift + T` | باز کردن پوشهٔ انتخاب‌شده در Finder در Terminal | سفارشی در Services macOS |
-| `Ctrl + A` | انتخاب همه (Select All) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + C` | کپی (Copy) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + X` | برش (Cut) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + V` | چسباندن (Paste) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + S` | ذخیره (Save) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Z` | واگرد (Undo) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift + Z` | بازانجام (Redo) | سفارشی سراسری در FinderShortcut |
-| `Ctrl + ←` | رفتن به کلمهٔ قبلی هنگام ویرایش متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + →` | رفتن به کلمهٔ بعدی هنگام ویرایش متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift + ←` | انتخاب متن تا کلمهٔ قبلی | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift + →` | انتخاب متن تا کلمهٔ بعدی | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift` سمت چپ | جهت پاراگراف از چپ به راست هنگام رها کردن هر دو کلید | FinderShortcut در ویرایشگرهای سازگار |
-| `Ctrl + Shift` سمت راست | جهت پاراگراف از راست به چپ هنگام رها کردن هر دو کلید | FinderShortcut در ویرایشگرهای سازگار |
-| `Ctrl + Backspace` | حذف کلمهٔ قبلی | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Delete` | حذف کلمهٔ بعدی | سفارشی سراسری در FinderShortcut |
-| `Home` | انتقال مکان‌نما به ابتدای خط در متن، بدون اسکرول صفحه | سفارشی سراسری در FinderShortcut |
-| `End` | انتقال مکان‌نما به انتهای خط در متن، بدون اسکرول صفحه | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Home` | انتقال مکان‌نما به ابتدای کل متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + End` | انتقال مکان‌نما به انتهای کل متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift + Home` | انتخاب متن از نشانگر تا ابتدای کل متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + Shift + End` | انتخاب متن از نشانگر تا انتهای کل متن | سفارشی سراسری در FinderShortcut |
-| `Ctrl + F` | جست‌وجو در متن (Find) | سفارشی سراسری در FinderShortcut |
 | `Ctrl + Win + ←` | جابه‌جایی به Space قبلی | Override بومی Mission Control |
 | `Ctrl + Win + →` | جابه‌جایی به Space بعدی | Override بومی Mission Control |
+| کلیک وسط موس روی محتوای قابل اسکرول | اسکرول خودکار با حرکت موس، توقف با کلیک یا Esc | FinderShortcutMini |
+| `Win + E` | باز کردن پوشهٔ Home در Finder | FinderShortcutMini |
+| `Win + V` | تاریخچهٔ کلیپ‌بورد | Karabiner و FinderShortcutMini |
+| `Win + Shift + 3` | اسکرین‌شات انتخابی، کپی، ذخیره و پیش‌نمایش | FinderShortcutMini |
+| `Ctrl + Shift + L` در Finder | کپی لینک پوشه‌های انتخاب‌شده | FinderShortcutMini |
+| `Ctrl + Backspace/Delete` | حذف کلمهٔ قبلی یا بعدی | FinderShortcutMini |
+| `Ctrl + Shift` هم‌سمت هنگام رها کردن | جهت پاراگراف در ویرایشگرهای سازگار | FinderShortcutMini |
+| `Home/End` و `Ctrl + Home/End` | ابتدا و انتهای سطر و سند در متن | FinderShortcutMini |
+| `Ctrl + V` در Terminal | Paste | FinderShortcutMini |
+| راست‌کلیک روی متن انتخابی در Terminal | Copy | FinderShortcutMini |
+| کلیک روی آیکون برنامه در Dock | کوچک‌سازی یا بازگرداندن پنجره | FinderShortcutMini |
+| `Ctrl + A/B/C/V/X/I/F/N/S/Z/T/W` | فرمان‌های متناظر Command | Karabiner |
+| `Ctrl + Y` | Win + Shift + Z طبق JSON ریپو | Karabiner |
+| `Ctrl + L` | نوار آدرس مرورگر | Karabiner |
+| `Ctrl + ←/→` و `Ctrl + Shift + ←/→` | حرکت و انتخاب کلمه‌به‌کلمه | Karabiner |
+| `Shift + Home/End` و `Ctrl + Shift + Home/End` | انتخاب تا ابتدا یا انتهای خط و سند | Karabiner |
+| `Alt + F4` | خروج از برنامه | Karabiner → Win + Q |
+| `Win + L` | قفل صفحه | Karabiner → Ctrl + Win + Q |
+| `Home/End` در Terminal | حرکت به ابتدا و انتهای خط فرمان | Karabiner → Ctrl + A/E |
 
 ## میانبرهای استاندارد macOS
 
@@ -65,7 +55,7 @@
 | `Win + C` | کپی (Copy) |
 | `Alt + Win + C` | کپی مسیر کامل فایل یا پوشه در Finder (Copy as Pathname) |
 | `Win + X` | برش (Cut) |
-| `Win + V` | چسباندن (Paste) |
+| `Ctrl + V` | چسباندن (Paste) |
 
 ## میانبرهای Rider
 
@@ -81,10 +71,18 @@
 
 ## میانبرهای VS Code
 
-| میانبر | عملکرد | وضعیت |
-|---|---|---|
-| `Ctrl + Shift + B` | Build Solution | تنظیم سفارشی اولیه ریورت شده |
-| `Ctrl + Alt + L` | رفتن به Solution Explorer | تنظیم سفارشی اولیه ریورت شده |
+| میانبر | عملکرد |
+|---|---|
+| `Ctrl + W` | بستن تب فعال |
+| `Ctrl + T` | جست‌وجوی نمادها در کل پروژه |
+| `Ctrl + P` | جست‌وجوی فایل |
+| `Ctrl + Shift + P` | جست‌وجوی فرمان |
+| `Ctrl + B` | نمایش یا پنهان کردن نوار کناری |
+| `Ctrl + I` | نمایش پیشنهادها |
+| `Ctrl + Y` | بازانجام |
+| `Ctrl + V` | چسباندن در ویرایشگر و ترمینال داخلی |
+
+[فهرست کامل قواعد](Settings/vscode/keybindings.json)
 
 ## میانبرهای Chrome
 
@@ -100,21 +98,24 @@
 | `Ctrl + R` | Hard Refresh صفحه بدون کش (Override) |
 | `Ctrl + F` | جست‌وجو در صفحه (Override) |
 | `Ctrl + L` | انتقال فوکوس به نوار آدرس (Override) |
-| `Ctrl + ←` | Back در Chrome وقتی فوکوس خارج از فیلد متن است |
-| `Ctrl + →` | Forward در Chrome وقتی فوکوس خارج از فیلد متن است |
+| `Ctrl + ←` | حرکت به کلمهٔ قبلی |
+| `Ctrl + →` | حرکت به کلمهٔ بعدی |
 | `Win + ←/→` | عملکرد Back/Forward غیرفعال در Chrome خارج از فیلد متن |
-| `Ctrl + Mouse Wheel ↑` | Zoom In (فقط Chrome، سفارشی در FinderShortcut) |
-| `Ctrl + Mouse Wheel ↓` | Zoom Out (فقط Chrome، سفارشی در FinderShortcut) |
+| `Ctrl + Mouse Wheel ↑` | Zoom In (FinderShortcutMini) |
+| `Ctrl + Mouse Wheel ↓` | Zoom Out (FinderShortcutMini) |
 | `Win + Plus` / `Win + Minus` | Zoom In / Zoom Out (میانبرهای بومی Chrome) |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` | جابه‌جایی بین تب‌ها |
-| `Win + 1` / `Win + 3` / `Win + 4` | میانبرهای انتخاب تب‌های ۱، ۳ و ۴ ممکن است با میانبرهای سراسری Override شده باشند |
+| `Win + 1` / `Win + 3` | میانبرهای انتخاب تب‌های ۱ و ۳ ممکن است با میانبرهای سراسری Override شده باشند |
 
 ## کیبورد فارسی (Persian – Standard)
 
 | میانبر | عملکرد |
 |---|---|
 | `Shift + I` | تشدید (◌ّ) |
-| `Shift + 7` | ویرگول فارسی (،) |
+| `Shift + T` یا `Shift + 7` | ویرگول فارسی (،) در Persian-ISIRI 2901 |
+| `Shift + ’` | گیومهٔ انگلیسی (") با کلید فیزیکی کنار Enter در چیدمان Persian-ISIRI 2901 |
+| `Shift + M` | همزه (ء) |
+| `Shift + N` | همزهٔ ترکیبی (ٔ) |
 | `Shift + Space` | نیم‌فاصله |
 | `Ctrl + Win + ↓` | جهت پیش‌فرض پاراگراف |
 
@@ -127,6 +128,8 @@
 ---
 
 ## راهنمای فنی برای ایجنت‌ها (Reproduction Guide)
+
+**وضعیت فعلی** را در بخش ۲۶ ببینید. توضیحات قدیمی FinderShortcut برای بازیابی نگهداری شده‌اند. این سرویس غیرفعال است.
 
 برای نصب روی مک دیگر از [پرامپت انتقال](PROMPT.md) و [راهنمای نصب](README.md) استفاده کنید. بخش‌های بعدی تاریخچهٔ تغییرات را هم شامل می‌شوند.
 
@@ -142,7 +145,7 @@
 | `Win + Shift + 3` | `ScreenshotLauncher` در FinderShortcut، Hotkey ID 3؛ اسکرین‌شات، کپی و پیش‌نمایش | بخش ۱۰ |
 | `Win + D` | `AppleSymbolicHotKeys[36]`، Show Desktop به صورت Toggle | بخش ۱ |
 | `Win + E` | `FinderShortcut`، Hotkey ID 1 و باز کردن Home با NSWorkspace | بخش ۲ |
-| `Win + 4` | `FinderShortcut`، Hotkey ID 2 و دو رویداد Spotlight به کمک CGEvent | بخش ۲ |
+| `Win + V` | `FinderShortcut`، رویداد فیزیکی V در EditingShortcuts و دو رویداد Spotlight | بخش ۲ |
 | `Win + Tab` | App Switcher بومی + بازیابی پنجره در AppSwitchWindowRestorer | بخش ۲ |
 | `Alt + Tab` / `Alt + Shift + Tab` | WindowSwitcher، Hotkeyهای Carbon با `optionKey` و `optionKey` همراه `shiftKey`؛ نمایش و انتخاب تک‌تک پنجره‌ها | بخش ۷ |
 | کلیک چپ / کلیک وسط در پنل `Alt + Tab` | WindowSwitcher، رویدادهای `mouseDown` و `otherMouseDown` در WindowCard | بخش ۷ |
@@ -191,7 +194,7 @@ defaults read com.apple.symbolichotkeys AppleSymbolicHotKeys
 
 ### ۲. باز کردن Finder، Clipboard History، بازیابی پنجره‌ها و میانبرهای ویرایش با LaunchAgent
 
-برای `Win + E`، `Win + 4` و اصلاح رفتار `Win + Tab` یک برنامهٔ بومی Swift به نام `FinderShortcut` ایجاد شد که در نشست کاربر با `launchd` اجرا می‌شود. از کدهای واقعی زیر می‌توان روی سیستم مقصد استفاده کرد؛ هنگام انتقال راهنما، این شش فایل را نیز منتقل کنید.
+برای `Win + E`، `Win + V` و اصلاح رفتار `Win + Tab` یک برنامهٔ بومی Swift به نام `FinderShortcut` ایجاد شد که در نشست کاربر با `launchd` اجرا می‌شود. از کدهای واقعی زیر می‌توان روی سیستم مقصد استفاده کرد؛ هنگام انتقال راهنما، این شش فایل را نیز منتقل کنید.
 
 - [FinderShortcut.swift](Source/FinderShortcut/FinderShortcut.swift) — ثبت Hotkeyهای سراسری و حلقهٔ رویداد.
 - [ClipboardLauncher.swift](Source/FinderShortcut/ClipboardLauncher.swift) — باز کردن Spotlight و انتخاب Clipboard History.
@@ -203,7 +206,7 @@ defaults read com.apple.symbolichotkeys AppleSymbolicHotKeys
 **منطق پیاده‌سازی:**
 
 - `Win + E`: با API `RegisterEventHotKey` در Carbon، ترکیب `cmdKey` و `kVK_ANSI_E` ثبت می‌شود. در پاسخ، `NSWorkspace.shared.open(FileManager.default.homeDirectoryForCurrentUser)` پوشهٔ Home را باز می‌کند.
-- `Win + 4`: با API `RegisterEventHotKey`، ترکیب `cmdKey` و `kVK_ANSI_4` ثبت می‌شود. برای باز کردن Clipboard History خود macOS، ثبت Hotkey به‌صورت موقت آزاد می‌شود، یک `Command + Space` با `CGEvent` ارسال می‌شود و پس از تقریباً ۱۸۰ میلی‌ثانیه `Command + 4` به PID برنامهٔ `com.apple.Spotlight` فرستاده می‌شود. پس از ۲۰۰ میلی‌ثانیه Hotkey دوباره ثبت می‌شود تا رویداد مصنوعی به سرویس برنگردد. این مسیر به میانبر استاندارد Spotlight وابسته است و محتوای Clipboard را نمی‌خواند.
+- `Win + V` در EditingShortcuts با کد فیزیکی V و پرچم Command شناسایی می‌شود. در ترمینال‌های فهرست‌شده در terminalApps، فرمان اصلی Paste حفظ می‌شود. در سایر برنامه‌ها Ctrl + V برای Paste استفاده می‌شود. ClipboardLauncher ابتدا Command + Space و سپس با فاصلهٔ ۱۸۰ میلی‌ثانیه Command + 4 را مستقیماً به Spotlight می‌فرستد. Win + 4 دیگر به‌صورت سراسری ثبت نمی‌شود.
 - `Win + Tab`: میانبر خود سیستم عامل حفظ شده است. برنامه با `NSWorkspace.didActivateApplicationNotification` فعال شدن اپلیکیشن معمولی را تشخیص می‌دهد، حدود ۵۰۰ میلی‌ثانیه صبر می‌کند و با `CGWindowListCopyWindowInfo` وجود پنجرهٔ عادی قابل مشاهده را بررسی می‌کند. اگر اپلیکیشن همچنان فعال باشد و پنجرهٔ قابل مشاهده نداشته باشد، با `NSWorkspace.openApplication` درخواست Reopen ارسال می‌کند. این درخواست معمولاً پنجرهٔ Minimize‌شده را بازیابی می‌کند و در برخی اپ‌ها می‌تواند پنجره‌ای تازه باز کند. `com.apple.Spotlight` و `com.apple.apps.launcher` از این رفتار مستثنی شده‌اند.
 
 **کامپایل و ثبت سرویس:** از پوشهٔ حاوی شش فایل Swift اجرا کنید. فایل دارای منطق `main` با نام `main.swift` به کامپایلر داده می‌شود. مسیر نصب از Home کاربر مقصد محاسبه می‌شود.
@@ -236,7 +239,7 @@ launchctl print "gui/$(id -u)/com.local.codex.finder-shortcut"
 tail "$HOME/Library/Application Support/Codex/FinderShortcut/registration.log"
 ```
 
-اگر سرویس در سیستم مقصد قبلاً وجود دارد، وضعیت و نسخهٔ اجرایی موجود را بررسی و نسخهٔ پشتیبان تهیه کنید؛ هنگام به‌روزرسانی فایل اجرایی امضاشده اگر `kickstart -k` با Launch Constraint Violation مواجه شود، سرویس را با `launchctl bootout` و `launchctl bootstrap` مجدداً بارگذاری کنید. `Win + 4` برای ارسال رویدادهای کیبورد به مجوز Accessibility نیاز دارد. برنامه با `CGPreflightPostEventAccess` وضعیت را بررسی و با `CGRequestPostEventAccess` درخواست رسمی macOS را نمایش می‌دهد. کاربر مجوز را از **Privacy & Security → Accessibility → FinderShortcut** تأیید می‌کند. پس از تغییر یک فایل ad-hoc-signed، ممکن است لازم باشد ورودی قدیمی Accessibility حذف و فایل اجرایی جدید مجدداً اضافه شود. لاگ باید ثبت Hotkeyها و پیام `Accessibility posting permission is granted.` را نشان دهد.
+اگر سرویس در سیستم مقصد قبلاً وجود دارد، وضعیت و نسخهٔ اجرایی موجود را بررسی و نسخهٔ پشتیبان تهیه کنید؛ هنگام به‌روزرسانی فایل اجرایی امضاشده اگر `kickstart -k` با Launch Constraint Violation مواجه شود، سرویس را با `launchctl bootout` و `launchctl bootstrap` مجدداً بارگذاری کنید. `Win + V` برای ارسال رویدادهای کیبورد به مجوز Accessibility نیاز دارد. برنامه با `CGPreflightPostEventAccess` وضعیت را بررسی و با `CGRequestPostEventAccess` درخواست رسمی macOS را نمایش می‌دهد. کاربر مجوز را از **Privacy & Security → Accessibility → FinderShortcut** تأیید می‌کند. پس از تغییر یک فایل ad-hoc-signed، ممکن است لازم باشد ورودی قدیمی Accessibility حذف و فایل اجرایی جدید مجدداً اضافه شود. لاگ باید ثبت Hotkeyها و پیام `Accessibility posting permission is granted.` را نشان دهد.
 
 #### سورس کامل و قابل انتقال FinderShortcut
 
@@ -269,13 +272,11 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.codex.f
 <details>
 <summary>FinderShortcut.swift</summary>
 
-```swift
-import AppKit
+```swiftimport AppKit
 import Carbon
 import Foundation
 
 private let finderHotKey = EventHotKeyID(signature: 0x46494E44, id: 1)
-private var clipboardLauncher: ClipboardLauncher?
 private var screenshotLauncher: ScreenshotLauncher?
 
 private func log(_ message: String) {
@@ -312,8 +313,6 @@ let handlerStatus = InstallEventHandler(eventTarget, { _, event, _ in
     switch received.id {
     case finderHotKey.id:
         if !openFinder() { log("Finder could not open the Home folder.") }
-    case ClipboardLauncher.eventID:
-        clipboardLauncher?.open()
     case ScreenshotLauncher.eventID:
         screenshotLauncher?.capture()
     default:
@@ -342,17 +341,6 @@ let restorer = AppSwitchWindowRestorer()
 restorer.start()
 log("Application-window restoration enabled.")
 if let eventTarget {
-    let launcher = ClipboardLauncher(signature: finderHotKey.signature, target: eventTarget)
-    clipboardLauncher = launcher
-    let clipboardStatus = launcher.register()
-    if clipboardStatus == noErr {
-        log("Command-4 registered for Spotlight Clipboard History.")
-        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500)) {
-            launcher.requestConsent()
-        }
-    } else {
-        log("Unable to register Command-4: \(clipboardStatus)")
-    }
     let screenshot = ScreenshotLauncher(signature: finderHotKey.signature, target: eventTarget)
     screenshotLauncher = screenshot
     let screenshotStatus = screenshot.register()
@@ -362,14 +350,17 @@ if let eventTarget {
         log("Unable to register Command-Shift-3: \(screenshotStatus)")
     }
 }
-let editingShortcuts = EditingShortcuts()
+let launcher = ClipboardLauncher()
+let editingShortcuts = EditingShortcuts(clipboardLauncher: launcher)
+DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500)) {
+    launcher.requestConsent()
+}
 editingShortcuts.start()
 let dockClickToggle = DockClickToggle(restorer: restorer)
 dockClickToggle.start()
 withExtendedLifetime((restorer, editingShortcuts, dockClickToggle)) { app.run() }
 dockClickToggle.stop()
 editingShortcuts.stop()
-clipboardLauncher?.unregister()
 screenshotLauncher?.unregister()
 if let hotKey { UnregisterEventHotKey(hotKey) }
 if let eventHandler { RemoveEventHandler(eventHandler) }
@@ -380,35 +371,14 @@ if let eventHandler { RemoveEventHandler(eventHandler) }
 <details>
 <summary>ClipboardLauncher.swift</summary>
 
-```swift
-import AppKit
+```swiftimport AppKit
 import Carbon
 import CoreGraphics
 
 // Uses the system Spotlight shortcuts. It never reads the pasteboard.
 final class ClipboardLauncher {
-    static let eventID: UInt32 = 2
-
-    private let signature: OSType
-    private let target: EventTargetRef
-    private var hotKey: EventHotKeyRef?
     private var opening = false
     private var requestedConsent = false
-
-    init(signature: OSType, target: EventTargetRef) {
-        self.signature = signature
-        self.target = target
-    }
-
-    @discardableResult
-    func register() -> OSStatus {
-        guard hotKey == nil else { return noErr }
-        return RegisterEventHotKey(
-            UInt32(kVK_ANSI_4), UInt32(cmdKey),
-            EventHotKeyID(signature: signature, id: Self.eventID),
-            target, UInt32(kEventHotKeyExclusive), &hotKey
-        )
-    }
 
     func requestConsent() {
         guard !requestedConsent else { return }
@@ -427,7 +397,6 @@ final class ClipboardLauncher {
         }
 
         opening = true
-        unregister()
 
         // Open the normal Spotlight search bar using the macOS shortcut.
         // This avoids displaying the Apps grid before switching modes.
@@ -446,7 +415,7 @@ final class ClipboardLauncher {
             ).first {
                 self.selectClipboard(in: spotlight.processIdentifier)
             }
-            // Avoid the generated Command-4 being received as our own hotkey.
+            // Debounce repeated requests while Spotlight switches modes.
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(200)) { [weak self] in
                 self?.finish()
             }
@@ -476,16 +445,7 @@ final class ClipboardLauncher {
 
     private func finish() {
         opening = false
-        _ = register()
     }
-
-    func unregister() {
-        guard let hotKey else { return }
-        UnregisterEventHotKey(hotKey)
-        self.hotKey = nil
-    }
-
-    deinit { unregister() }
 }
 ```
 
@@ -623,22 +583,31 @@ final class EditingShortcuts {
         CGKeyCode(kVK_ANSI_A): "a", CGKeyCode(kVK_ANSI_C): "c",
         CGKeyCode(kVK_ANSI_X): "x", CGKeyCode(kVK_ANSI_V): "v",
         CGKeyCode(kVK_ANSI_S): "s", CGKeyCode(kVK_ANSI_Z): "z",
-        CGKeyCode(kVK_ANSI_F): "f"
+        CGKeyCode(kVK_ANSI_F): "f", CGKeyCode(kVK_ANSI_B): "b",
+        CGKeyCode(kVK_ANSI_I): "i", CGKeyCode(kVK_ANSI_Y): "y"
     ]
     private let riderKeys: [CGKeyCode: String] = [
         CGKeyCode(kVK_ANSI_P): "p", CGKeyCode(kVK_ANSI_Q): "q",
+        CGKeyCode(kVK_ANSI_Y): "y", CGKeyCode(kVK_ANSI_Z): "z",
         CGKeyCode(kVK_ANSI_T): "t", CGKeyCode(kVK_ANSI_K): "k",
         CGKeyCode(kVK_ANSI_Comma): ",", CGKeyCode(kVK_ANSI_Slash): "/"
     ]
     private var menuKeys = Set<CGKeyCode>()
+    private var copiedTerminalSelection = false
     private let wordNavigationKeys: Set<CGKeyCode> = [
         CGKeyCode(kVK_LeftArrow), CGKeyCode(kVK_RightArrow)
     ]
-    private let nativeControlApps: Set<String> = [
-        "com.jetbrains.rider",
+    private let terminalApps: Set<String> = [
         "com.apple.Terminal", "com.googlecode.iterm2", "dev.warp.Warp-Stable",
         "com.mitchellh.ghostty", "net.kovidgoyal.kitty", "org.alacritty"
     ]
+    private lazy var nativeControlApps = terminalApps.union(["com.jetbrains.rider", "com.microsoft.VSCode"])
+    private let clipboardLauncher: ClipboardLauncher
+
+    init(clipboardLauncher: ClipboardLauncher) {
+        self.clipboardLauncher = clipboardLauncher
+    }
+
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
     private var retryTimer: Timer?
@@ -673,6 +642,7 @@ final class EditingShortcuts {
                    (CGEventMask(1) << CGEventType.flagsChanged.rawValue) |
                    (CGEventMask(1) << CGEventType.leftMouseDown.rawValue) |
                    (CGEventMask(1) << CGEventType.rightMouseDown.rawValue) |
+                   (CGEventMask(1) << CGEventType.rightMouseUp.rawValue) |
                    (CGEventMask(1) << CGEventType.otherMouseDown.rawValue) |
                    (CGEventMask(1) << CGEventType.scrollWheel.rawValue)
         let pointer = Unmanaged.passUnretained(self).toOpaque()
@@ -682,7 +652,10 @@ final class EditingShortcuts {
                 guard let context else { return Unmanaged.passUnretained(event) }
                 let shortcuts = Unmanaged<EditingShortcuts>.fromOpaque(context).takeUnretainedValue()
                 shortcuts.trackWritingDirection(type: type, event: event)
-                if type == .flagsChanged || type == .leftMouseDown || type == .rightMouseDown || type == .otherMouseDown {
+                if type == .rightMouseDown || type == .rightMouseUp {
+                    return shortcuts.handleTerminalClick(type: type, event: event) ? nil : Unmanaged.passUnretained(event)
+                }
+                if type == .flagsChanged || type == .leftMouseDown || type == .otherMouseDown {
                     return Unmanaged.passUnretained(event)
                 }
                 if type == .scrollWheel {
@@ -714,7 +687,7 @@ final class EditingShortcuts {
         CGEvent.tapEnable(tap: port, enable: true)
         retryTimer?.invalidate()
         retryTimer = nil
-        log("Editing shortcuts enabled: Ctrl+A/C/X/V/S/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).")
+        log("Editing shortcuts enabled: system-wide menu and key undo/redo, Terminal right-click copy and Ctrl+V paste, VS Code native bindings, Win+V Clipboard History except terminals, Ctrl+A/B/C/I/X/V/S/Y/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).")
     }
 
     private func trackWritingDirection(type: CGEventType, event: CGEvent) {
@@ -812,6 +785,7 @@ final class EditingShortcuts {
             event.postToPid(pid)
             return true
         }
+        if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.microsoft.VSCode" { return false }
         // Never let a bare Home/End reach a page as a scroll command.
         guard let application = NSWorkspace.shared.frontmostApplication,
               let field = focusedElement(in: application.processIdentifier),
@@ -1023,11 +997,54 @@ final class EditingShortcuts {
         }
     }
 
+    private func handleTerminalClick(type: CGEventType, event: CGEvent) -> Bool {
+        if type == .rightMouseUp {
+            defer { copiedTerminalSelection = false }
+            return copiedTerminalSelection
+        }
+        copiedTerminalSelection = false
+        guard event.flags.intersection([.maskCommand, .maskControl, .maskShift, .maskAlternate]).isEmpty,
+              let app = NSWorkspace.shared.frontmostApplication, app.bundleIdentifier == "com.apple.Terminal",
+              let field = focusedElement(in: app.processIdentifier) else { return false }
+        AXUIElementSetMessagingTimeout(field, 0.025)
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(field, kAXSelectedTextRangeAttribute as CFString, &value) == .success,
+              let selected = value, CFGetTypeID(selected) == AXValueGetTypeID() else { return false }
+        var range = CFRange()
+        guard AXValueGetValue(selected as! AXValue, .cfRange, &range), range.length > 0 else { return false }
+
+        // Only consume clicks inside the focused terminal, not its title bar or other windows.
+        let system = AXUIElementCreateSystemWide()
+        AXUIElementSetMessagingTimeout(system, 0.025)
+        var hit: AXUIElement?
+        guard AXUIElementCopyElementAtPosition(system, Float(event.location.x), Float(event.location.y), &hit) == .success,
+              let hit, CFEqual(hit, field) else { return false }
+        copiedTerminalSelection = true
+        DispatchQueue.main.async { [weak self] in
+            _ = self?.pressMenu(["Edit", "Copy"], app: app)
+        }
+        return true
+    }
+
     private func handlePhysicalShortcut(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp else { return false }
         let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
         if type == .keyUp, menuKeys.remove(key) != nil { return true }
+        if type == .keyUp, let mapping = remappedKeys.removeValue(forKey: key) {
+            mapping.apply(to: event)
+            return false
+        }
         let modifiers = event.flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift])
+        if type == .keyDown, modifiers == .maskCommand, key == CGKeyCode(kVK_ANSI_V),
+           event.getIntegerValueField(.eventSourceUserData) != 0x434F444558454449,
+           let app = NSWorkspace.shared.frontmostApplication,
+           !terminalApps.contains(app.bundleIdentifier ?? ""), CGPreflightPostEventAccess() {
+            menuKeys.insert(key)
+            if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
+                DispatchQueue.main.async { [weak self] in self?.clipboardLauncher.open() }
+            }
+            return true
+        }
         if type == .keyDown, modifiers == .maskCommand, key == CGKeyCode(kVK_ANSI_Q) {
             menuKeys.insert(key)
             if event.getIntegerValueField(.keyboardEventAutorepeat) == 0,
@@ -1062,9 +1079,30 @@ final class EditingShortcuts {
             }
             return false
         }
-        guard !nativeControlApps.contains(app.bundleIdentifier ?? ""),
+        let terminalPaste = app.bundleIdentifier == "com.apple.Terminal" && key == CGKeyCode(kVK_ANSI_V)
+            && modifiers == .maskControl
+        guard terminalPaste || !nativeControlApps.contains(app.bundleIdentifier ?? ""),
               modifiers == .maskControl || modifiers == [.maskControl, .maskShift] else { return false }
         let shifted = modifiers.contains(.maskShift)
+        if key == CGKeyCode(kVK_ANSI_Z) || (key == CGKeyCode(kVK_ANSI_Y) && !shifted) {
+            // Native menus can execute an enabled editing command even when
+            // the focused web view ignores a translated keyboard event.
+            let redo = key == CGKeyCode(kVK_ANSI_Y)
+            let useShift = shifted || redo
+            let action = useShift ? "Redo" : "Undo"
+            if type == .keyDown, pressMenu(["Edit", action], app: app) {
+                menuKeys.insert(key)
+                return true
+            }
+            let target = redo ? CGKeyCode(kVK_ANSI_Z) : key
+            guard let letter = editingKeys[target] else { return false }
+            let value = useShift ? letter.uppercased() : letter
+            let flags: CGEventFlags = useShift ? [.maskCommand, .maskShift] : .maskCommand
+            let mapping = RemappedKey(code: target, flags: flags, character: value.utf16.first)
+            remappedKeys[key] = mapping
+            mapping.apply(to: event)
+            return false
+        }
         let chrome = app.bundleIdentifier == "com.google.Chrome"
         let path: [String]
         switch Int(key) {
@@ -1073,7 +1111,8 @@ final class EditingShortcuts {
         case kVK_ANSI_X where !shifted: path = ["Edit", "Cut"]
         case kVK_ANSI_V where !shifted: path = ["Edit", "Paste"]
         case kVK_ANSI_S where !shifted: path = ["File", chrome ? "Save Page As…" : "Save"]
-        case kVK_ANSI_Z: path = ["Edit", shifted ? "Redo" : "Undo"]
+        case kVK_ANSI_B where !shifted: path = ["Format", "Font", "Bold"]
+        case kVK_ANSI_I where !shifted: path = ["Format", "Font", "Italic"]
         case kVK_ANSI_F where !shifted: path = ["Edit", "Find", "Find…"]
         case kVK_ANSI_T where chrome: path = ["File", shifted ? "Reopen Closed Tab" : "New Tab"]
         case kVK_ANSI_N where chrome: path = ["File", shifted ? "New Incognito Window" : "New Window"]
@@ -1090,9 +1129,7 @@ final class EditingShortcuts {
                 guard let self, !app.isTerminated,
                       NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
                 if !self.pressMenu(path, app: app), let letter = self.editingKeys[key] {
-                    let value = shifted ? letter.uppercased() : letter
-                    let flags: CGEventFlags = shifted ? [.maskCommand, .maskShift] : .maskCommand
-                    let mapping = RemappedKey(code: key, flags: flags, character: value.utf16.first)
+                    let mapping = RemappedKey(code: key, flags: .maskCommand, character: letter.utf16.first)
                     let source = CGEventSource(stateID: .privateState)
                     for down in [true, false] {
                         guard let event = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down) else { return }
@@ -1139,8 +1176,9 @@ final class EditingShortcuts {
                 guard AXUIElementCopyAttributeValue(item, kAXTitleAttribute as CFString, &value) == .success,
                       let name = value as? String else { return false }
                 if name == title || (title == "Reopen Closed Tab" && name == "Reopen Closed Window") { return true }
-                if title == "Save" { return name == "Save…" || name == "Save..." }
                 if title == "Undo" || title == "Redo" { return name.hasPrefix(title + " ") }
+                if title == "Save" { return name == "Save…" || name == "Save..." }
+                if title == "Paste", app.bundleIdentifier == "com.apple.finder" { return name.hasPrefix("Paste ") }
                 if title == "Copy", app.bundleIdentifier == "com.apple.finder" { return name.hasPrefix("Copy ") }
                 return false
             }) else { return false }
@@ -1148,9 +1186,10 @@ final class EditingShortcuts {
         }
         var enabled: CFTypeRef?
         guard AXUIElementCopyAttributeValue(parent, kAXEnabledAttribute as CFString, &enabled) == .success,
-              (enabled as? NSNumber)?.boolValue == true else { return true }
-        _ = AXUIElementPerformAction(parent, kAXPressAction as CFString)
-        return true
+              (enabled as? NSNumber)?.boolValue == true else { return false }
+        let status = AXUIElementPerformAction(parent, kAXPressAction as CFString)
+        // A timeout may already have dispatched the action, so avoid repeating it.
+        return status == .success || status == .cannotComplete
     }
 
     private func handle(type: CGEventType, event: CGEvent) {
@@ -1161,6 +1200,7 @@ final class EditingShortcuts {
             suppressedChromeHistoryKeys.removeAll()
             copyingFolderLink = false
             menuKeys.removeAll()
+            copiedTerminalSelection = false
             directionGesture = .idle
             zoomScrollPoints = 0
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
@@ -1621,7 +1661,7 @@ defaults read pbs NSServicesStatus
 | `Ctrl + Shift + Tab` | تب قبلی | عملکرد موجود Chrome؛ تنظیم جدیدی اعمال نشد |
 | `Win + 1` | انتخاب تب اول در حالت پیش‌فرض | میانبر سراسری Show Apps در بخش ۱ اولویت دارد |
 | `Win + 3` | انتخاب تب سوم در حالت پیش‌فرض | میانبر سراسری Snipping Tool در بخش ۱ اولویت دارد |
-| `Win + 4` | انتخاب تب چهارم در حالت پیش‌فرض | میانبر سراسری Clipboard History در بخش ۲ اولویت دارد |
+| `Win + 4` | انتخاب تب چهارم در حالت پیش‌فرض | در Chrome آزاد است |
 
 ```bash
 # از میانبرهای فعلی Chrome بکاپ بگیرید (نبودن کلید نیز ثبت شود).
@@ -1743,7 +1783,7 @@ launchctl bootout "gui/$(id -u)/com.local.codex.finder-shortcut"
 
 | برنامهٔ پس‌زمینه | وظیفه | وضعیت اجرای خودکار |
 |---|---|---|
-| `FinderShortcut` (`com.local.codex.finder-shortcut`) | `Win + E`، `Win + 4`، بازیابی پنجره‌ها هنگام `Win + Tab` و میانبرهای ویرایشی Ctrl | LaunchAgent در زمان ورود کاربر |
+| `FinderShortcut` (`com.local.codex.finder-shortcut`) | `Win + E`، `Win + V`، بازیابی پنجره‌ها هنگام `Win + Tab` و میانبرهای ویرایشی Ctrl | LaunchAgent در زمان ورود کاربر |
 | `WindowSwitcher` (`com.local.codex.window-switcher`، نسخهٔ 0.8.0) | `Alt + Tab`، ترتیب آخرین بازدید، حرکت معکوس، انتخاب با کلیک چپ و بستن پنجره با کلیک وسط موس | اجرای خودکار هنگام ورود با LaunchAgent |
 
 - مسیر سورس Swift نسخهٔ فعلی: [main.swift](Source/WindowSwitcher/main.swift).
@@ -1794,10 +1834,10 @@ tail "$switcher_dir/registration.log"
 
 ### ۸. میانبرهای سراسری ویرایش متن با Ctrl
 
-در نسخهٔ جدید FinderShortcut یک فایل Swift به نام `EditingShortcuts.swift` اضافه شد. این کلاس از `CGEvent.tapCreate` با گزینهٔ `defaultTap` در نشست کاربر استفاده می‌کند و فقط رویدادهای KeyDown و KeyUp مربوط به `Ctrl + A/C/X/V/S/Z/F`، `Ctrl + Shift + Z`، `Ctrl + ←/→`، `Ctrl + Shift + ←/→`، `Ctrl + Backspace`، `Ctrl + Delete`، `Home`، `End`، `Ctrl + Home` و `Ctrl + End` را تغییر می‌دهد. برای ترکیب‌های حرفی پرچم Control با Command و برای دو کلید جهت، Backspace و Delete با Option جایگزین می‌شود تا فرمان عادی برنامه اجرا شود. میانبرهای اصلی Command همچنان قابل استفاده‌اند. ترکیب‌های دیگر مانند `Ctrl + Tab`، `Ctrl + Shift + T`، `Win + 4` یا `Alt + Tab` تغییر نمی‌کنند. رویداد اسکرول عمودی همراه Ctrl فقط هنگام فعال بودن Chrome برای Zoom تبدیل می‌شود. هیچ متن تایپ‌شده یا محتوای کلیپ‌بورد در لاگ ذخیره نمی‌شود. ScreenshotLauncher فقط تصویر حاصل از اسکرین‌شات درخواست‌شده با Win + Shift + 3 را در کلیپ‌بورد قرار می‌دهد.
+در نسخهٔ جدید FinderShortcut یک فایل Swift به نام `EditingShortcuts.swift` اضافه شد. این کلاس از `CGEvent.tapCreate` با گزینهٔ `defaultTap` در نشست کاربر استفاده می‌کند و فقط رویدادهای KeyDown و KeyUp مربوط به `Ctrl + A/C/X/V/S/Z/F`، `Ctrl + Shift + Z`، `Ctrl + ←/→`، `Ctrl + Shift + ←/→`، `Ctrl + Backspace`، `Ctrl + Delete`، `Home`، `End`، `Ctrl + Home` و `Ctrl + End` را تغییر می‌دهد. برای ترکیب‌های حرفی پرچم Control با Command و برای دو کلید جهت، Backspace و Delete با Option جایگزین می‌شود تا فرمان عادی برنامه اجرا شود. Win + V به تاریخچهٔ کلیپ‌بورد اختصاص دارد و در ترمینال‌ها Paste باقی می‌ماند. ترکیب‌های دیگر مانند `Ctrl + Tab`، `Ctrl + Shift + T` یا `Alt + Tab` تغییر نمی‌کنند. رویداد اسکرول عمودی همراه Ctrl فقط هنگام فعال بودن Chrome برای Zoom تبدیل می‌شود. هیچ متن تایپ‌شده یا محتوای کلیپ‌بورد در لاگ ذخیره نمی‌شود. ScreenshotLauncher فقط تصویر حاصل از اسکرین‌شات درخواست‌شده با Win + Shift + 3 را در کلیپ‌بورد قرار می‌دهد.
 
-- Rider با Keymap سفارشی Visual Studio 2026 هر هفت ترکیب را از Keymapهای `Visual Studio 2022`، `Visual Studio` و `$default` به ارث می‌برد. رویدادهای Ctrl برای Rider بدون تغییر عبور می‌کنند تا میانبرهای موجود و فرمان‌های چندمرحله‌ای مانند `Ctrl + K, Ctrl + C` حفظ شوند.
-- به درخواست کاربر، در ترمینال‌های مستقل (Terminal، iTerm2، Warp، Ghostty، Kitty و Alacritty) میانبرهای اصلی Ctrl حفظ می‌شوند. در ترمینال داخلی IDEهای دیگر، نگاشت سراسری ممکن است ورودی استاندارد ترمینال را تغییر دهد.
+- Rider با Keymap سفارشی Visual Studio 2026 هر ترکیب‌های ویرایشی را از Keymapهای `Visual Studio 2022`، `Visual Studio` و `$default` به ارث می‌برد. رویدادهای Ctrl برای Rider بدون تغییر عبور می‌کنند تا میانبرهای موجود و فرمان‌های چندمرحله‌ای مانند `Ctrl + K, Ctrl + C` حفظ شوند.
+- به‌جز Ctrl + V در Terminal اپل، در ترمینال‌های مستقل (Terminal، iTerm2، Warp، Ghostty، Kitty و Alacritty) میانبرهای اصلی Ctrl حفظ می‌شوند. در ترمینال داخلی IDEهای دیگر، نگاشت سراسری ممکن است ورودی استاندارد ترمینال را تغییر دهد.
 - هر دو مجوز قبلی و جدید با وضعیت گزارش‌شده در `registration.log` بررسی می‌شوند. پیام `Editing shortcuts enabled: Ctrl+A/C/X/V/S/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).` نشانهٔ نصب Event Tap است. در صورت تغییر فایل اجرایی ad-hoc-signed، Accessibility قدیمی ممکن است نامعتبر شود. ورودی `FinderShortcut` را در Privacy & Security → Accessibility حذف و فایل اجرایی دقیق `~/Library/Application Support/Codex/FinderShortcut/FinderShortcut` را مجدداً اضافه کنید. اگر Event Tap پس از اعطای Accessibility فعال نشود، درخواست Input Monitoring بررسی می‌شود.
 - این قابلیت با همان LaunchAgent موجود اجرا می‌شود. WindowSwitcher جداگانه است. تغییر میانبرهای بومی Spaces برای کلیدهای جهت در بخش ۹ ثبت شده است.
 - نسخهٔ فعلی FinderShortcut، سورس و LaunchAgent در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند.
@@ -1820,7 +1860,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dic
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 ```
 
-پس از کامپایل و جایگزینی FinderShortcut طبق بخش ۲، سرویس را بارگذاری کنید و Accessibility را دوباره ثبت کنید. اگر مجوز ارسال رویداد برای Win + 4 هنوز در لاگ Pending است، پس از اعطای مجوز سرویس را مجدداً راه‌اندازی کنید. تنظیمات فعلی و مقادیر اولیهٔ IDهای Spaces در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند.
+پس از کامپایل و جایگزینی FinderShortcut طبق بخش ۲، سرویس را بارگذاری کنید و Accessibility را دوباره ثبت کنید. اگر مجوز ارسال رویداد برای Win + V هنوز در لاگ Pending است، پس از اعطای مجوز سرویس را مجدداً راه‌اندازی کنید. تنظیمات فعلی و مقادیر اولیهٔ IDهای Spaces در [بکاپ جامع](Backups/Mac-Shortcuts-Backup.zip) قرار دارند.
 
 
 #### انتخاب کلمه‌به‌کلمه با Ctrl + Shift + ←/→
@@ -1966,7 +2006,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 برای اجرا هنگام ورود به حساب، فایل window-switcher/LaunchAgent.plist را از بکاپ در ~/Library/LaunchAgents/com.local.codex.window-switcher.plist قرار دهید و مسیر برنامه را با حساب مقصد تطبیق دهید. با launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.codex.window-switcher.plist" آن را ثبت کنید. دستور open -g پس از باز کردن برنامه با کد صفر پایان می‌یابد. وضعیت خود برنامه را با pgrep -x WindowSwitcher بررسی کنید.
 
-پس از راه‌اندازی مجدد مک، برای Win + 4 وضعیت مجوز Accessibility ارسال کلید در لاگ FinderShortcut را بررسی کنید. اگر انتخاب محدوده با Win + Shift + 3 انجام می‌شود ولی تصویر ذخیره نمی‌شود، در Privacy & Security → Screen & System Audio Recording مجوز FinderShortcut را بررسی کنید. پس از فعال‌سازی، سرویس را با دستور launchctl kickstart -k "gui/$(id -u)/com.local.codex.finder-shortcut" دوباره اجرا کنید. در این مک پس از فعال‌سازی و اجرای مجدد، دو تصویر ذخیره و در کلیپ‌بورد کپی شدند. اجرای WindowSwitcher از طریق LaunchAgent نیز آزمایش شد.
+پس از راه‌اندازی مجدد مک، برای Win + V وضعیت مجوز Accessibility ارسال کلید در لاگ FinderShortcut را بررسی کنید. اگر انتخاب محدوده با Win + Shift + 3 انجام می‌شود ولی تصویر ذخیره نمی‌شود، در Privacy & Security → Screen & System Audio Recording مجوز FinderShortcut را بررسی کنید. پس از فعال‌سازی، سرویس را با دستور launchctl kickstart -k "gui/$(id -u)/com.local.codex.finder-shortcut" دوباره اجرا کنید. در این مک پس از فعال‌سازی و اجرای مجدد، دو تصویر ذخیره و در کلیپ‌بورد کپی شدند. اجرای WindowSwitcher از طریق LaunchAgent نیز آزمایش شد.
 
 ### ۱۶. کپی لینک پوشه‌های انتخاب‌شده در Finder
 
@@ -1976,7 +2016,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 ### ۱۷. میانبرهای فیزیکی و زبان کیبورد
 
-در Chrome، FinderShortcut کد فیزیکی کلیدهای Ctrl + T/W/J/N/R/F/L و Ctrl + Shift + T/N را می‌خواند و فرمان‌های متناظر بخش ۴ را با AXPress از منوهای انگلیسی Chrome اجرا می‌کند. مقادیر App Shortcuts قبلی نیز ذخیره شده‌اند. برای میانبرهای ویرایش متن Ctrl + A/C/X/V/S/Z/F و Ctrl + Shift + Z، کاراکتر لاتین متناظر با کلید فیزیکی هنگام تبدیل به Command ثبت می‌شود. در Rider کلیدهای سفارشی P، Q، T، K، کاما و اسلش و در Finder میانبر Terminal نیز کاراکتر ثابت می‌گیرند. برای Win + 4، عدد 4 صریحاً به Spotlight ارسال می‌شود. نسخهٔ پیش از تغییر در rollback-physical-keys قرار دارد. اجرای سرویس و مجوزها بررسی شدند.
+در Chrome، FinderShortcut کد فیزیکی کلیدهای Ctrl + T/W/J/N/R/F/L و Ctrl + Shift + T/N را می‌خواند و فرمان‌های متناظر بخش ۴ را با AXPress از منوهای انگلیسی Chrome اجرا می‌کند. مقادیر App Shortcuts قبلی نیز ذخیره شده‌اند. برای میانبرهای ویرایش متن Ctrl + A/C/X/V/S/Z/F و Ctrl + Shift + Z، کاراکتر لاتین متناظر با کلید فیزیکی هنگام تبدیل به Command ثبت می‌شود. در Rider کلیدهای سفارشی P، Q، T، K، کاما و اسلش و در Finder میانبر Terminal نیز کاراکتر ثابت می‌گیرند. برای Win + V، عدد 4 صریحاً به Spotlight ارسال می‌شود. نسخهٔ پیش از تغییر در rollback-physical-keys قرار دارد. اجرای سرویس و مجوزها بررسی شدند.
 
 در پنجرهٔ آزمایشی Chrome با هر دو چیدمان فارسی Persian-ISIRI 2901 و انگلیسی ABC، Ctrl + T تعداد تب‌ها را از یک به دو رساند، Ctrl + W تب جدید را بست و Ctrl + Shift + T همان تب بسته‌شده را دوباره باز کرد. در چیدمان فارسی، Ctrl + R تغییر عنوان صفحهٔ آزمایشی را پس از بارگذاری مجدد نشان داد. نتیجهٔ سایر میانبرها در این آزمون تأیید نشد. در پایان، زبان کیبورد به فارسی برگشت.
 
@@ -1987,7 +2027,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 ### ۱۹. اجرای میانبرهای ویرایش با فرمان منوی برنامه
 
-برای Ctrl + A/C/X/V/S/Z/F و Ctrl + Shift + Z، سرویس ابتدا فرمان متناظر را از منوی Edit یا File برنامهٔ فعال با AXPress اجرا می‌کند. در صورت نبودن فرمان، رویداد Command متناظر مستقیم به برنامه ارسال می‌شود. در Rider و ترمینال‌های مستقل رفتار بومی حفظ شده است. کاربر عملکرد کپی، برش، چسباندن و ذخیره را تأیید کرد. در آزمون TextEdit انتخاب همه، برش، چسباندن و ذخیره موفق بودند. کپی در آزمون خودکار TextEdit تأیید نشد. نسخهٔ پیش از این تغییر در rollback-editing-menu قرار دارد.
+برای Undo و Redo ابتدا فرمان فعال منوی Edit اجرا می‌شود و در صورت نبودن آن، رویداد کلید در Event Tap تبدیل می‌شود. سایر فرمان‌های ویرایشی ابتدا از منوی برنامه اجرا می‌شوند و در صورت لزوم میانبر بومی ارسال می‌شود.
 
 ### ۲۰. خروج کامل از برنامهٔ فعال با Win + Q
 
@@ -1997,3 +2037,59 @@ FinderShortcut با کد فیزیکی Q و پرچم Command درخواست خر�
 
 در WindowSwitcher نسخهٔ 0.8.0، تصاویر با ScreenCaptureKit از قبل در حافظهٔ برنامه آماده می‌شوند. هنگام تغییر پنجرهٔ فعال و هر ۱٫۵ ثانیه، پنجره‌های تازه و تصویر پنجرهٔ فعال بررسی می‌شوند. حداکثر چهار عکس هم‌زمان تهیه می‌شود. در زمان باز شدن پنل، تصاویر آماده پیش از نمایش به کارت‌ها وصل می‌شوند. برای پنجرهٔ تازه، حداکثر ۱۵۰ میلی‌ثانیه فرصت تکمیل تصاویر وجود دارد. اگر تصویری آماده نباشد، کارت با آیکون برنامه نمایش داده می‌شود. شمار تصاویر آماده در لاگ با previews ready at presentation ثبت می‌شود. برای بازگرداندن نسخهٔ 0.7.0 از rollback-preview-cache استفاده کنید.
 کاربر نمایش یکجای پیش‌نمایش‌ها را تأیید کرد. در یک نمونه از لاگ، ۱۱ تصویر از ۱۳ کارت قبل از نمایش حاضر بودند. دو مورد دیگر با پنجره‌های معمولی قابل‌تصویربرداری تطبیق نداشتند.
+
+
+### ۲۲. میانبرهای Karabiner-Elements
+
+فایل [قواعد قابل انتقال](Settings/karabiner/shortcuts.json) چهار ترکیب دقیق را تعریف می‌کند. Alt + F4 به فرمان خروج عادی و Win + L به قفل بومی macOS متصل است. مبنای قواعد [پروژهٔ m3au/karabiner](https://github.com/m3au/karabiner) با مجوز MIT است.
+
+روی مک مقصد، پس از نصب Karabiner-Elements و تهیهٔ بکاپ از ~/.config/karabiner/karabiner.json، دو گروه از rules را به complex_modifications.rules پروفایل فعال اضافه کنید. از تکرار گروه‌هایی با همان description جلوگیری کنید. فایل کامل karabiner.json در Settings/karabiner برای مراجعه به تنظیمات مک مبدأ است. برای بازگرداندن نسخهٔ قبل روی مک مبدأ، فایل before-five-shortcuts.json در همان پوشه موجود است.
+
+
+### ۲۳. Terminal و VS Code
+
+در Terminal اپل، Karabiner کلیدهای Home و End را به Ctrl + A و Ctrl + E برای رفتن به ابتدا و انتهای خط فرمان zsh تبدیل می‌کند. Ctrl + V فرمان Paste را اجرا می‌کند. راست‌کلیک روی ناحیهٔ متنی فعال با انتخاب غیرخالی فرمان Copy را اجرا می‌کند. در نبود انتخاب، منوی زمینه باز می‌شود. Ctrl + C در Terminal اپل برای توقف فرمان حفظ شده است.
+
+در VS Code، FinderShortcut کلیدهای ویرایش و جابه‌جایی متن را به برنامه واگذار می‌کند. Ctrl + Y در ادیتور به Redo اولویت می‌دهد. فایل keybindings.json میانبرهای افزونهٔ Visual Studio را در پروفایل کاربر لغو و میانبرهای ویندوز را تعریف می‌کند. در ترمینال داخلی Ctrl + C با انتخاب متن کپی می‌کند و بدون انتخاب برای توقف فرمان است.
+
+روی مک مقصد، فایل [keybindings.json](Settings/vscode/keybindings.json) را در ~/Library/Application Support/Code/User/ قرار دهید. اگر از قبل فایل وجود دارد، بکاپ بگیرید و قواعد را با حفظ موارد شخصی ادغام کنید. نسخهٔ 1.151.1 شامل ۱۲۶۱ قاعدهٔ ویندوز با شروط اصلی، حذف میانبرهای متفاوت مک و افزونهٔ Visual Studio و دو قاعدهٔ اختصاصی برای Paste ترمینال است. دو گزینهٔ [ترمینال](Settings/vscode/terminal-settings.json) را در settings.json ادغام کنید. برای بازگرداندن میانبرهای قبلی، [نسخهٔ پیشین](Settings/vscode/before-windows-keymap/keybindings.json) را جایگزین کنید.
+
+
+### ۲۴. میانبرهای ویرایش و Redo
+
+FinderShortcut در سطح نشست کاربر، ابتدا فرمان فعال Undo یا Redo را از منوی Edit اجرا می‌کند. در صورت نبودن فرمان فعال، Ctrl + Z را به Command + Z و Ctrl + Y و Ctrl + Shift + Z را به Command + Shift + Z تبدیل می‌کند. Ctrl + A/B/C/F/I/S/V/X از طریق فرمان منو و در صورت لزوم ارسال میانبر بومی به برنامهٔ فعال انجام می‌شوند. در Rider فرمان Redo از کی‌مپ Visual Studio به ارث می‌رسد. در VS Code برای Ctrl + Y در ادیتور اولویت Redo تعریف شده است. ترمینال‌ها میانبرهای شِل را حفظ می‌کنند. Redo به وجود تغییر قابل بازانجام نیاز دارد.
+
+
+### ۲۵. وضعیت فعلی Karabiner و WindowSwitcher
+
+FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. این فایل چهار گروه و ۲۶ نگاشت دارد. WindowSwitcher همچنان مدیریت Alt + Tab و Win Snap را انجام می‌دهد. Home، End، Ctrl + Home و Ctrl + End بیرون از Terminal در این قواعد تعریف نشده‌اند تا با Win Snap تداخل نداشته باشند.
+
+Ctrl + Y طبق JSON ریپو به Cmd + Shift + Z تبدیل می‌شود. در README خروجی Cmd + Shift + Y نوشته شده است. در Chrome کلیدهای Ctrl + T/W/N/F/L توسط Karabiner به Command تبدیل می‌شوند و تنظیمات متداخل منوی Chrome حذف شده‌اند. برای Win + L از قفل بومی macOS استفاده شده چون CGSession روی این مک وجود ندارد. برای حفظ میانبرهای شِل و ادیتورها، قواعد عمومی ویرایش در Terminal، Rider و VS Code مستثنا هستند.
+
+برای بازگشت به وضعیت قبلی، ابتدا فایل [بکاپ Karabiner](Settings/karabiner/before-finder-disable.json) را به مسیر ~/.config/karabiner/karabiner.json برگردانید. سپس در صورت نیاز سرویس FinderShortcut را با دستورهای زیر دوباره فعال کنید.
+
+```bash
+launchctl enable "gui/$(id -u)/com.local.codex.finder-shortcut"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.codex.finder-shortcut.plist"
+```
+
+
+### ۲۶. FinderShortcutMini و Karabiner
+
+نسخهٔ قدیمی FinderShortcut غیرفعال است. [FinderShortcutMini](Source/FinderShortcutMini/main.swift) با LaunchAgent جداگانه هنگام ورود به حساب اجرا می‌شود. در پروفایل Karabiner، Win + V به یک کلید داخلی F18 با چهار Modifier می‌رسد و Mini تاریخچهٔ Spotlight را باز می‌کند. Ctrl + V در برنامه‌ها برای Paste است. Mini برای Ctrl + Shift + Z قاعده‌ای ندارد. Ctrl + Y در Karabiner به Command + Shift + Z تبدیل می‌شود.
+
+Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + ←/→ تبدیل می‌شود و فقط برای حرکت کلمه‌به‌کلمه است. در Terminal اپل، Karabiner از Escape سپس B یا F برای حرکت در zsh استفاده می‌کند. Rider و VS Code میانبرهای خود را اجرا می‌کنند. Win Snap در WindowSwitcher مدیریت می‌شود. Home و End و ترکیب‌های Ctrl با آن‌ها در Mini به صورت رویداد ویرایش علامت‌گذاری می‌شوند تا WindowSwitcher آن‌ها را دریافت نکند.
+
+برای انتقال، [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. [نسخهٔ قبل از Mini](Settings/karabiner/before-mini.json) برای بازگرداندن تنظیمات روی همین مک است. برای توقف Mini ابتدا تنظیمات Karabiner را بازگردانید و سپس سرویس Mini را با launchctl disable و bootout غیرفعال کنید.
+
+
+### ۲۷. اسکرول خودکار با کلیک وسط موس
+
+در [AutoScroll.swift](Source/FinderShortcutMini/AutoScroll.swift) کلیک وسط روی بخش قابل اسکرول، نشانگر شروع را نمایش می‌دهد. حرکت موس در چهار جهت سرعت و جهت اسکرول را تعیین می‌کند. در فاصلهٔ ۱۲ پیکسلی از نقطهٔ شروع، اسکرول متوقف می‌شود. برای خروج کلیک کنید، چرخ موس را بچرخانید یا Esc بزنید. با نگه داشتن دکمهٔ وسط و حرکت موس، اسکرول هنگام رها کردن دکمه پایان می‌یابد.
+
+این قابلیت در برنامه‌هایی کار می‌کند که ناحیهٔ محتوا را به Accessibility معرفی می‌کنند و رویداد Scroll Wheel را می‌پذیرند. کلیک روی لینک، دکمه، نوار ابزار و کلیک همراه کلیدهای کمکی به خود برنامه واگذار می‌شود. برای اسکرول پیوسته، رویداد چرخ در مکان فعلی نشانگر ارسال می‌شود.
+
+
+### ۲۸. Home و End در ویرایشگرهای تحت وب
+
+اگر برنامه فیلد فعال را مستقیماً گزارش نکند، [FinderShortcutMini](Source/FinderShortcutMini/EditingShortcuts.swift) در پنجرهٔ فعال، فیلد متنی دارای فوکوس را در WebView پیدا می‌کند. چه فیلد مستقیم گزارش شود و چه از راه WebView پیدا شود، ابتدا و انتهای سطر از محدودهٔ منطقی همان سطر به دست می‌آید، مستقل از زبان کیبورد. این روش برای کادر پیام Teams نیز به کار می‌رود. محتوای پیام ذخیره نمی‌شود.

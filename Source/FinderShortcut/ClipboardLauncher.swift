@@ -4,28 +4,8 @@ import CoreGraphics
 
 // Uses the system Spotlight shortcuts. It never reads the pasteboard.
 final class ClipboardLauncher {
-    static let eventID: UInt32 = 2
-
-    private let signature: OSType
-    private let target: EventTargetRef
-    private var hotKey: EventHotKeyRef?
     private var opening = false
     private var requestedConsent = false
-
-    init(signature: OSType, target: EventTargetRef) {
-        self.signature = signature
-        self.target = target
-    }
-
-    @discardableResult
-    func register() -> OSStatus {
-        guard hotKey == nil else { return noErr }
-        return RegisterEventHotKey(
-            UInt32(kVK_ANSI_4), UInt32(cmdKey),
-            EventHotKeyID(signature: signature, id: Self.eventID),
-            target, UInt32(kEventHotKeyExclusive), &hotKey
-        )
-    }
 
     func requestConsent() {
         guard !requestedConsent else { return }
@@ -44,7 +24,6 @@ final class ClipboardLauncher {
         }
 
         opening = true
-        unregister()
 
         // Open the normal Spotlight search bar using the macOS shortcut.
         // This avoids displaying the Apps grid before switching modes.
@@ -63,7 +42,7 @@ final class ClipboardLauncher {
             ).first {
                 self.selectClipboard(in: spotlight.processIdentifier)
             }
-            // Avoid the generated Command-4 being received as our own hotkey.
+            // Debounce repeated requests while Spotlight switches modes.
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(200)) { [weak self] in
                 self?.finish()
             }
@@ -93,14 +72,5 @@ final class ClipboardLauncher {
 
     private func finish() {
         opening = false
-        _ = register()
     }
-
-    func unregister() {
-        guard let hotKey else { return }
-        UnregisterEventHotKey(hotKey)
-        self.hotKey = nil
-    }
-
-    deinit { unregister() }
 }

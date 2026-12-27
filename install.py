@@ -27,25 +27,25 @@ def plist(path):
 def build(temp):
     apps = {}
     agents = {}
-    for name, label in [('FinderShortcut', 'finder-shortcut'), ('WindowSwitcher', 'window-switcher')]:
+    for name, label in [('WindowSwitcher', 'window-switcher'),
+                        ('FinderShortcutMini', 'finder-shortcut-mini')]:
         source = temp / name
         shutil.copytree(ROOT / 'Source' / name, source)
         identifier = 'com.local.codex.' + label
         agent = plist(ROOT / 'LaunchAgents' / (identifier + '.plist'))
         assert agent['Label'] == identifier and agent['RunAtLoad']
         directory = SUPPORT / 'Codex' / name
-        if name == 'FinderShortcut':
-            (source / 'FinderShortcut.swift').rename(source / 'main.swift')
+        if name == 'FinderShortcutMini':
             app = binary = source / name
             signing = ['--identifier', identifier]
             agent['ProgramArguments'] = [str(directory / name)]
             agent['StandardErrorPath'] = str(directory / 'registration.log')
         else:
+            signing = []
             app = source / 'WindowSwitcher.app'
             binary = app / 'Contents/MacOS/WindowSwitcher'
             binary.parent.mkdir(parents=True)
             shutil.copy2(source / 'Info.plist', app / 'Contents')
-            signing = []
             agent['ProgramArguments'] = ['/usr/bin/open', '-g', str(directory / app.name)]
         run('swiftc', '-O', *sorted(source.glob('*.swift')), '-o', binary)
         run('codesign', '--force', '--sign', '-', *signing, app)
@@ -126,10 +126,16 @@ def main():
         if not args.apply:
             print('Build, signatures and agent checks passed. No installation.')
             return
-        for app in ('Google Chrome', 'rider', 'FinderShortcut', 'WindowSwitcher'):
+        for app in ('Google Chrome', 'rider', 'FinderShortcut', 'FinderShortcutMini', 'WindowSwitcher'):
             if subprocess.run(['pgrep', '-x', app], stdout=subprocess.DEVNULL).returncode == 0:
                 parser.error('Close before installation: ' + app)
-        backup([*apps, *agents, *files], commands)
+        finder = LIB / 'LaunchAgents/com.local.codex.finder-shortcut.plist'
+        backup([*apps, *agents, *files, finder], commands)
+        if finder.exists():
+            label = GUI + '/' + finder.stem
+            run('launchctl', 'disable', label)
+            if subprocess.run(['launchctl', 'print', label], capture_output=True).returncode == 0:
+                run('launchctl', 'bootout', label)
         for path in agents:
             label = GUI + '/' + path.stem
             if subprocess.run(['launchctl', 'print', label], capture_output=True).returncode == 0:
@@ -150,7 +156,7 @@ def main():
         refresh = Path('/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings')
         if refresh.exists():
             run(refresh, '-u', check=False)
-        print('Grant Accessibility and Screen Recording to both helpers. Reopen Chrome and Rider.')
+        print('Grant Accessibility and Screen Recording to WindowSwitcher and FinderShortcutMini. Reopen Chrome and Rider.')
 
 
 if __name__ == '__main__':

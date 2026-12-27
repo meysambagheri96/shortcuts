@@ -4,22 +4,12 @@
 <dict>
 	<key>NSUserKeyEquivalents</key>
 	<dict>
-		<key>Close Tab</key>
-		<string>^w</string>
 		<key>Downloads</key>
 		<string>^j</string>
-		<key>Find…</key>
-		<string>^f</string>
 		<key>Force Reload This Page</key>
 		<string>^r</string>
 		<key>New Incognito Window</key>
 		<string>^$n</string>
-		<key>New Tab</key>
-		<string>^t</string>
-		<key>New Window</key>
-		<string>^n</string>
-		<key>Open Location…</key>
-		<string>^l</string>
 		<key>Reload This Page</key>
 		<string></string>
 		<key>Reopen Closed Tab</key>

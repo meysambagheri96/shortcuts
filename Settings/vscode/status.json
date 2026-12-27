@@ -1,6 +1,13 @@
 {
-  "custom_keybindings_file_present": false,
+  "custom_keybindings_file_present": true,
   "visual_studio_keymap_extensions": [
     "ms-vscode.vs-keybindings-0.2.1"
-  ]
+  ],
+  "custom_keybindings_file": "keybindings.json",
+  "visual_studio_keymap_overridden": true,
+  "version": "1.151.1",
+  "windows_defaults": 1261,
+  "mac_and_extension_removals": 771,
+  "terminal_paste_overrides": 2,
+  "editor_redo_overrides": 2
 }

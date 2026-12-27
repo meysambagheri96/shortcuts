@@ -33,22 +33,31 @@ final class EditingShortcuts {
         CGKeyCode(kVK_ANSI_A): "a", CGKeyCode(kVK_ANSI_C): "c",
         CGKeyCode(kVK_ANSI_X): "x", CGKeyCode(kVK_ANSI_V): "v",
         CGKeyCode(kVK_ANSI_S): "s", CGKeyCode(kVK_ANSI_Z): "z",
-        CGKeyCode(kVK_ANSI_F): "f"
+        CGKeyCode(kVK_ANSI_F): "f", CGKeyCode(kVK_ANSI_B): "b",
+        CGKeyCode(kVK_ANSI_I): "i", CGKeyCode(kVK_ANSI_Y): "y"
     ]
     private let riderKeys: [CGKeyCode: String] = [
         CGKeyCode(kVK_ANSI_P): "p", CGKeyCode(kVK_ANSI_Q): "q",
+        CGKeyCode(kVK_ANSI_Y): "y", CGKeyCode(kVK_ANSI_Z): "z",
         CGKeyCode(kVK_ANSI_T): "t", CGKeyCode(kVK_ANSI_K): "k",
         CGKeyCode(kVK_ANSI_Comma): ",", CGKeyCode(kVK_ANSI_Slash): "/"
     ]
     private var menuKeys = Set<CGKeyCode>()
+    private var copiedTerminalSelection = false
     private let wordNavigationKeys: Set<CGKeyCode> = [
         CGKeyCode(kVK_LeftArrow), CGKeyCode(kVK_RightArrow)
     ]
-    private let nativeControlApps: Set<String> = [
-        "com.jetbrains.rider",
+    private let terminalApps: Set<String> = [
         "com.apple.Terminal", "com.googlecode.iterm2", "dev.warp.Warp-Stable",
         "com.mitchellh.ghostty", "net.kovidgoyal.kitty", "org.alacritty"
     ]
+    private lazy var nativeControlApps = terminalApps.union(["com.jetbrains.rider", "com.microsoft.VSCode"])
+    private let clipboardLauncher: ClipboardLauncher
+
+    init(clipboardLauncher: ClipboardLauncher) {
+        self.clipboardLauncher = clipboardLauncher
+    }
+
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
     private var retryTimer: Timer?
@@ -83,6 +92,7 @@ final class EditingShortcuts {
                    (CGEventMask(1) << CGEventType.flagsChanged.rawValue) |
                    (CGEventMask(1) << CGEventType.leftMouseDown.rawValue) |
                    (CGEventMask(1) << CGEventType.rightMouseDown.rawValue) |
+                   (CGEventMask(1) << CGEventType.rightMouseUp.rawValue) |
                    (CGEventMask(1) << CGEventType.otherMouseDown.rawValue) |
                    (CGEventMask(1) << CGEventType.scrollWheel.rawValue)
         let pointer = Unmanaged.passUnretained(self).toOpaque()
@@ -92,7 +102,10 @@ final class EditingShortcuts {
                 guard let context else { return Unmanaged.passUnretained(event) }
                 let shortcuts = Unmanaged<EditingShortcuts>.fromOpaque(context).takeUnretainedValue()
                 shortcuts.trackWritingDirection(type: type, event: event)
-                if type == .flagsChanged || type == .leftMouseDown || type == .rightMouseDown || type == .otherMouseDown {
+                if type == .rightMouseDown || type == .rightMouseUp {
+                    return shortcuts.handleTerminalClick(type: type, event: event) ? nil : Unmanaged.passUnretained(event)
+                }
+                if type == .flagsChanged || type == .leftMouseDown || type == .otherMouseDown {
                     return Unmanaged.passUnretained(event)
                 }
                 if type == .scrollWheel {
@@ -124,7 +137,7 @@ final class EditingShortcuts {
         CGEvent.tapEnable(tap: port, enable: true)
         retryTimer?.invalidate()
         retryTimer = nil
-        log("Editing shortcuts enabled: Ctrl+A/C/X/V/S/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).")
+        log("Editing shortcuts enabled: system-wide menu and key undo/redo, Terminal right-click copy and Ctrl+V paste, VS Code native bindings, Win+V Clipboard History except terminals, Ctrl+A/B/C/I/X/V/S/Y/Z/F, Ctrl+Shift+Z, Ctrl(+Shift)+Left/Right, Ctrl+Backspace/Delete, Home/End, Ctrl(+Shift)+Home/End, Ctrl+Wheel Zoom and Ctrl+Left/Right history (Chrome only; native Command+Left/Right history suppressed).")
     }
 
     private func trackWritingDirection(type: CGEventType, event: CGEvent) {
@@ -222,6 +235,7 @@ final class EditingShortcuts {
             event.postToPid(pid)
             return true
         }
+        if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.microsoft.VSCode" { return false }
         // Never let a bare Home/End reach a page as a scroll command.
         guard let application = NSWorkspace.shared.frontmostApplication,
               let field = focusedElement(in: application.processIdentifier),
@@ -433,11 +447,54 @@ final class EditingShortcuts {
         }
     }
 
+    private func handleTerminalClick(type: CGEventType, event: CGEvent) -> Bool {
+        if type == .rightMouseUp {
+            defer { copiedTerminalSelection = false }
+            return copiedTerminalSelection
+        }
+        copiedTerminalSelection = false
+        guard event.flags.intersection([.maskCommand, .maskControl, .maskShift, .maskAlternate]).isEmpty,
+              let app = NSWorkspace.shared.frontmostApplication, app.bundleIdentifier == "com.apple.Terminal",
+              let field = focusedElement(in: app.processIdentifier) else { return false }
+        AXUIElementSetMessagingTimeout(field, 0.025)
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(field, kAXSelectedTextRangeAttribute as CFString, &value) == .success,
+              let selected = value, CFGetTypeID(selected) == AXValueGetTypeID() else { return false }
+        var range = CFRange()
+        guard AXValueGetValue(selected as! AXValue, .cfRange, &range), range.length > 0 else { return false }
+
+        // Only consume clicks inside the focused terminal, not its title bar or other windows.
+        let system = AXUIElementCreateSystemWide()
+        AXUIElementSetMessagingTimeout(system, 0.025)
+        var hit: AXUIElement?
+        guard AXUIElementCopyElementAtPosition(system, Float(event.location.x), Float(event.location.y), &hit) == .success,
+              let hit, CFEqual(hit, field) else { return false }
+        copiedTerminalSelection = true
+        DispatchQueue.main.async { [weak self] in
+            _ = self?.pressMenu(["Edit", "Copy"], app: app)
+        }
+        return true
+    }
+
     private func handlePhysicalShortcut(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp else { return false }
         let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
         if type == .keyUp, menuKeys.remove(key) != nil { return true }
+        if type == .keyUp, let mapping = remappedKeys.removeValue(forKey: key) {
+            mapping.apply(to: event)
+            return false
+        }
         let modifiers = event.flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift])
+        if type == .keyDown, modifiers == .maskCommand, key == CGKeyCode(kVK_ANSI_V),
+           event.getIntegerValueField(.eventSourceUserData) != 0x434F444558454449,
+           let app = NSWorkspace.shared.frontmostApplication,
+           !terminalApps.contains(app.bundleIdentifier ?? ""), CGPreflightPostEventAccess() {
+            menuKeys.insert(key)
+            if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
+                DispatchQueue.main.async { [weak self] in self?.clipboardLauncher.open() }
+            }
+            return true
+        }
         if type == .keyDown, modifiers == .maskCommand, key == CGKeyCode(kVK_ANSI_Q) {
             menuKeys.insert(key)
             if event.getIntegerValueField(.keyboardEventAutorepeat) == 0,
@@ -472,9 +529,30 @@ final class EditingShortcuts {
             }
             return false
         }
-        guard !nativeControlApps.contains(app.bundleIdentifier ?? ""),
+        let terminalPaste = app.bundleIdentifier == "com.apple.Terminal" && key == CGKeyCode(kVK_ANSI_V)
+            && modifiers == .maskControl
+        guard terminalPaste || !nativeControlApps.contains(app.bundleIdentifier ?? ""),
               modifiers == .maskControl || modifiers == [.maskControl, .maskShift] else { return false }
         let shifted = modifiers.contains(.maskShift)
+        if key == CGKeyCode(kVK_ANSI_Z) || (key == CGKeyCode(kVK_ANSI_Y) && !shifted) {
+            // Native menus can execute an enabled editing command even when
+            // the focused web view ignores a translated keyboard event.
+            let redo = key == CGKeyCode(kVK_ANSI_Y)
+            let useShift = shifted || redo
+            let action = useShift ? "Redo" : "Undo"
+            if type == .keyDown, pressMenu(["Edit", action], app: app) {
+                menuKeys.insert(key)
+                return true
+            }
+            let target = redo ? CGKeyCode(kVK_ANSI_Z) : key
+            guard let letter = editingKeys[target] else { return false }
+            let value = useShift ? letter.uppercased() : letter
+            let flags: CGEventFlags = useShift ? [.maskCommand, .maskShift] : .maskCommand
+            let mapping = RemappedKey(code: target, flags: flags, character: value.utf16.first)
+            remappedKeys[key] = mapping
+            mapping.apply(to: event)
+            return false
+        }
         let chrome = app.bundleIdentifier == "com.google.Chrome"
         let path: [String]
         switch Int(key) {
@@ -483,7 +561,8 @@ final class EditingShortcuts {
         case kVK_ANSI_X where !shifted: path = ["Edit", "Cut"]
         case kVK_ANSI_V where !shifted: path = ["Edit", "Paste"]
         case kVK_ANSI_S where !shifted: path = ["File", chrome ? "Save Page As…" : "Save"]
-        case kVK_ANSI_Z: path = ["Edit", shifted ? "Redo" : "Undo"]
+        case kVK_ANSI_B where !shifted: path = ["Format", "Font", "Bold"]
+        case kVK_ANSI_I where !shifted: path = ["Format", "Font", "Italic"]
         case kVK_ANSI_F where !shifted: path = ["Edit", "Find", "Find…"]
         case kVK_ANSI_T where chrome: path = ["File", shifted ? "Reopen Closed Tab" : "New Tab"]
         case kVK_ANSI_N where chrome: path = ["File", shifted ? "New Incognito Window" : "New Window"]
@@ -500,9 +579,7 @@ final class EditingShortcuts {
                 guard let self, !app.isTerminated,
                       NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
                 if !self.pressMenu(path, app: app), let letter = self.editingKeys[key] {
-                    let value = shifted ? letter.uppercased() : letter
-                    let flags: CGEventFlags = shifted ? [.maskCommand, .maskShift] : .maskCommand
-                    let mapping = RemappedKey(code: key, flags: flags, character: value.utf16.first)
+                    let mapping = RemappedKey(code: key, flags: .maskCommand, character: letter.utf16.first)
                     let source = CGEventSource(stateID: .privateState)
                     for down in [true, false] {
                         guard let event = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down) else { return }
@@ -549,8 +626,9 @@ final class EditingShortcuts {
                 guard AXUIElementCopyAttributeValue(item, kAXTitleAttribute as CFString, &value) == .success,
                       let name = value as? String else { return false }
                 if name == title || (title == "Reopen Closed Tab" && name == "Reopen Closed Window") { return true }
-                if title == "Save" { return name == "Save…" || name == "Save..." }
                 if title == "Undo" || title == "Redo" { return name.hasPrefix(title + " ") }
+                if title == "Save" { return name == "Save…" || name == "Save..." }
+                if title == "Paste", app.bundleIdentifier == "com.apple.finder" { return name.hasPrefix("Paste ") }
                 if title == "Copy", app.bundleIdentifier == "com.apple.finder" { return name.hasPrefix("Copy ") }
                 return false
             }) else { return false }
@@ -558,9 +636,10 @@ final class EditingShortcuts {
         }
         var enabled: CFTypeRef?
         guard AXUIElementCopyAttributeValue(parent, kAXEnabledAttribute as CFString, &enabled) == .success,
-              (enabled as? NSNumber)?.boolValue == true else { return true }
-        _ = AXUIElementPerformAction(parent, kAXPressAction as CFString)
-        return true
+              (enabled as? NSNumber)?.boolValue == true else { return false }
+        let status = AXUIElementPerformAction(parent, kAXPressAction as CFString)
+        // A timeout may already have dispatched the action, so avoid repeating it.
+        return status == .success || status == .cannotComplete
     }
 
     private func handle(type: CGEventType, event: CGEvent) {
@@ -571,6 +650,7 @@ final class EditingShortcuts {
             suppressedChromeHistoryKeys.removeAll()
             copyingFolderLink = false
             menuKeys.removeAll()
+            copiedTerminalSelection = false
             directionGesture = .idle
             zoomScrollPoints = 0
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }

@@ -3,7 +3,6 @@ import Carbon
 import Foundation
 
 private let finderHotKey = EventHotKeyID(signature: 0x46494E44, id: 1)
-private var clipboardLauncher: ClipboardLauncher?
 private var screenshotLauncher: ScreenshotLauncher?
 
 private func log(_ message: String) {
@@ -40,8 +39,6 @@ let handlerStatus = InstallEventHandler(eventTarget, { _, event, _ in
     switch received.id {
     case finderHotKey.id:
         if !openFinder() { log("Finder could not open the Home folder.") }
-    case ClipboardLauncher.eventID:
-        clipboardLauncher?.open()
     case ScreenshotLauncher.eventID:
         screenshotLauncher?.capture()
     default:
@@ -70,17 +67,6 @@ let restorer = AppSwitchWindowRestorer()
 restorer.start()
 log("Application-window restoration enabled.")
 if let eventTarget {
-    let launcher = ClipboardLauncher(signature: finderHotKey.signature, target: eventTarget)
-    clipboardLauncher = launcher
-    let clipboardStatus = launcher.register()
-    if clipboardStatus == noErr {
-        log("Command-4 registered for Spotlight Clipboard History.")
-        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500)) {
-            launcher.requestConsent()
-        }
-    } else {
-        log("Unable to register Command-4: \(clipboardStatus)")
-    }
     let screenshot = ScreenshotLauncher(signature: finderHotKey.signature, target: eventTarget)
     screenshotLauncher = screenshot
     let screenshotStatus = screenshot.register()
@@ -90,14 +76,17 @@ if let eventTarget {
         log("Unable to register Command-Shift-3: \(screenshotStatus)")
     }
 }
-let editingShortcuts = EditingShortcuts()
+let launcher = ClipboardLauncher()
+let editingShortcuts = EditingShortcuts(clipboardLauncher: launcher)
+DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500)) {
+    launcher.requestConsent()
+}
 editingShortcuts.start()
 let dockClickToggle = DockClickToggle(restorer: restorer)
 dockClickToggle.start()
 withExtendedLifetime((restorer, editingShortcuts, dockClickToggle)) { app.run() }
 dockClickToggle.stop()
 editingShortcuts.stop()
-clipboardLauncher?.unregister()
 screenshotLauncher?.unregister()
 if let hotKey { UnregisterEventHotKey(hotKey) }
 if let eventHandler { RemoveEventHandler(eventHandler) }

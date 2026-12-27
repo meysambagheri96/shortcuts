@@ -1,0 +1,8 @@
+{
+  "custom_keybindings_file_present": true,
+  "visual_studio_keymap_extensions": [
+    "ms-vscode.vs-keybindings-0.2.1"
+  ],
+  "custom_keybindings_file": "keybindings.json",
+  "visual_studio_keymap_overridden": true
+}
