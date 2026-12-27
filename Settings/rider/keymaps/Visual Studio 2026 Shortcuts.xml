@@ -3,6 +3,18 @@
     <keyboard-shortcut first-keystroke="ctrl k" second-keystroke="w" />
     <keyboard-shortcut first-keystroke="ctrl k" second-keystroke="ctrl w" />
   </action>
+  <action id="BuildCurrentProject">
+    <keyboard-shortcut first-keystroke="ctrl b" />
+  </action>
+  <action id="BuildProject" />
+  <action id="BuildWholeSolutionAction">
+    <keyboard-shortcut first-keystroke="shift ctrl b" />
+  </action>
+  <action id="CancelBuildAction">
+    <keyboard-shortcut first-keystroke="ctrl pause" />
+    <keyboard-shortcut first-keystroke="ctrl cancel" />
+    <keyboard-shortcut first-keystroke="ctrl alt shift f7" />
+  </action>
   <action id="CommentByLineComment">
     <keyboard-shortcut first-keystroke="ctrl alt slash" />
     <keyboard-shortcut first-keystroke="ctrl alt divide" />
@@ -13,22 +25,50 @@
     <keyboard-shortcut first-keystroke="ctrl slash" />
   </action>
   <action id="Debug">
-    <keyboard-shortcut first-keystroke="alt f5" />
     <keyboard-shortcut first-keystroke="f5" />
   </action>
   <action id="EditorNextWord">
     <keyboard-shortcut first-keystroke="ctrl right" />
   </action>
-  <action id="GotoAction">
-    <keyboard-shortcut first-keystroke="ctrl q" />
-    <keyboard-shortcut first-keystroke="shift ctrl p" />
+  <action id="EvaluateExpression">
+    <keyboard-shortcut first-keystroke="shift f9" />
+    <keyboard-shortcut first-keystroke="ctrl alt q" />
   </action>
-  <action id="Print" />
+  <action id="Pause">
+    <keyboard-shortcut first-keystroke="ctrl alt cancel" />
+  </action>
+  <action id="Rerun">
+    <keyboard-shortcut first-keystroke="shift ctrl f5" />
+  </action>
+  <action id="Resume">
+    <keyboard-shortcut first-keystroke="f5" />
+  </action>
+  <action id="Run">
+    <keyboard-shortcut first-keystroke="ctrl f5" />
+  </action>
   <action id="RunAnything" />
-  <action id="SearchEverywhere">
-    <keyboard-gesture-shortcut keystroke="shift shift" modifier="dblClick" />
-    <keyboard-shortcut first-keystroke="ctrl t" />
-    <keyboard-shortcut first-keystroke="ctrl comma" />
-    <keyboard-shortcut first-keystroke="ctrl p" />
+  <action id="RunToCursor">
+    <keyboard-shortcut first-keystroke="ctrl f10" />
+  </action>
+  <action id="StepInto">
+    <keyboard-shortcut first-keystroke="f11" />
+  </action>
+  <action id="StepOut">
+    <keyboard-shortcut first-keystroke="shift f11" />
+  </action>
+  <action id="StepOver">
+    <keyboard-shortcut first-keystroke="f10" />
+  </action>
+  <action id="Stop">
+    <keyboard-shortcut first-keystroke="shift f5" />
+  </action>
+  <action id="ToggleLineBreakpoint">
+    <keyboard-shortcut first-keystroke="f9" />
+  </action>
+  <action id="ViewBreakpoints">
+    <keyboard-shortcut first-keystroke="ctrl alt b" />
+  </action>
+  <action id="XDebugger.AttachToProcess">
+    <keyboard-shortcut first-keystroke="ctrl alt p" />
   </action>
 </keymap>

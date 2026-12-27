@@ -103,6 +103,8 @@ The physical **Win + V** goes through a dedicated F18 combination to FinderShort
 
 ### macOS and Finder
 
+F1–F12 act as standard function keys. Hold Fn for the keyboard’s system functions, such as dictation on F5. The installer enables this setting for the current macOS account.
+
 | Shortcut | Action |
 | --- | --- |
 | Win + 1 | Show Apps |
@@ -122,7 +124,7 @@ The physical **Win + V** goes through a dedicated F18 combination to FinderShort
 - **Chrome** uses Karabiner for Ctrl + T/W/N/F/L. The [Chrome menu overrides](Settings/preferences/chrome-menu-shortcuts.plist) add Ctrl + J for downloads, Ctrl + R for a hard reload, F5 for a normal reload, Ctrl + Shift + N for Incognito and Ctrl + Shift + T to reopen a closed tab or window. Ctrl + Tab and Ctrl + Shift + Tab cycle tabs.
 - **Apple Terminal** uses Home and End for the start and end of the shell line. Ctrl + ←/→ sends Escape followed by B/F for zsh word movement. Ctrl + C still interrupts a running command.
 - **VS Code** uses the [Windows keymap](Settings/vscode/keybindings.json) from version 1.151.1 with [integrated terminal settings](Settings/vscode/terminal-settings.json). Ctrl + W closes the editor, Ctrl + T searches workspace symbols, Ctrl + P opens files, Ctrl + Shift + P opens commands, Ctrl + B toggles the sidebar and Ctrl + I triggers suggestions. Ctrl + V pastes into the integrated terminal.
-- **Rider** uses [Visual Studio 2026 Shortcuts](Settings/rider/keymaps/Visual%20Studio%202026%20Shortcuts.xml), based on Visual Studio 2022. F5 starts debugging, F12 goes to the definition, Ctrl + P searches everywhere, Ctrl + Shift + P opens Find Action and Ctrl + / toggles line comments.
+- **Rider** uses [Visual Studio 2026 Shortcuts](Settings/rider/keymaps/Visual%20Studio%202026%20Shortcuts.xml), based on Visual Studio 2022. F5 starts debugging or resumes a paused session, Ctrl + F5 runs without debugging, Shift + F5 stops, and Ctrl + Shift + B builds the solution. Ctrl + B builds the current project. Ctrl + Pause/Break cancels a build. On this Mac, Karabiner maps Ctrl + Pause, Ctrl + Break or Ctrl + F15 to Ctrl + Alt + Shift + F7 only in Rider. Ctrl + Shift + F5 restarts, F9 toggles a breakpoint, F10 steps over, F11 steps into, Shift + F11 steps out and Ctrl + F10 runs to the cursor. F12 goes to the definition, Ctrl + T searches everywhere, Ctrl + Q opens Find Action, Ctrl + P prints and Ctrl + / toggles line comments.
 
 ### Persian keyboard
 
@@ -166,7 +168,7 @@ This setup was tested on macOS 26 on Apple silicon. WindowSwitcher requires macO
    cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
    ```
 
-   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the seven groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
+   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the eight groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
 6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the two entries from `Settings/vscode/terminal-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English.
 
 ### Verify and recover

@@ -75,6 +75,7 @@ def changes():
     service = 'com.apple.Terminal - New Terminal at Folder - newTerminalAtFolder'
     key = plist(PREFS / 'pbs-services.plist')['NSServicesStatus'][service]['key_equivalent']
     yield ('pbs', 'NSServicesStatus', '-dict-add', service, '{key_equivalent="' + key + '";}')
+    yield ('-g', 'com.apple.keyboard.fnState', '-bool', 'true')
     yield ('-g', 'NSAllowsBaseWritingDirectionKeyBindings', '-bool', 'true')
     yield ('com.apple.screencapture', 'location', '-string', str(HOME / 'Pictures/Screenshots'))
 

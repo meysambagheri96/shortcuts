@@ -61,10 +61,21 @@
 
 | میانبر | عملکرد | وضعیت |
 |---|---|---|
-| `F5` | شروع Debug | سفارشی |
+| `F5` | شروع Debug یا ادامهٔ اجرا | Debug / Resume |
+| `Ctrl + F5` | اجرا بدون دیباگ | Run |
+| `Shift + F5` | توقف | Stop |
 | `F12` | Go to Definition | Visual Studio Keymap |
-| `Ctrl + P` | Search Everywhere | Override |
-| `Ctrl + Shift + P` | Find Action | سفارشی |
+| `Ctrl + P` | چاپ | Visual Studio |
+| `Ctrl + Q` | Find Action | Visual Studio |
+| `Ctrl + T` | Search Everywhere | Visual Studio |
+| `Ctrl + Shift + B` | Build Solution | BuildWholeSolutionAction |
+| `Ctrl + B` | ساخت پروژهٔ فعلی | BuildCurrentProject |
+| `Ctrl + Pause/Break` | لغو ساخت | CancelBuildAction، با تبدیل Ctrl + Pause به Ctrl + Alt + Shift + F7 در Karabiner |
+| `Ctrl + Shift + F5` | اجرای مجدد | Rerun |
+| `F9` | فعال یا غیرفعال کردن نقطهٔ توقف | ToggleLineBreakpoint |
+| `F10` / `F11` / `Shift + F11` | عبور، ورود و خروج از تابع | StepOver / StepInto / StepOut |
+| `Ctrl + F10` | اجرا تا مکان نشانگر | RunToCursor |
+| `Shift + F9` | ارزیابی عبارت | EvaluateExpression |
 | `Ctrl + /` | Comment / Uncomment | سفارشی |
 | `Ctrl + →` | انتقال مکان‌نما به انتهای کلمه یا کلمهٔ بعدی | Keymap ویژوال استودیو؛ تداخل Mission Control برطرف شد |
 | `Win + Click` | رفتن به تعریف کلاس یا متد | پیشنهادشده برای جلوگیری از تداخل Control + Click با راست‌کلیک |
@@ -1703,7 +1714,7 @@ defaults read com.google.Chrome NSUserKeyEquivalents
 | `F5` | Debug — `Debug` | اضافه کردن `<keyboard-shortcut first-keystroke="f5" />`؛ حفظ `Alt + F5` |
 | `F12` | Go to Declaration or Usages — `GotoDeclaration` | موجود در پروفایل والد Visual Studio 2022؛ بررسی شود |
 | `Ctrl + P` | Search Everywhere — `SearchEverywhere` | اضافه کردن `ctrl p`، حذف تخصیص `Print` |
-| `Ctrl + Shift + P` | Find Action — `GotoAction` | اضافه کردن `shift ctrl p`، حذف تخصیص `RunAnything` |
+| `Ctrl + Q` | Find Action — `GotoAction` | میانبر پروفایل والد |
 | `Ctrl + /` | Comment by Line Comment — `CommentByLineComment` | اضافه کردن `ctrl slash`؛ حفظ میانبرهای دیگر کامنت |
 | `Ctrl + →` | Next Word — `EditorNextWord` | ثبت `ctrl right`؛ تداخل Mission Control برطرف شد |
 | `Win + Click` | Go to Declaration or Usages | پیشنهادشده؛ با Add Mouse Shortcut در Keymap قابل تنظیم است، در فایل فعلی ثبت نشده |
@@ -2093,3 +2104,13 @@ Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + �
 ### ۲۸. Home و End در ویرایشگرهای تحت وب
 
 اگر برنامه فیلد فعال را مستقیماً گزارش نکند، [FinderShortcutMini](Source/FinderShortcutMini/EditingShortcuts.swift) در پنجرهٔ فعال، فیلد متنی دارای فوکوس را در WebView پیدا می‌کند. چه فیلد مستقیم گزارش شود و چه از راه WebView پیدا شود، ابتدا و انتهای سطر از محدودهٔ منطقی همان سطر به دست می‌آید، مستقل از زبان کیبورد. این روش برای کادر پیام Teams نیز به کار می‌رود. محتوای پیام ذخیره نمی‌شود.
+
+
+### ۲۹. کلیدهای F و کی‌مپ Rider
+
+گزینهٔ com.apple.keyboard.fnState در تنظیمات عمومی macOS فعال است. F1 تا F12 به برنامه‌ها می‌رسند و ترکیب Fn با آن‌ها عملکردهای دستگاه را اجرا می‌کند. در Rider، کی‌مپ فعال از Visual Studio 2022 ارث می‌برد. Ctrl + Shift + B به BuildWholeSolutionAction متصل است. F5 برای Debug و ادامهٔ اجرای متوقف‌شده است. برای ساخت پیش از اجرا، فهرست Before launch در تنظیمات اجرای پروژه را بررسی کنید.
+
+
+### ۳۰. ساخت و دیباگ در Rider
+
+در پروفایل Visual Studio 2026 Shortcuts، فرمان CancelBuildAction به Ctrl + Pause، Ctrl + Cancel و Ctrl + Alt + Shift + F7 متصل است. Karabiner کلید فیزیکی Pause را پیش از تبدیل آن به F15 در macOS دریافت می‌کند. Karabiner فقط در Rider ترکیب‌های Ctrl + Pause، Ctrl + Break و Ctrl + F15 را به Ctrl + Alt + Shift + F7 تبدیل می‌کند. Shift + F5 دیباگ را پایان می‌دهد و Ctrl + Shift + P از فرمان Pause آزاد شده است. Ctrl + B برای ساخت پروژهٔ فعلی و Ctrl + Shift + B برای ساخت کل راه‌حل است. مرجع مایکروسافت برای لغو ساخت Ctrl + Break را ذکر می‌کند.

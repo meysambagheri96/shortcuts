@@ -99,6 +99,8 @@ Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تب
 macOS و Finder
 --------------
 
+کلیدهای F1 تا F12 استاندارد هستند. برای عملکردهای سیستمی مثل دیکته با F5، کلید Fn را نگه دارید. اسکریپت نصب این گزینه را برای حساب فعلی فعال می‌کند.
+
 - Win + 1 نمایش Apps
 - Win + 3 انتخاب محدوده و کپی تصویر
 - Win + Shift + 3 انتخاب محدوده، کپی فوری، ذخیره در ~/Pictures/Screenshots و نمایش پیش‌نمایش قابل کلیک برای ویرایش
@@ -122,7 +124,7 @@ Chrome از Karabiner برای Ctrl + T/W/N/F/L استفاده می‌کند. ف
 
 VS Code از کی‌مپ ویندوز نسخهٔ 1.151.1 در Settings/vscode/keybindings.json و تنظیمات ترمینال داخلی در Settings/vscode/terminal-settings.json استفاده می‌کند. Ctrl + W تب را می‌بندد، Ctrl + T نمادهای پروژه را جست‌وجو می‌کند، Ctrl + P فایل‌ها را باز می‌کند، Ctrl + Shift + P فرمان‌ها را نشان می‌دهد، Ctrl + B نوار کناری را تغییر می‌دهد و Ctrl + I پیشنهادها را باز می‌کند. Ctrl + V در ترمینال داخلی Paste است.
 
-Rider از کی‌مپ Visual Studio 2026 Shortcuts در Settings/rider/keymaps/Visual Studio 2026 Shortcuts.xml بر پایهٔ Visual Studio 2022 استفاده می‌کند. F5 دیباگ را شروع می‌کند، F12 به تعریف می‌رود، Ctrl + P جست‌وجوی سراسری را باز می‌کند، Ctrl + Shift + P فرمان Find Action را نشان می‌دهد و Ctrl + / کامنت خط را تغییر می‌دهد.
+Rider از کی‌مپ Visual Studio 2026 Shortcuts در Settings/rider/keymaps/Visual Studio 2026 Shortcuts.xml بر پایهٔ Visual Studio 2022 استفاده می‌کند. F5 دیباگ را شروع می‌کند یا اجرای متوقف‌شده را ادامه می‌دهد. Ctrl + F5 بدون دیباگ اجرا می‌کند، Shift + F5 اجرا را متوقف می‌کند و Ctrl + Shift + B کل راه‌حل را می‌سازد. Ctrl + B پروژهٔ فعلی را می‌سازد. Ctrl + Pause/Break ساخت را لغو می‌کند. در این مک، Karabiner فقط در Rider ترکیب‌های Ctrl + Pause، Ctrl + Break و Ctrl + F15 را به Ctrl + Alt + Shift + F7 تبدیل می‌کند. Ctrl + Shift + F5 اجرای مجدد، F9 تغییر نقطهٔ توقف، F10 عبور، F11 ورود، Shift + F11 خروج از تابع و Ctrl + F10 اجرا تا نشانگر است. F12 به تعریف می‌رود، Ctrl + T جست‌وجوی سراسری و Ctrl + Q فرمان Find Action را باز می‌کند. Ctrl + P برای چاپ و Ctrl + / برای تغییر کامنت خط است.
 
 کیبورد فارسی
 ------------
@@ -162,7 +164,7 @@ python3 install.py --apply
 mkdir -p "$HOME/.config/karabiner/assets/complex_modifications"
 cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
 
-در Karabiner-Elements → Complex Modifications → Add predefined rule هر هفت گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
+در Karabiner-Elements → Complex Modifications → Add predefined rule هر هشت گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
 
 ۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. دو گزینهٔ Settings/vscode/terminal-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
 
