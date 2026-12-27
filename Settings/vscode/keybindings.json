@@ -4194,8 +4194,8 @@
   },
   {
     "key": "ctrl+d",
-    "command": "editor.action.addSelectionToNextFindMatch",
-    "when": "editorFocus"
+    "command": "editor.action.copyLinesDownAction",
+    "when": "editorTextFocus && !editorReadonly"
   },
   {
     "key": "shift+alt+.",
@@ -4438,8 +4438,8 @@
   },
   {
     "key": "ctrl+k ctrl+d",
-    "command": "editor.action.moveSelectionToNextFindMatch",
-    "when": "editorFocus"
+    "command": "editor.action.formatDocument",
+    "when": "editorTextFocus && !editorReadonly"
   },
   {
     "key": "alt+f9",
@@ -9987,5 +9987,15 @@
     "key": "f5",
     "command": "mssql.runQuery",
     "when": "editorTextFocus && editorLangId == 'sql' && !notebookEditorFocused"
+  },
+  {
+    "key": "ctrl+up",
+    "command": "scrollLineUp",
+    "when": "editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !inlineChatFocused"
+  },
+  {
+    "key": "ctrl+down",
+    "command": "scrollLineDown",
+    "when": "editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !inlineChatFocused"
   }
 ]

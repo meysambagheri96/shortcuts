@@ -64,7 +64,6 @@ WindowSwitcher resizes the focused standard window on its current display. It us
 | Win + V | Open Spotlight Clipboard History. Enable Clipboard History in Spotlight first |
 | Ctrl + V | Paste, including in Apple Terminal |
 | Ctrl + Backspace / Delete | Delete the previous / next word |
-| Home / End | Move to the start / end of the current line. Outside editable text, suppress page scrolling |
 | Ctrl + Home / End | Move to the start / end of the document |
 | Left or right Ctrl + Shift, then release both | Set paragraph direction to left-to-right or right-to-left in supported editors |
 | Ctrl + mouse wheel in Chrome | Zoom in or out |
@@ -72,7 +71,7 @@ WindowSwitcher resizes the focused standard window on its current display. It us
 | Click the active app’s Dock icon | Minimize its window. Click again to restore the previous size |
 | Win + Tab | Use the macOS app switcher and restore a minimized window when needed |
 
-Home and End follow the current line, including Persian text. Web editors can expose the caret through a WebView. Direction controls depend on editor support. TextEdit supports them, while Chrome and Codex may ignore them.
+Direction controls depend on editor support. TextEdit supports them, while Chrome and Codex may ignore them.
 
 **Auto-scroll.** Middle-click on scrollable content, release the wheel and move the pointer. Move farther from the marker to scroll faster, vertically or horizontally. Return to the marker to pause. Click again, press Esc or turn the wheel to stop. If you hold the wheel while moving, releasing it stops the scroll. The helper uses Accessibility to identify content and leaves links, buttons and toolbars to the app. Support varies by application.
 
@@ -92,10 +91,13 @@ The 25 Karabiner rules requiring Ctrl also accept Caps Lock. Karabiner translate
 | Ctrl + L | Focus the address bar in supported browsers |
 | Ctrl + ← / → | Move to the previous or next word in editable text across macOS |
 | Ctrl + Shift + ← / → | Select by word |
+| Home / End | Move to the start / end of the line |
 | Shift + Home / End | Select to the beginning / end of the line |
 | Ctrl + Shift + Home / End | Select to the beginning / end of the document |
 | Alt + F4 | Request a normal app quit using Cmd + Q |
 | Win + L | Lock the screen using Ctrl + Cmd + Q |
+
+**Home / End** use Karabiner and WindowSwitcher. Karabiner sends Cmd + F19 / F20, which WindowSwitcher translates to Cmd + ← / → before Win Snap handles physical Win + arrows. **Known limitation:** Home and End can act in reverse on Persian lines because the mapping uses fixed arrow directions. Outside text fields, the app may navigate or scroll. Apple Terminal uses Ctrl + A / E. VS Code and Rider use their own keymaps. Replace the old Selection and word navigation rule when upgrading.
 
 **Ctrl + ← / →** works across macOS. Karabiner sends Option + ← / → in general apps. Terminal uses shell commands, and Rider and VS Code use their own keymaps.
 
@@ -195,6 +197,10 @@ The [Windows keymap](Settings/vscode/keybindings.json) from VS Code 1.151.1 defi
 | `Ctrl + F` | Find in the editor |
 | `Ctrl + Shift + F` | Search across files |
 | `Ctrl + /` | Toggle line comments |
+| `Ctrl + K → Ctrl + D` | Format document |
+| `Ctrl + K → Ctrl + C` | Add line comments |
+| `Ctrl + D` | Duplicate the current line or selected lines below |
+| `Ctrl + ↑ / ↓` | Scroll one line without moving the caret |
 | `Ctrl + ←` | Move one word left |
 | `Ctrl + →` | Move one word right |
 | `F12` | Go to definition |

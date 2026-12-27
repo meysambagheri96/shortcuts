@@ -81,8 +81,21 @@ final class WindowSnap {
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
             return false
         }
-        // The text-editing helper can synthesize Command+arrows from Control
-        // and Home/End. Those events must still reach the editing application.
+        // Karabiner reserves Command+F19/F20 for line navigation. Translate
+        // in place and pass the event on before handling physical Win Snap.
+        if type == .keyDown || type == .keyUp {
+            let code = event.getIntegerValueField(.keyboardEventKeycode)
+            let modifiers = event.flags.intersection([.maskCommand, .maskControl, .maskAlternate, .maskShift])
+            if modifiers == .maskCommand && (code == kVK_F19 || code == kVK_F20) {
+                let left = code == kVK_F19
+                event.setIntegerValueField(.keyboardEventKeycode, value: Int64(left ? kVK_LeftArrow : kVK_RightArrow))
+                event.flags.formUnion([.maskSecondaryFn, .maskNumericPad])
+                var character = UniChar(left ? NSLeftArrowFunctionKey : NSRightArrowFunctionKey)
+                event.keyboardSetUnicodeString(stringLength: 1, unicodeString: &character)
+                return false
+            }
+        }
+        // Keep document navigation synthesized by the text-editing helper.
         guard event.getIntegerValueField(.eventSourceUserData) != editingEventMarker else { return false }
         if type == .leftMouseDown || type == .rightMouseDown || type == .otherMouseDown {
             DispatchQueue.main.async { [weak self] in self?.clearSequence() }

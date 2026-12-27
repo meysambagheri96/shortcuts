@@ -44,8 +44,6 @@ final class EditingShortcuts {
     private var source: CFRunLoopSource?
     private var retryTimer: Timer?
     private var remappedKeys = [CGKeyCode: RemappedKey]()
-    private var suppressedLineKeys = Set<CGKeyCode>()
-    private var lineNavigationKeys = [CGKeyCode: (RemappedKey, pid_t)]()
     private var copyingFolderLink = false
     private var zoomScrollPoints = 0.0
     private var reportedPending = false
@@ -96,7 +94,6 @@ final class EditingShortcuts {
                 }
                 if shortcuts.handleFinderFolderLink(type: type, event: event) { return nil }
                 if shortcuts.handleTerminalPaste(type: type, event: event) { return nil }
-                if shortcuts.handleLineNavigation(type: type, event: event) { return nil }
                 shortcuts.handle(type: type, event: event)
                 return Unmanaged.passUnretained(event)
             }, userInfo: pointer
@@ -120,7 +117,7 @@ final class EditingShortcuts {
         retryTimer?.invalidate()
         retryTimer = nil
         log("Middle-click auto-scroll enabled.")
-        log("FinderShortcutMini active: folder links, word deletion, paragraph direction, Chrome zoom and navigation, Terminal paste and copy, Home and End.")
+        log("FinderShortcutMini active: folder links, word deletion, paragraph direction, Chrome zoom and navigation, Terminal paste and copy, Ctrl+Home and Ctrl+End.")
     }
 
     private func trackWritingDirection(type: CGEventType, event: CGEvent) {
@@ -182,143 +179,6 @@ final class EditingShortcuts {
         }
     }
 
-    private func handleLineNavigation(type: CGEventType, event: CGEvent) -> Bool {
-        guard type == .keyDown || type == .keyUp else { return false }
-        let key = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
-        guard key == CGKeyCode(kVK_Home) || key == CGKeyCode(kVK_End) else { return false }
-        if type == .keyUp {
-            if suppressedLineKeys.remove(key) != nil { return true }
-            guard let (mapping, pid) = lineNavigationKeys.removeValue(forKey: key) else { return false }
-            mapping.apply(to: event)
-            event.postToPid(pid)
-            return true
-        }
-
-        let modifiers = event.flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift])
-        guard modifiers.isEmpty else { return false }
-        // Keep repeats and release paired with the original key press.
-        if suppressedLineKeys.contains(key) { return true }
-        if let (mapping, pid) = lineNavigationKeys[key] {
-            mapping.apply(to: event)
-            event.postToPid(pid)
-            return true
-        }
-        if let app = NSWorkspace.shared.frontmostApplication,
-           nativeControlApps.contains(app.bundleIdentifier ?? "") { return false }
-        // A web view may expose the focused editor below its window but not
-        // through the application's AXFocusedUIElement attribute.
-        guard let application = NSWorkspace.shared.frontmostApplication else {
-            suppressedLineKeys.insert(key)
-            return true
-        }
-        let pid = application.processIdentifier
-        let home = key == CGKeyCode(kVK_Home)
-        let focused = focusedElement(in: pid)
-        let direct = focused.map { isTextInput($0) == true } ?? false
-        guard let field = direct ? focused : focusedWebEditor(in: pid) else {
-            suppressedLineKeys.insert(key)
-            return true
-        }
-        // The same editor can be reported directly or via the web area.
-        // Use logical line offsets in either case, including right-to-left text.
-        if (!direct || isWebEditor(field)), moveWebCaret(in: field, home: home) {
-            suppressedLineKeys.insert(key)
-            return true
-        }
-        let left = home != isRightToLeftLine(field)
-        let mapping = RemappedKey(
-            code: CGKeyCode(left ? kVK_LeftArrow : kVK_RightArrow),
-            flags: event.flags.union(.maskCommand),
-            character: UniChar(left ? NSLeftArrowFunctionKey : NSRightArrowFunctionKey)
-        )
-        lineNavigationKeys[key] = (mapping, application.processIdentifier)
-        // Deliver line navigation directly to the focused application, so a
-        // global shortcut for Command+Left/Right cannot intercept the event.
-        mapping.apply(to: event)
-        event.postToPid(application.processIdentifier)
-        return true
-    }
-
-    private var cachedWebEditor: (pid: pid_t, field: AXUIElement)?
-
-    private func focusedWebEditor(in pid: pid_t) -> AXUIElement? {
-        func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
-            var value: CFTypeRef?
-            guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else { return nil }
-            return value
-        }
-        func hasFocus(_ element: AXUIElement) -> Bool {
-            (attribute(element, kAXFocusedAttribute) as? NSNumber)?.boolValue == true
-        }
-        if let cached = cachedWebEditor, cached.pid == pid, hasFocus(cached.field) {
-            return cached.field
-        }
-        cachedWebEditor = nil
-        let app = AXUIElementCreateApplication(pid)
-        AXUIElementSetMessagingTimeout(app, 0.025)
-        let window: AXUIElement
-        if let raw = attribute(app, kAXFocusedWindowAttribute), CFGetTypeID(raw) == AXUIElementGetTypeID() {
-            window = (raw as! AXUIElement)
-        } else if let windows = attribute(app, kAXWindowsAttribute) as? [AXUIElement], windows.count == 1 {
-            window = windows[0]
-        } else { return nil }
-
-        let deadline = ProcessInfo.processInfo.systemUptime + 0.12
-        var pending = [window]
-        var visited = 0
-        while let element = pending.popLast(), visited < 64, ProcessInfo.processInfo.systemUptime < deadline {
-            visited += 1
-            guard let role = attribute(element, kAXRoleAttribute) as? String else { continue }
-            if role == "AXWebArea" {
-                let query = ["AXSearchKey": "AXTextFieldSearchKey", "AXDirection": "AXDirectionNext",
-                             "AXResultsLimit": 40] as CFDictionary
-                var matches: CFTypeRef?
-                guard AXUIElementCopyParameterizedAttributeValue(element, "AXUIElementsForSearchPredicate" as CFString,
-                                                                query, &matches) == .success,
-                      let fields = matches as? [AXUIElement] else { continue }
-                if let field = fields.first(where: { hasFocus($0) && isTextInput($0) == true }) {
-                    cachedWebEditor = (pid, field)
-                    return field
-                }
-            } else if [kAXWindowRole, kAXGroupRole, kAXScrollAreaRole, kAXSplitGroupRole].contains(role),
-                      let children = attribute(element, kAXChildrenAttribute) as? [AXUIElement] {
-                pending.append(contentsOf: children.reversed())
-            }
-        }
-        return nil
-    }
-
-    private func isWebEditor(_ field: AXUIElement) -> Bool {
-        var attributes: CFArray?
-        guard AXUIElementCopyAttributeNames(field, &attributes) == .success,
-              let names = attributes as? [String] else { return false }
-        return names.contains("AXDOMIdentifier") && names.contains("AXSelectedTextMarkerRange")
-    }
-
-    private func moveWebCaret(in field: AXUIElement, home: Bool) -> Bool {
-        var lineNumber: CFTypeRef?
-        var rawRange: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(field, kAXInsertionPointLineNumberAttribute as CFString, &lineNumber) == .success,
-              let lineNumber,
-              AXUIElementCopyParameterizedAttributeValue(field, kAXRangeForLineParameterizedAttribute as CFString,
-                                                        lineNumber, &rawRange) == .success,
-              let rawRange, CFGetTypeID(rawRange) == AXValueGetTypeID() else { return false }
-        var range = CFRange()
-        guard AXValueGetValue(rawRange as! AXValue, .cfRange, &range), range.location >= 0,
-              range.length > 0, range.length <= 8192, range.location <= Int.max - range.length else { return false }
-        // AXRangeForLine can include the paragraph separator. Keep End on this line.
-        if !home, let text = string(in: field, range: range) {
-            let buffer = text as NSString
-            while range.length > 0, range.length <= buffer.length,
-                  [10, 13, 0x2028, 0x2029].contains(buffer.character(at: range.length - 1)) {
-                range.length -= 1
-            }
-        }
-        var caret = CFRange(location: home ? range.location : range.location + range.length, length: 0)
-        guard let value = AXValueCreate(.cfRange, &caret) else { return false }
-        return AXUIElementSetAttributeValue(field, kAXSelectedTextRangeAttribute as CFString, value) == .success
-    }
-
     private func focusedTextInput(in pid: pid_t) -> Bool? {
         guard let field = focusedElement(in: pid) else { return nil }
         return isTextInput(field)
@@ -341,62 +201,6 @@ final class EditingShortcuts {
         var editable: CFTypeRef?
         return AXUIElementCopyAttributeValue(focused, "AXEditable" as CFString, &editable) == .success
             && (editable as? NSNumber)?.boolValue == true
-    }
-
-    // Use the first strong bidirectional character, ignoring digits and punctuation.
-    private static let strongCharacter = try! NSRegularExpression(pattern: #"\p{bc=R}|\p{bc=AL}|\p{bc=L}"#)
-    private static let rightToLeft = try! NSRegularExpression(pattern: #"\p{bc=R}|\p{bc=AL}"#)
-
-    private static func isRTL(_ line: String) -> Bool {
-        let range = NSRange(line.startIndex..., in: line)
-        guard let first = strongCharacter.firstMatch(in: line, range: range) else { return false }
-        return rightToLeft.firstMatch(in: line, range: first.range) != nil
-    }
-
-    private func isRightToLeftLine(_ field: AXUIElement) -> Bool {
-        AXUIElementSetMessagingTimeout(field, 0.025)
-        var value: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(field, kAXSubroleAttribute as CFString, &value) != .success ||
-              (value as? String) != kAXSecureTextFieldSubrole else { return false }
-        guard AXUIElementCopyAttributeValue(field, kAXSelectedTextRangeAttribute as CFString, &value) == .success,
-              let selected = value, CFGetTypeID(selected) == AXValueGetTypeID() else { return false }
-        var selection = CFRange()
-        guard AXValueGetValue(selected as! AXValue, .cfRange, &selection), selection.location >= 0 else { return false }
-        let cursor = selection.location
-        var line = CFRange()
-        if AXUIElementCopyAttributeValue(field, kAXInsertionPointLineNumberAttribute as CFString, &value) == .success,
-           let number = value as? NSNumber,
-           AXUIElementCopyParameterizedAttributeValue(field, kAXRangeForLineParameterizedAttribute as CFString,
-                                                      number, &value) == .success,
-           let range = value, CFGetTypeID(range) == AXValueGetTypeID(),
-           AXValueGetValue(range as! AXValue, .cfRange, &line),
-           line.location >= 0, line.length > 0, line.length <= 8192,
-           cursor >= line.location, cursor - line.location <= line.length,
-           let text = string(in: field, range: line) {
-            return Self.isRTL(text)
-        }
-
-        // Some web editors expose ranges but no line numbers. Read only a bounded
-        // area around the caret and isolate its line. Never log or retain the text.
-        guard AXUIElementCopyAttributeValue(field, kAXNumberOfCharactersAttribute as CFString, &value) == .success,
-              let count = (value as? NSNumber)?.intValue, count >= cursor else { return false }
-        let start = max(0, cursor - 2048)
-        let length = min(count - start, cursor - start + 2048)
-        guard let text = string(in: field, range: CFRange(location: start, length: length)) else { return false }
-        let buffer = text as NSString
-        let offset = cursor - start
-        guard offset <= buffer.length else { return false }
-        let current = buffer.lineRange(for: NSRange(location: offset, length: 0))
-        return Self.isRTL(buffer.substring(with: current))
-    }
-
-    private func string(in field: AXUIElement, range: CFRange) -> String? {
-        var range = range
-        guard let parameter = AXValueCreate(.cfRange, &range) else { return nil }
-        var result: CFTypeRef?
-        guard AXUIElementCopyParameterizedAttributeValue(field, kAXStringForRangeParameterizedAttribute as CFString,
-                                                        parameter, &result) == .success else { return nil }
-        return result as? String
     }
 
     private func handleChromeZoomScroll(_ event: CGEvent) -> Bool {
@@ -592,9 +396,6 @@ final class EditingShortcuts {
     private func handle(type: CGEventType, event: CGEvent) {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             remappedKeys.removeAll()
-            suppressedLineKeys.removeAll()
-            lineNavigationKeys.removeAll()
-            cachedWebEditor = nil
             copyingFolderLink = false
             menuKeys.removeAll()
             copiedTerminalSelection = false
@@ -646,9 +447,6 @@ final class EditingShortcuts {
         source = nil
         tap = nil
         remappedKeys.removeAll()
-        suppressedLineKeys.removeAll()
-        lineNavigationKeys.removeAll()
-        cachedWebEditor = nil
     }
 
     deinit { stop() }

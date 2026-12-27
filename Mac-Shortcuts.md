@@ -31,7 +31,8 @@
 | `Ctrl + Shift + L` در Finder | کپی لینک پوشه‌های انتخاب‌شده | FinderShortcutMini |
 | `Ctrl + Backspace/Delete` | حذف کلمهٔ قبلی یا بعدی | FinderShortcutMini |
 | `Ctrl + Shift` هم‌سمت هنگام رها کردن | جهت پاراگراف در ویرایشگرهای سازگار | FinderShortcutMini |
-| `Home/End` و `Ctrl + Home/End` | ابتدا و انتهای سطر و سند در متن | FinderShortcutMini |
+| `Home/End` | ابتدا و انتهای سطر | Karabiner و WindowSwitcher |
+| `Ctrl + Home/End` | ابتدا و انتهای سند | FinderShortcutMini |
 | `Ctrl + V` در Terminal | Paste | FinderShortcutMini |
 | راست‌کلیک روی متن انتخابی در Terminal | Copy | FinderShortcutMini |
 | کلیک روی آیکون برنامه در Dock | کوچک‌سازی یا بازگرداندن پنجره | FinderShortcutMini |
@@ -1942,10 +1943,7 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 #### رفتن به ابتدا و انتهای خط با Home و End
 
-در فیلدهای قابل ویرایش، `EditingShortcuts.swift` متناسب با جهت سطر، Home و End را به Command + Left یا Command + Right تبدیل می‌کند و مستقیماً به برنامهٔ فعال می‌فرستد. خارج از فیلد قابل ویرایش یا وقتی وضعیت فوکوس نامشخص است، فشار، تکرار و رها کردن Home و End مسدود می‌شوند تا صفحهٔ Chrome و دیگر برنامه‌ها اسکرول نشود. در فیلد متنی Rider کلیدها به خود برنامه می‌رسند. Page Up و Page Down برای اسکرول و Ctrl + Home و Ctrl + End برای حرکت در کل سند به کار می‌روند.
-
-جهت هر سطر با اولین نویسهٔ جهت‌دار در محدودهٔ متن نزدیک نشانگر تشخیص داده می‌شود. در سطر فارسی، Home به راست و End به چپ می‌رود. در سطر انگلیسی جهت‌ها برعکس هستند. اگر برنامه محدودهٔ متن را ارائه نکند، رفتار چپ‌به‌راست اعمال می‌شود. متن ذخیره یا ثبت نمی‌شود.
-
+در نسخهٔ قدیمی FinderShortcut، جهت سطر در EditingShortcuts.swift تشخیص داده می‌شد. برای روش فعلی Karabiner و WindowSwitcher به بخش ۲۸ مراجعه کنید.
 
 ### ۱۲. Back و Forward در Chrome با Ctrl + ←/→
 
@@ -2059,6 +2057,8 @@ FinderShortcut با کد فیزیکی Q و پرچم Command درخواست خر�
 
 ### ۲۳. Terminal و VS Code
 
+در کی‌مپ فعلی VS Code، Ctrl + K سپس Ctrl + D کل سند را فرمت می‌کند و Ctrl + K سپس Ctrl + C خطوط را کامنت می‌کند. Ctrl + D خط یا خطوط انتخاب‌شده را در پایین تکثیر می‌کند. Ctrl + ↑ و Ctrl + ↓ در ادیتور یک خط اسکرول می‌کنند و نشانگر سر جای خود می‌ماند.
+
 در Terminal اپل، Karabiner کلیدهای Home و End را به Ctrl + A و Ctrl + E برای رفتن به ابتدا و انتهای خط فرمان zsh تبدیل می‌کند. Ctrl + V فرمان Paste را اجرا می‌کند. راست‌کلیک روی ناحیهٔ متنی فعال با انتخاب غیرخالی فرمان Copy را اجرا می‌کند. در نبود انتخاب، منوی زمینه باز می‌شود. Ctrl + C در Terminal اپل برای توقف فرمان حفظ شده است.
 
 در VS Code، FinderShortcut کلیدهای ویرایش و جابه‌جایی متن را به برنامه واگذار می‌کند. Ctrl + Y در ادیتور به Redo اولویت می‌دهد. فایل keybindings.json میانبرهای افزونهٔ Visual Studio را در پروفایل کاربر لغو و میانبرهای ویندوز را تعریف می‌کند. در ترمینال داخلی Ctrl + C با انتخاب متن کپی می‌کند و بدون انتخاب برای توقف فرمان است.
@@ -2073,7 +2073,7 @@ FinderShortcut در سطح نشست کاربر، ابتدا فرمان فعال 
 
 ### ۲۵. وضعیت فعلی Karabiner و WindowSwitcher
 
-FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. این فایل چهار گروه و ۲۶ نگاشت دارد. WindowSwitcher همچنان مدیریت Alt + Tab و Win Snap را انجام می‌دهد. Home، End، Ctrl + Home و Ctrl + End بیرون از Terminal در این قواعد تعریف نشده‌اند تا با Win Snap تداخل نداشته باشند.
+FinderShortcut متوقف شده و اجرای خودکار آن غیرفعال است. برای انتقال فقط [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. از تنظیمات مقصد بکاپ بگیرید. نسخهٔ فعلی فایل ۹ گروه و ۴۵ نگاشت دارد. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 
 Ctrl + Y طبق JSON ریپو به Cmd + Shift + Z تبدیل می‌شود. در README خروجی Cmd + Shift + Y نوشته شده است. در Chrome کلیدهای Ctrl + T/W/N/F/L توسط Karabiner به Command تبدیل می‌شوند و تنظیمات متداخل منوی Chrome حذف شده‌اند. برای Win + L از قفل بومی macOS استفاده شده چون CGSession روی این مک وجود ندارد. برای حفظ میانبرهای شِل و ادیتورها، قواعد عمومی ویرایش در Terminal، Rider و VS Code مستثنا هستند.
 
@@ -2089,7 +2089,7 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.codex.f
 
 نسخهٔ قدیمی FinderShortcut غیرفعال است. [FinderShortcutMini](Source/FinderShortcutMini/main.swift) با LaunchAgent جداگانه هنگام ورود به حساب اجرا می‌شود. در پروفایل Karabiner، Win + V به یک کلید داخلی F18 با چهار Modifier می‌رسد و Mini تاریخچهٔ Spotlight را باز می‌کند. Ctrl + V در برنامه‌ها برای Paste است. Mini برای Ctrl + Shift + Z قاعده‌ای ندارد. Ctrl + Y در Karabiner به Command + Shift + Z تبدیل می‌شود.
 
-Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + ←/→ تبدیل می‌شود و فقط برای حرکت کلمه‌به‌کلمه است. در Terminal اپل، Karabiner از Escape سپس B یا F برای حرکت در zsh استفاده می‌کند. Rider و VS Code میانبرهای خود را اجرا می‌کنند. Win Snap در WindowSwitcher مدیریت می‌شود. Home و End و ترکیب‌های Ctrl با آن‌ها در Mini به صورت رویداد ویرایش علامت‌گذاری می‌شوند تا WindowSwitcher آن‌ها را دریافت نکند.
+Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + ←/→ تبدیل می‌شود و فقط برای حرکت کلمه‌به‌کلمه است. در Terminal اپل، Karabiner از Escape سپس B یا F برای حرکت در zsh استفاده می‌کند. Rider و VS Code میانبرهای خود را اجرا می‌کنند. Win Snap در WindowSwitcher مدیریت می‌شود. فقط Ctrl + Home و Ctrl + End در Mini به‌عنوان رویداد ویرایش علامت‌گذاری می‌شوند. برای Home و End ساده به بخش ۲۸ مراجعه کنید.
 
 برای انتقال، [قواعد Karabiner](Settings/karabiner/shortcuts.json) را به پروفایل فعال مقصد اضافه کنید. [نسخهٔ قبل از Mini](Settings/karabiner/before-mini.json) برای بازگرداندن تنظیمات روی همین مک است. برای توقف Mini ابتدا تنظیمات Karabiner را بازگردانید و سپس سرویس Mini را با launchctl disable و bootout غیرفعال کنید.
 
@@ -2101,10 +2101,11 @@ Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + �
 این قابلیت در برنامه‌هایی کار می‌کند که ناحیهٔ محتوا را به Accessibility معرفی می‌کنند و رویداد Scroll Wheel را می‌پذیرند. کلیک روی لینک، دکمه، نوار ابزار و کلیک همراه کلیدهای کمکی به خود برنامه واگذار می‌شود. برای اسکرول پیوسته، رویداد چرخ در مکان فعلی نشانگر ارسال می‌شود.
 
 
-### ۲۸. Home و End در ویرایشگرهای تحت وب
+### ۲۸. Home و End در ویرایشگرها
 
-اگر برنامه فیلد فعال را مستقیماً گزارش نکند، [FinderShortcutMini](Source/FinderShortcutMini/EditingShortcuts.swift) در پنجرهٔ فعال، فیلد متنی دارای فوکوس را در WebView پیدا می‌کند. چه فیلد مستقیم گزارش شود و چه از راه WebView پیدا شود، ابتدا و انتهای سطر از محدودهٔ منطقی همان سطر به دست می‌آید، مستقل از زبان کیبورد. این روش برای کادر پیام Teams نیز به کار می‌رود. محتوای پیام ذخیره نمی‌شود.
+[Karabiner](Settings/karabiner/shortcuts.json) برای Home و End ساده به‌ترتیب Cmd + F19 و Cmd + F20 می‌فرستد. [WindowSwitcher](Source/WindowSwitcher/WindowSnap.swift) این دو ترکیب را به Cmd + ← و Cmd + → تبدیل می‌کند و پیش از پردازش Win Snap به ادیتور می‌سپارد. Ctrl + ←/→ برای حرکت بین کلمات و Win + ←/→ برای تغییر اندازهٔ پنجره است. FinderShortcutMini فقط Ctrl + Home/End را برای حرکت در سند مدیریت می‌کند.
 
+در سطرهای فارسی، Home و End ممکن است برعکس عمل کنند چون جهت پیکان‌ها ثابت است. خارج از متن، برنامه ممکن است فرمان را برای پیمایش صفحه به‌کار ببرد. در Terminal اپل، Karabiner از Ctrl + A/E استفاده می‌کند. VS Code و Rider کی‌مپ اختصاصی دارند. هنگام نصب، نسخهٔ جدید WindowSwitcher و گروه Selection and word navigation را با هم به‌روز کنید.
 
 ### ۲۹. کلیدهای F و کی‌مپ Rider
 
