@@ -96,8 +96,8 @@ Karabiner کلید فیزیکی Ctrl را به فرمان متناظر مک تب
 
 کلید فیزیکی Win + V از طریق ترکیب اختصاصی F18 به FinderShortcutMini می‌رسد. بنابراین Cmd + V تولیدشده با Ctrl + V برای Paste در دسترس است. Mini اجرای Ctrl + Shift + Z را به برنامه واگذار می‌کند.
 
-macOS و Finder
---------------
+macOS
+-----
 
 کلیدهای F1 تا F12 استاندارد هستند. برای عملکردهای سیستمی مثل دیکته با F5، کلید Fn را نگه دارید. اسکریپت نصب این گزینه را برای حساب فعلی فعال می‌کند.
 
@@ -106,25 +106,129 @@ macOS و Finder
 - Win + Shift + 3 انتخاب محدوده، کپی فوری، ذخیره در ~/Pictures/Screenshots و نمایش پیش‌نمایش قابل کلیک برای ویرایش
 - Print Screen کپی کل صفحه
 - Win + Print Screen ذخیرهٔ کل صفحه در ~/Pictures/Screenshots
-- Ctrl + Shift + T در Finder باز کردن Terminal در پوشهٔ انتخابی با سرویس macOS
-- Ctrl + Shift + L در Finder کپی نشانی پوشه‌های انتخاب‌شده با FinderShortcutMini
 - Win + Space باز کردن Spotlight
 - Win + Shift + 5 باز کردن ابزار بومی عکس و ضبط صفحه
+
+Finder
+------
+
+| میانبر | عملکرد |
+| --- | --- |
+| Ctrl + Shift + L | کپی نشانی file:// پوشه‌های انتخاب‌شده بدون تغییر انتخاب |
+| Ctrl + Shift + T | باز کردن Terminal در پوشهٔ انتخاب‌شده با سرویس macOS |
+| Win + E | باز کردن پوشهٔ Home در Finder |
 
 اگر با Win + Shift + 3 محدوده را انتخاب می‌کنید ولی تصویر ساخته نمی‌شود، مجوز FinderShortcutMini را در System Settings → Privacy & Security → Screen & System Audio Recording بررسی کنید. پس از ساخت نسخهٔ جدید، ورودی قبلی را حذف و فایل نصب‌شده در مسیر زیر را دوباره اضافه کنید. اگر Quit & Reopen ظاهر شد آن را بزنید. مجوز Accessibility به‌تنهایی برای ثبت تصویر کافی نیست.
 
 ~/Library/Application Support/Codex/FinderShortcutMini/FinderShortcutMini
 
-میانبرهای برنامه‌ها
+Google Chrome
+-------------
+
+Karabiner پنج میانبر اول را تنظیم می‌کند. فایل Settings/preferences/chrome-menu-shortcuts.plist میانبرهای دانلود، بارگذاری مجدد، پنجرهٔ ناشناس و بازیابی تب را تعیین می‌کند. بزرگ‌نمایی با FinderShortcutMini و جابه‌جایی بین تب‌ها با خود Chrome انجام می‌شود.
+
+| میانبر | عملکرد |
+| --- | --- |
+| Ctrl + T | باز کردن تب جدید |
+| Ctrl + W | بستن تب فعلی |
+| Ctrl + N | باز کردن پنجرهٔ جدید |
+| Ctrl + F | جست‌وجو در صفحه |
+| Ctrl + L | رفتن به نوار آدرس |
+| Ctrl + J | باز کردن دانلودها |
+| Ctrl + R | بارگذاری مجدد بدون استفاده از کش |
+| F5 | بارگذاری مجدد عادی |
+| Ctrl + Shift + N | باز کردن پنجرهٔ ناشناس |
+| Ctrl + Shift + T | باز کردن آخرین تب یا پنجرهٔ بسته‌شده |
+| Ctrl + چرخ موس | بزرگ‌نمایی یا کوچک‌نمایی |
+| Ctrl + ← / → | حرکت کلمه‌به‌کلمه در متن قابل ویرایش |
+| Ctrl + Tab | تب بعدی |
+| Ctrl + Shift + Tab | تب قبلی |
+
+Apple Terminal
+--------------
+
+Karabiner حرکت در خط فرمان را تنظیم می‌کند. FinderShortcutMini چسباندن و کپی با راست‌کلیک را انجام می‌دهد. Ctrl + C عملکرد اصلی خود را در شِل حفظ می‌کند.
+
+| میانبر | عملکرد |
+| --- | --- |
+| Home / End | رفتن به ابتدا یا انتهای خط فرمان |
+| Ctrl + ← / → | حرکت کلمه‌به‌کلمه در zsh با Escape و سپس B یا F |
+| Ctrl + V | چسباندن |
+| راست‌کلیک | کپی متن انتخاب‌شده. بدون انتخاب، منوی زمینه باز می‌شود |
+| Ctrl + C | قطع اجرای فرمان |
+
+Visual Studio Code
 ------------------
 
-Chrome از Karabiner برای Ctrl + T/W/N/F/L استفاده می‌کند. فایل Settings/preferences/chrome-menu-shortcuts.plist میانبرهای Ctrl + J برای دانلودها، Ctrl + R برای بارگذاری مجدد بدون کش، F5 برای بارگذاری معمولی، Ctrl + Shift + N برای حالت ناشناس و Ctrl + Shift + T برای بازگرداندن تب یا پنجرهٔ بسته‌شده را تعریف می‌کند. Ctrl + Tab و Ctrl + Shift + Tab بین تب‌ها جابه‌جا می‌شوند.
+این جدول میانبرهای پرکاربرد کی‌مپ ویندوز نسخهٔ 1.151.1 را نشان می‌دهد. فهرست کامل در Settings/vscode/keybindings.json است. تنظیمات Settings/vscode/terminal-settings.json فرمان چسباندن را در ترمینال داخلی به VS Code می‌سپارد.
 
-در Terminal اپل، Home و End به ابتدا و انتهای خط فرمان می‌روند. Ctrl + ←/→ برای حرکت بین کلمات در zsh ابتدا Escape و سپس B یا F را می‌فرستد. Ctrl + C همچنان فرمان در حال اجرا را متوقف می‌کند.
+| میانبر | عملکرد |
+| --- | --- |
+| Ctrl + T | جست‌وجوی نمادها در فضای کاری |
+| Ctrl + P | باز کردن فایل با جست‌وجوی نام |
+| Ctrl + Shift + P | باز کردن فهرست فرمان‌ها |
+| Ctrl + W | بستن تب فعال |
+| Ctrl + Shift + T | باز کردن تب بسته‌شده |
+| Ctrl + N | ساخت فایل جدید |
+| Ctrl + O | باز کردن فایل |
+| Ctrl + S | ذخیرهٔ فایل فعلی |
+| Ctrl + B | نمایش یا مخفی کردن نوار کناری |
+| Ctrl + I | نمایش پیشنهادها در ادیتور |
+| Ctrl + F | جست‌وجو در ادیتور |
+| Ctrl + Shift + F | جست‌وجو در فایل‌ها |
+| Ctrl + / | تغییر وضعیت کامنت خط |
+| Ctrl + ← | حرکت یک کلمه به چپ |
+| Ctrl + → | حرکت یک کلمه به راست |
+| F12 | رفتن به تعریف |
+| Ctrl + Shift + B | اجرای تسک بیلد |
+| F5 | شروع یا ادامهٔ دیباگ |
+| Shift + F5 | پایان دیباگ |
+| F9 | فعال یا غیرفعال کردن نقطهٔ توقف |
+| Ctrl + ` | نمایش یا مخفی کردن ترمینال داخلی |
+| Ctrl + Shift + ` | ساخت ترمینال جدید |
+| Ctrl + V | چسباندن در ترمینال داخلی |
+| Ctrl + Shift + C | کپی متن انتخاب‌شده در ترمینال داخلی |
 
-VS Code از کی‌مپ ویندوز نسخهٔ 1.151.1 در Settings/vscode/keybindings.json و تنظیمات ترمینال داخلی در Settings/vscode/terminal-settings.json استفاده می‌کند. Ctrl + W تب را می‌بندد، Ctrl + T نمادهای پروژه را جست‌وجو می‌کند، Ctrl + P فایل‌ها را باز می‌کند، Ctrl + Shift + P فرمان‌ها را نشان می‌دهد، Ctrl + B نوار کناری را تغییر می‌دهد و Ctrl + I پیشنهادها را باز می‌کند. Ctrl + V در ترمینال داخلی Paste است.
+JetBrains Rider
+---------------
 
-Rider از کی‌مپ Visual Studio 2026 Shortcuts در Settings/rider/keymaps/Visual Studio 2026 Shortcuts.xml بر پایهٔ Visual Studio 2022 استفاده می‌کند. F5 دیباگ را شروع می‌کند یا اجرای متوقف‌شده را ادامه می‌دهد. Ctrl + F5 بدون دیباگ اجرا می‌کند، Shift + F5 اجرا را متوقف می‌کند و Ctrl + Shift + B کل راه‌حل را می‌سازد. Ctrl + B پروژهٔ فعلی را می‌سازد. Ctrl + Pause/Break ساخت را لغو می‌کند. در این مک، Karabiner فقط در Rider ترکیب‌های Ctrl + Pause، Ctrl + Break و Ctrl + F15 را به Ctrl + Alt + Shift + F7 تبدیل می‌کند. Ctrl + Shift + F5 اجرای مجدد، F9 تغییر نقطهٔ توقف، F10 عبور، F11 ورود، Shift + F11 خروج از تابع و Ctrl + F10 اجرا تا نشانگر است. F12 به تعریف می‌رود، Ctrl + T جست‌وجوی سراسری و Ctrl + Q فرمان Find Action را باز می‌کند. Ctrl + P برای چاپ و Ctrl + / برای تغییر کامنت خط است.
+کی‌مپ Visual Studio 2026 Shortcuts از Visual Studio 2022 ارث می‌برد. جدول همهٔ میانبرهای ثبت‌شده در فایل Settings/rider/keymaps/Visual Studio 2026 Shortcuts.xml را نشان می‌دهد. برای ترکیبی مثل Ctrl + K → W ابتدا Ctrl + K را بزنید و رها کنید، سپس W را بزنید.
+
+| میانبر | عملکرد | Action ID |
+| --- | --- | --- |
+| Ctrl + Shift + B | ساخت کل سولوشن | BuildWholeSolutionAction |
+| Ctrl + B | ساخت پروژهٔ فعلی | BuildCurrentProject |
+| Ctrl + Pause, Ctrl + Break, Ctrl + Alt + Shift + F7 | لغو بیلد | CancelBuildAction |
+| F5 | شروع دیباگ | Debug |
+| F5 | ادامهٔ دیباگ پس از توقف موقت | Resume |
+| Ctrl + F5 | اجرا بدون دیباگ | Run |
+| Shift + F5 | پایان دیباگ | Stop |
+| Ctrl + Shift + F5 | اجرای مجدد پیکربندی فعال | Rerun |
+| Ctrl + Alt + Break | توقف موقت دیباگ | Pause |
+| F10 | اجرای خط بدون ورود به تابع | StepOver |
+| F11 | ورود به تابع | StepInto |
+| Shift + F11 | خروج از تابع | StepOut |
+| Ctrl + F10 | اجرا تا مکان نشانگر | RunToCursor |
+| F9 | فعال یا غیرفعال کردن نقطهٔ توقف روی خط | ToggleLineBreakpoint |
+| Ctrl + Alt + B | نمایش نقاط توقف | ViewBreakpoints |
+| Shift + F9, Ctrl + Alt + Q | ارزیابی عبارت | EvaluateExpression |
+| Ctrl + Alt + P | اتصال دیباگر به فرایند | XDebugger.AttachToProcess |
+| Ctrl + → | رفتن به کلمهٔ بعدی | EditorNextWord |
+| Ctrl + /, Ctrl + Alt + /, Ctrl + Alt + Num /, Ctrl + K → C, Ctrl + K → Ctrl + C, Ctrl + K → Ctrl + /, Ctrl + K → Ctrl + U | تغییر وضعیت کامنت خط | CommentByLineComment |
+| Ctrl + K → W, Ctrl + K → Ctrl + W | باز کردن پنل نشانک‌ها | ActivateBookmarksToolWindow |
+
+برای لغو بیلد، وقتی Rider برنامهٔ فعال است Ctrl + Pause را بزنید. Karabiner فقط در Rider ترکیب‌های Ctrl + Pause، Ctrl + Break و Ctrl + F15 را به Ctrl + Alt + Shift + F7 تبدیل می‌کند. مک ممکن است Pause را به‌صورت F15 دریافت کند. این تبدیل از تداخل با BetterDisplay جلوگیری می‌کند.
+
+میانبر Ctrl + Shift + P از فرمان Pause آزاد شده است. کی‌مپ محلی میانبرهای ارثی BuildProject و RunAnything را حذف می‌کند.
+
+میانبرهای ارث‌رسیده از Visual Studio 2022
+
+| میانبر | عملکرد |
+| --- | --- |
+| F12 | رفتن به تعریف |
+| Ctrl + T | جست‌وجوی سراسری |
+| Ctrl + Q | جست‌وجوی فرمان |
+| Ctrl + P | چاپ |
 
 کیبورد فارسی
 ------------
