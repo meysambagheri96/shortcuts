@@ -43,6 +43,7 @@ final class WindowSnap {
     private var saved = [SavedWindow]()
     private var gesture: Gesture?
     private var lastMinimized: MinimizedWindow?
+    var onEscape: (() -> Bool)?
     private var consumed = Set<UInt16>()
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
@@ -139,6 +140,16 @@ final class WindowSnap {
         let key = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
         if type == .keyUp { return consumed.remove(key) != nil }
         guard type == .keyDown else { return false }
+        // Reuse the session tap so the foreground app never receives the Escape that cancelled
+        // Alt + Tab. Keep consuming repeats until key-up, even after the picker is hidden.
+        if key == kVK_Escape {
+            if consumed.contains(key) { return true }
+            if modifiers.contains(.maskAlternate), event.getIntegerValueField(.keyboardEventAutorepeat) == 0,
+               onEscape?() == true {
+                consumed.insert(key)
+                return true
+            }
+        }
         guard modifiers == .maskCommand, let direction = SnapDirection(rawValue: key) else {
             DispatchQueue.main.async { [weak self] in self?.clearSequence() }
             return false

@@ -1,6 +1,7 @@
 // Entry point for the per-window Alt + Tab switcher. A regular app with two windows contributes two cards;
 // browser tabs inside one window share a card. Alt + Shift + Tab reverses the order. Releasing Alt or
 // clicking a card activates that window. Middle-click requests a normal close of that single window.
+// Escape or an outside click cancels the session. Outside clicks reach their original destination.
 // Accessibility supplies window identity, focus and control. WindowServer supplies ordering and image
 // identifiers. ScreenCaptureKit supplies optional previews. Win + arrows use WindowSnap.swift and
 // SnapTransitions.swift, while Win + Tab remains the macOS application switcher.
@@ -384,6 +385,8 @@ final class WindowSwitcher: NSObject {
     private var windows = [WindowRecord]()
     private var selection = 0
     private var timer: Timer?
+    private var globalClickMonitor: Any?
+    private var localClickMonitor: Any?
     // Store only the current in-memory capture, the process that owns it, its last geometry, optional
     // title and capture time. These fields are needed to reject stale images when a window ID is reused.
     private struct Preview {
@@ -440,6 +443,7 @@ final class WindowSwitcher: NSObject {
             self.preparePreviews()
         }
         recency.start()
+        windowSnap.onEscape = { [weak self] in self?.cancelForEscape() ?? false }
         windowSnap.start()
         let refresh = Timer(timeInterval: 1.5, repeats: true) { [weak self] _ in
             guard let self, self.timer == nil else { return }
@@ -505,8 +509,41 @@ final class WindowSwitcher: NSObject {
             }
             self.timer = timer
             RunLoop.main.add(timer, forMode: .common)
+            monitorOutsideClicks()
             presentPreviews()
         }
+    }
+
+    // A nonactivating panel stays visible when another app receives a click. Observe both AppKit
+    // routes for the duration of the session. Start before preview preparation so a click during the
+    // short presentation delay also cancels the session.
+    private func monitorOutsideClicks() {
+        let buttons: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: buttons) { [weak self] _ in
+            self?.cancelForOutsideClick(in: nil)
+        }
+        localClickMonitor = NSEvent.addLocalMonitorForEvents(matching: buttons) { [weak self] event in
+            self?.cancelForOutsideClick(in: event.window)
+            return event
+        }
+    }
+
+    private func cancelForOutsideClick(in clickedWindow: NSWindow?) {
+        guard timer != nil else { return }
+        // Keep card actions and scrolling in the panel. A global click belongs to another app and
+        // has no local window. Use hidePanel directly so releasing Alt cannot activate the selection.
+        if let panel, clickedWindow === panel { return }
+        hidePanel()
+        log("Outside click dismissed the window picker.")
+    }
+
+    // Clear the session before the Alt-release timer can activate the current selection. The event
+    // tap consumes Escape only when this method reports that a switching session was cancelled.
+    private func cancelForEscape() -> Bool {
+        guard timer != nil else { return false }
+        hidePanel()
+        log("Escape dismissed the window picker.")
+        return true
     }
 
     // Build a floating grid sized to the current screen's usable area. The scroll view handles more rows
@@ -805,6 +842,10 @@ final class WindowSwitcher: NSObject {
     private func hidePanel() {
         timer?.invalidate()
         timer = nil
+        if let globalClickMonitor { NSEvent.removeMonitor(globalClickMonitor) }
+        if let localClickMonitor { NSEvent.removeMonitor(localClickMonitor) }
+        globalClickMonitor = nil
+        localClickMonitor = nil
         pendingClose = nil
         pendingPresentation?.cancel()
         pendingPresentation = nil

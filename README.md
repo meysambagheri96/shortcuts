@@ -23,8 +23,12 @@ Press **Alt + Tab** to select the previous window. Hold Alt to keep the picker o
 | Tab while holding Alt | Select the next window |
 | Shift + Tab while holding Alt | Move backward |
 | Release Alt | Dismiss the picker immediately and activate the selection |
+| Esc while holding Alt | Dismiss the picker without activating the highlighted window |
 | Left-click a card | Activate that window immediately |
+| Click outside the picker | Dismiss it without activating the highlighted window. The click still reaches the item under the pointer. |
 | Middle-click a card | Request a normal window close, allowing the app to prompt for unsaved work |
+
+After either cancellation, releasing Alt leaves the highlighted window unselected.
 
 WindowSwitcher prepares thumbnails in advance and refreshes the active preview about every 1.5 seconds. It uses ScreenCaptureKit for previews and Accessibility for window selection, restoration and closing. A window may lack a preview if capture is unavailable. The picker disappears before a minimized window finishes its Dock animation.
 

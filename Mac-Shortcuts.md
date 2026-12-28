@@ -2131,3 +2131,9 @@ Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + �
 ### ۳۰. ساخت و دیباگ در Rider
 
 در پروفایل Visual Studio 2026 Shortcuts، فرمان CancelBuildAction به Ctrl + Pause، Ctrl + Cancel و Ctrl + Alt + Shift + F7 متصل است. Karabiner کلید فیزیکی Pause را پیش از تبدیل آن به F15 در macOS دریافت می‌کند. Karabiner فقط در Rider ترکیب‌های Ctrl + Pause، Ctrl + Break و Ctrl + F15 را به Ctrl + Alt + Shift + F7 تبدیل می‌کند. Shift + F5 دیباگ را پایان می‌دهد و Ctrl + Shift + P از فرمان Pause آزاد شده است. Ctrl + B برای ساخت پروژهٔ فعلی و Ctrl + Shift + B برای ساخت کل راه‌حل است. مرجع مایکروسافت برای لغو ساخت Ctrl + Break را ذکر می‌کند.
+
+### ۳۱. بستن پنل WindowSwitcher با Esc یا کلیک بیرون
+
+در [WindowSwitcher](Source/WindowSwitcher/main.swift)، اگر هنگام نگه داشتن Alt روی جایی بیرون پنل کلیک کنید، پنل فوراً بسته می‌شود و کلیک به مقصد خودش می‌رسد. Esc هم در همان حالت پنل را می‌بندد. در هر دو حالت، رها کردن Alt پنجرهٔ هایلایت‌شده را فعال نمی‌کند.
+
+[رویدادگیر WindowSnap](Source/WindowSwitcher/WindowSnap.swift) فشار، تکرار و رها شدن Esc را برای پنل مدیریت می‌کند. رفتار هر دو روش روی مک با ورودی واقعی تأیید شد. کلیک روی کارت هم پنجرهٔ همان کارت را فعال کرد.
