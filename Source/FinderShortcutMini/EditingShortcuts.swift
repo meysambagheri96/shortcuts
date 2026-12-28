@@ -3,7 +3,7 @@
 // chords before checking Win Snap. This file handles exceptions that depend on the foreground process,
 // focused field or mouse location.
 // The shared tap gives AutoScroll and SpotlightDismissal first refusal. It also tracks paragraph
-// direction, Chrome zoom, Finder folder links, Terminal copy/paste, word deletion and document boundaries.
+// direction, Chrome zoom, Finder selection links, Terminal copy/paste, word deletion and document boundaries.
 // Win + V is registered separately in main.swift. Do not run this service together with the legacy
 // FinderShortcut.
 
@@ -66,7 +66,7 @@ final class EditingShortcuts {
     private var retryTimer: Timer?
     private var remappedKeys = [CGKeyCode: RemappedKey]()
     private let spotlight = SpotlightDismissal()
-    private var copyingFolderLink = false
+    private var copyingSelectionLink = false
     private var zoomScrollPoints = 0.0
     private var reportedPending = false
     private var requestedListening = false
@@ -125,7 +125,7 @@ final class EditingShortcuts {
                 if type == .scrollWheel {
                     return shortcuts.handleChromeZoomScroll(event) ? nil : Unmanaged.passUnretained(event)
                 }
-                if shortcuts.handleFinderFolderLink(type: type, event: event) { return nil }
+                if shortcuts.handleFinderSelectionLink(type: type, event: event) { return nil }
                 if shortcuts.handleTerminalPaste(type: type, event: event) { return nil }
                 shortcuts.handle(type: type, event: event)
                 return Unmanaged.passUnretained(event)
@@ -150,7 +150,7 @@ final class EditingShortcuts {
         retryTimer?.invalidate()
         retryTimer = nil
         log("Middle-click auto-scroll enabled.")
-        log("FinderShortcutMini active: folder links, word deletion, paragraph direction, Chrome zoom and navigation, Terminal paste and copy, Ctrl+Home and Ctrl+End.")
+        log("FinderShortcutMini active: selection links, word deletion, paragraph direction, Chrome zoom and navigation, Terminal paste and copy, Ctrl+Home and Ctrl+End.")
     }
 
     // Use physical left/right modifier key codes to recognize either order of Ctrl and Shift on the same
@@ -314,39 +314,39 @@ final class EditingShortcuts {
     // Claim Ctrl + Shift + L only while Finder is active. Consume both halves of the gesture, suppress
     // auto-repeat and defer AppleScript execution to the main queue. A held key must not repeatedly
     // replace the clipboard.
-    private func handleFinderFolderLink(type: CGEventType, event: CGEvent) -> Bool {
+    private func handleFinderSelectionLink(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp,
               event.getIntegerValueField(.keyboardEventKeycode) == Int64(kVK_ANSI_L) else { return false }
         if type == .keyUp {
-            let handled = copyingFolderLink
-            copyingFolderLink = false
+            let handled = copyingSelectionLink
+            copyingSelectionLink = false
             return handled
         }
-        if copyingFolderLink { return true }
+        if copyingSelectionLink { return true }
         let modifiers = event.flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift])
         guard modifiers == [.maskControl, .maskShift],
               NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return false }
-        copyingFolderLink = true
+        copyingSelectionLink = true
         if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
-            DispatchQueue.main.async { [weak self] in self?.copyFinderFolderLinks() }
+            DispatchQueue.main.async { [weak self] in self?.copyFinderSelectionLinks() }
         }
         return true
     }
 
     // Recheck the active application before running Finder's selection query. Use the actual selection and
-    // accept only folders or disks; do not navigate into a selected item or infer a parent folder from the
+    // read each selected file, folder or disk URL. Do not navigate into a selected item or infer a parent folder from the
     // window. Preserve the selection and copy one validated file URL per line.
     // On a scripting error, empty selection or invalid URL, report the failure without clearing the
     // clipboard. The log records only the error number or item count.
-    private func copyFinderFolderLinks() {
+    private func copyFinderSelectionLinks() {
         guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return }
         let script = NSAppleScript(source: """
             tell application "Finder"
                 set links to {}
                 repeat with selectedItem in (get selection)
-                    if class of selectedItem is folder or class of selectedItem is disk then
+                    try
                         set end of links to URL of selectedItem
-                    end if
+                    end try
                 end repeat
                 return links
             end tell
@@ -354,7 +354,7 @@ final class EditingShortcuts {
         var error: NSDictionary?
         let result = script?.executeAndReturnError(&error)
         if let error {
-            log("Finder folder link failed: \(error[NSAppleScript.errorNumber] ?? "unknown").")
+            log("Finder selection link failed: \(error[NSAppleScript.errorNumber] ?? "unknown").")
             return
         }
         guard let result, result.numberOfItems > 0 else {
@@ -373,7 +373,7 @@ final class EditingShortcuts {
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(links.joined(separator: "\n"), forType: .string) {
-            log("Finder folder links copied: \(links.count).")
+            log("Finder selection links copied: \(links.count).")
         }
     }
 
@@ -482,7 +482,7 @@ final class EditingShortcuts {
     private func handle(type: CGEventType, event: CGEvent) {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             remappedKeys.removeAll()
-            copyingFolderLink = false
+            copyingSelectionLink = false
             menuKeys.removeAll()
             copiedTerminalSelection = false
             directionGesture = .idle

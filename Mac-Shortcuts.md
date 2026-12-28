@@ -30,7 +30,7 @@
 | `Esc` در Apps یا تاریخچهٔ کلیپ‌بورد | بستن کامل پنل Spotlight با یک فشار | FinderShortcutMini |
 | `Win + Shift + 3` | اسکرین‌شات انتخابی، کپی، ذخیره و پیش‌نمایش | FinderShortcutMini |
 | `Delete` در Finder | انتقال فایل‌ها و پوشه‌های انتخاب‌شده به سطل زباله | Karabiner → Cmd + Backspace، تأییدشده با کلید فیزیکی |
-| `Ctrl + Shift + L` در Finder | کپی لینک پوشه‌های انتخاب‌شده | FinderShortcutMini |
+| `Ctrl + Shift + L` در Finder | کپی لینک فایل‌ها و پوشه‌های انتخاب‌شده | FinderShortcutMini |
 | `Ctrl + Backspace/Delete` | حذف کلمهٔ قبلی یا بعدی | FinderShortcutMini |
 | `Ctrl + Shift` هم‌سمت هنگام رها کردن | جهت پاراگراف در ویرایشگرهای سازگار | FinderShortcutMini |
 | `Home/End` | ابتدا و انتهای سطر | Karabiner و WindowSwitcher |
@@ -631,7 +631,7 @@ final class EditingShortcuts {
     private var suppressedLineKeys = Set<CGKeyCode>()
     private var lineNavigationKeys = [CGKeyCode: (RemappedKey, pid_t)]()
     private var suppressedChromeHistoryKeys = Set<CGKeyCode>()
-    private var copyingFolderLink = false
+    private var copyingSelectionLink = false
     private var zoomScrollPoints = 0.0
     private var reportedPending = false
     private var requestedListening = false
@@ -678,7 +678,7 @@ final class EditingShortcuts {
                     return shortcuts.handleChromeZoomScroll(event) ? nil : Unmanaged.passUnretained(event)
                 }
                 if shortcuts.suppressNativeChromeHistory(type: type, event: event) { return nil }
-                if shortcuts.handleFinderFolderLink(type: type, event: event) { return nil }
+                if shortcuts.handleFinderSelectionLink(type: type, event: event) { return nil }
                 if shortcuts.handlePhysicalShortcut(type: type, event: event) { return nil }
                 if shortcuts.handleLineNavigation(type: type, event: event) { return nil }
                 shortcuts.handle(type: type, event: event)
@@ -955,34 +955,42 @@ final class EditingShortcuts {
     }
 
     // Consume both events so Finder never changes the selection for this shortcut.
-    private func handleFinderFolderLink(type: CGEventType, event: CGEvent) -> Bool {
+    // Claim Ctrl + Shift + L only while Finder is active. Consume both halves of the gesture, suppress
+    // auto-repeat and defer AppleScript execution to the main queue. A held key must not repeatedly
+    // replace the clipboard.
+    private func handleFinderSelectionLink(type: CGEventType, event: CGEvent) -> Bool {
         guard type == .keyDown || type == .keyUp,
               event.getIntegerValueField(.keyboardEventKeycode) == Int64(kVK_ANSI_L) else { return false }
         if type == .keyUp {
-            let handled = copyingFolderLink
-            copyingFolderLink = false
+            let handled = copyingSelectionLink
+            copyingSelectionLink = false
             return handled
         }
-        if copyingFolderLink { return true }
+        if copyingSelectionLink { return true }
         let modifiers = event.flags.intersection([.maskControl, .maskCommand, .maskAlternate, .maskShift])
         guard modifiers == [.maskControl, .maskShift],
               NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return false }
-        copyingFolderLink = true
+        copyingSelectionLink = true
         if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
-            DispatchQueue.main.async { [weak self] in self?.copyFinderFolderLinks() }
+            DispatchQueue.main.async { [weak self] in self?.copyFinderSelectionLinks() }
         }
         return true
     }
 
-    private func copyFinderFolderLinks() {
+    // Recheck the active application before running Finder's selection query. Use the actual selection and
+    // read each selected file, folder or disk URL. Do not navigate into a selected item or infer a parent folder from the
+    // window. Preserve the selection and copy one validated file URL per line.
+    // On a scripting error, empty selection or invalid URL, report the failure without clearing the
+    // clipboard. The log records only the error number or item count.
+    private func copyFinderSelectionLinks() {
         guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return }
         let script = NSAppleScript(source: """
             tell application "Finder"
                 set links to {}
                 repeat with selectedItem in (get selection)
-                    if class of selectedItem is folder or class of selectedItem is disk then
+                    try
                         set end of links to URL of selectedItem
-                    end if
+                    end try
                 end repeat
                 return links
             end tell
@@ -990,7 +998,7 @@ final class EditingShortcuts {
         var error: NSDictionary?
         let result = script?.executeAndReturnError(&error)
         if let error {
-            log("Finder folder link failed: \(error[NSAppleScript.errorNumber] ?? "unknown").")
+            log("Finder selection link failed: \(error[NSAppleScript.errorNumber] ?? "unknown").")
             return
         }
         guard let result, result.numberOfItems > 0 else {
@@ -1009,7 +1017,7 @@ final class EditingShortcuts {
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(links.joined(separator: "\n"), forType: .string) {
-            log("Finder folder links copied: \(links.count).")
+            log("Finder selection links copied: \(links.count).")
         }
     }
 
@@ -1214,7 +1222,7 @@ final class EditingShortcuts {
             suppressedLineKeys.removeAll()
             lineNavigationKeys.removeAll()
             suppressedChromeHistoryKeys.removeAll()
-            copyingFolderLink = false
+            copyingSelectionLink = false
             menuKeys.removeAll()
             copiedTerminalSelection = false
             directionGesture = .idle
@@ -2023,11 +2031,11 @@ defaults write com.apple.screencapture location -string "$HOME/Pictures/Screensh
 
 پس از راه‌اندازی مجدد مک، برای Win + V وضعیت مجوز Accessibility ارسال کلید در لاگ FinderShortcut را بررسی کنید. اگر انتخاب محدوده با Win + Shift + 3 انجام می‌شود ولی تصویر ذخیره نمی‌شود، در Privacy & Security → Screen & System Audio Recording مجوز FinderShortcut را بررسی کنید. پس از فعال‌سازی، سرویس را با دستور launchctl kickstart -k "gui/$(id -u)/com.local.codex.finder-shortcut" دوباره اجرا کنید. در این مک پس از فعال‌سازی و اجرای مجدد، دو تصویر ذخیره و در کلیپ‌بورد کپی شدند. اجرای WindowSwitcher از طریق LaunchAgent نیز آزمایش شد.
 
-### ۱۶. کپی لینک پوشه‌های انتخاب‌شده در Finder
+### ۱۶. کپی لینک فایل‌ها و پوشه‌های انتخاب‌شده در Finder
 
-در EditingShortcuts.swift، ترکیب Ctrl + Shift + L فقط هنگام فعال بودن Finder بررسی می‌شود. رویدادهای فشار و رها کردن کلید L در این ترکیب به Finder ارسال نمی‌شوند تا انتخاب تغییر نکند. با NSAppleScript لینک پوشه‌های انتخاب‌شده از selection خوانده می‌شود و هر لینک در یک خط جداگانه در کلیپ‌بورد قرار می‌گیرد. اگر پوشه‌ای انتخاب نشده باشد، کلیپ‌بورد حفظ می‌شود. نسخهٔ قبلی در rollback-before-selection-fix موجود است.
+در EditingShortcuts.swift، ترکیب Ctrl + Shift + L فقط هنگام فعال بودن Finder بررسی می‌شود. رویدادهای فشار و رها کردن کلید L در این ترکیب به Finder ارسال نمی‌شوند تا انتخاب تغییر نکند. با NSAppleScript لینک فایل‌ها و پوشه‌های انتخاب‌شده از selection خوانده می‌شود و هر لینک در یک خط جداگانه در کلیپ‌بورد قرار می‌گیرد. اگر هیچ لینک معتبری پیدا نشود، کلیپ‌بورد حفظ می‌شود. برای تست، یک فایل، یک پوشه و سپس هر دو را با هم انتخاب کنید. پس از زدن میانبر، انتخاب باید ثابت بماند و هر نشانی file:// در یک خط جداگانه قرار بگیرد. در انتخاب خالی، محتوای قبلی کلیپ‌بورد باید حفظ شود.
 
-کاربر عملکرد نسخهٔ اصلاح‌شده را تأیید کرد. برای بازگشت به نسخهٔ قبل از افزودن این میانبر، از rollback-finder-folder-link استفاده کنید.
+کاربر عملکرد نسخهٔ قبلی برای پوشه‌ها را تأیید کرد. برای بازگشت به نسخهٔ قبل از افزودن این میانبر، از rollback-finder-folder-link استفاده کنید.
 
 ### ۱۷. میانبرهای فیزیکی و زبان کیبورد
 

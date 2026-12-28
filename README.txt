@@ -54,7 +54,7 @@ FinderShortcutMini
 سورس برنامه در Source/FinderShortcutMini/main.swift، منطق ویرایش و موس در EditingShortcuts.swift و اسکرول در AutoScroll.swift است.
 
 - Win + E پوشهٔ Home را در Finder باز می‌کند.
-- Ctrl + Shift + L در Finder نشانی file:// پوشه‌های انتخاب‌شده را بدون تغییر انتخاب، هرکدام در یک خط، کپی می‌کند.
+- Ctrl + Shift + L در Finder نشانی file:// فایل‌ها و پوشه‌های انتخاب‌شده را بدون تغییر انتخاب، هرکدام در یک خط، کپی می‌کند.
 - Win + V تاریخچهٔ کلیپ‌بورد Spotlight را باز می‌کند. ابتدا Clipboard History را در Spotlight فعال کنید.
 - Ctrl + V متن را می‌چسباند و در Terminal اپل هم کار می‌کند.
 - Ctrl + Backspace یا Delete کلمهٔ قبلی یا بعدی را حذف می‌کند.
@@ -137,7 +137,7 @@ Finder
 | میانبر | عملکرد |
 | --- | --- |
 | Delete | انتقال فایل‌ها و پوشه‌های انتخاب‌شده به سطل زباله با Cmd + Backspace |
-| Ctrl + Shift + L | کپی نشانی file:// پوشه‌های انتخاب‌شده بدون تغییر انتخاب |
+| Ctrl + Shift + L | کپی نشانی file:// فایل‌ها و پوشه‌های انتخاب‌شده بدون تغییر انتخاب |
 | Ctrl + Shift + T | باز کردن Terminal در پوشهٔ انتخاب‌شده با سرویس macOS |
 | Win + E | باز کردن پوشهٔ Home در Finder |
 

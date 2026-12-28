@@ -60,7 +60,7 @@ WindowSwitcher resizes the focused standard window on its current display. It us
 | Input | Action |
 | --- | --- |
 | Win + E | Open your Home folder in Finder |
-| Ctrl + Shift + L in Finder | Copy the selected folders’ `file://` URLs, one per line, without changing the selection |
+| Ctrl + Shift + L in Finder | Copy the selected files’ and folders’ `file://` URLs, one per line, without changing the selection |
 | Win + V | Open Spotlight Clipboard History. Enable Clipboard History in Spotlight first |
 | Ctrl + V | Paste, including in Apple Terminal |
 | Ctrl + Backspace / Delete | Delete the previous / next word |
@@ -143,7 +143,7 @@ Chrome uses its menu shortcut for F5 and its built-in F7 for caret browsing. F1,
 | Shortcut | Action |
 | --- | --- |
 | Delete | Move selected files and folders to Trash (Cmd + Backspace) |
-| Ctrl + Shift + L | Copy the selected folders’ `file://` URLs without changing the selection |
+| Ctrl + Shift + L | Copy the selected files’ and folders’ `file://` URLs without changing the selection |
 | Ctrl + Shift + T | Open Terminal in the selected folder through the macOS service |
 | Win + E | Open Home in Finder |
 
