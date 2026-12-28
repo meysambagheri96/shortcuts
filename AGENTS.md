@@ -150,6 +150,24 @@ This example backs up only Karabiner. For a helper, also preserve the installed 
 
 For rollback, compare the snapshot with the current destination first. Restore only affected keys or files. If a newer change exists, merge it instead of overwriting it. Restore the matching Karabiner rules and helper together when they share an internal chord. Restart only the affected process and verify the restored behavior. For a complete uninstall, follow [Verify and recover](README.md#verify-and-recover). Never use a different Mac's preferences as a rollback source.
 
+### Verified WindowSwitcher snapshot
+
+The local snapshot at `Backups/2026-12-28_15-45-25/` under the Shortcuts checkout contains the complete signed `WindowSwitcher.app` and the matching `Source/WindowSwitcher/` tree from commit `0db7a97`. Both Escape and outside-click dismissal are included. The snapshot is Git-ignored and must be copied separately to restore it on another Mac.
+
+1. From the checkout root, verify the saved bundle with `codesign --verify --strict Backups/2026-12-28_15-45-25/WindowSwitcher.app`. Back up the currently installed app before replacing it.
+2. Use **Quit Window Switcher** in the menu bar and confirm the process has exited. Move the current bundle aside, then copy the entire saved bundle to its installed path. Copying individual files into the existing bundle can invalidate its signature.
+
+   ```bash
+   snapshot="$PWD/Backups/2026-12-28_15-45-25"
+   installed="$HOME/Library/Application Support/Codex/WindowSwitcher/WindowSwitcher.app"
+   ditto "$snapshot/WindowSwitcher.app" "$installed" &&
+     codesign --verify --strict "$installed" &&
+     open -g "$installed"
+   ```
+
+3. If macOS requests Accessibility or Screen & System Audio Recording again, reauthorize the restored bundle at the installed path. Open Alt + Tab separately for each test. Cancel once with Escape and once with a click outside the panel. In both tests, releasing Alt should leave the highlighted window unselected.
+4. To restore the source as well, compare the snapshot's `Source/WindowSwitcher/` with the checkout's `Source/WindowSwitcher/`. Preserve any newer edits before replacing files. Restoring the app bundle alone does not require changing the source.
+
 ## Working with Karabiner
 
 The [configuration guide](Settings/README.md) explains the ten groups. Karabiner checks physical inputs in group order. An earlier matching rule can consume a key before a later one sees it. A missing `to` means intentional suppression. A generated Command shortcut is distinct from a physical Win press. Win means Command, Alt means Option, and Ctrl means Control.
