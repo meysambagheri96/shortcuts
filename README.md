@@ -118,7 +118,7 @@ F1–F12 act as standard function keys. Hold Fn for the keyboard’s system func
 | Print Screen | Copy the whole screen |
 | Win + Print Screen | Save the whole screen in `~/Pictures/Screenshots` |
 | Win + Space | Open Spotlight |
-| Win + Shift + 5 | Open the native capture and recording toolbar |
+| Win + G | Open the native capture and recording toolbar |
 
 ### Function keys
 

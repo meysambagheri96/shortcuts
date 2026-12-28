@@ -110,7 +110,7 @@ macOS
 - Print Screen کپی کل صفحه
 - Win + Print Screen ذخیرهٔ کل صفحه در ~/Pictures/Screenshots
 - Win + Space باز کردن Spotlight
-- Win + Shift + 5 باز کردن ابزار بومی عکس و ضبط صفحه
+- Win + G باز کردن ابزار بومی عکس و ضبط صفحه
 
 کلیدهای عملکردی
 ---------------
