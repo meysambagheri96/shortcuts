@@ -207,6 +207,7 @@ The [Windows keymap](Settings/vscode/keybindings.json) from VS Code 1.151.1 defi
 | Shortcut | Action |
 | --- | --- |
 | `Ctrl + T` | Search workspace symbols |
+| `Ctrl + Space` | Open IntelliSense at the caret. For example, after `Console.` it reopens the list of members. |
 | `Ctrl + P` | Open a file by name |
 | `Ctrl + Shift + P` | Open the Command Palette |
 | `Ctrl + W` | Close the active editor |
@@ -319,6 +320,10 @@ The [Visual Studio 2026 Shortcuts keymap](Settings/rider/keymaps/Visual%20Studio
 | `Ctrl + Q` | Find Action |
 | `Ctrl + P` | Print |
 
+### Switch keyboard language
+
+Tap and release **Alt + Shift** by itself to switch between **ABC** and **Persian–ISIRI 2901**. A third key cancels the language switch, so shortcuts such as Alt + Shift + F can still run. Enable the language-switching rule in Karabiner after adding both layouts. Then go to **System Settings → Keyboard → Keyboard Shortcuts → Input Sources** and turn off **Select the previous input source** to free Ctrl + Space. Keep **Select next source in Input menu** as configured.
+
 ### Persian keyboard
 
 With **Persian–ISIRI 2901**, use the physical keys shown below. Karabiner applies the comma and double-quote overrides only to this layout.
@@ -361,8 +366,8 @@ This setup was tested on macOS 26 on Apple silicon. WindowSwitcher requires macO
    cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
    ```
 
-   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the ten groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
-6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the entries from `Settings/vscode/terminal-settings.json` and `Settings/vscode/editor-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English.
+   Open **Karabiner-Elements → Complex Modifications → Add predefined rule** and enable the twelve groups in the active profile once. Remove conflicting duplicates. The full `Settings/karabiner/karabiner.json` is a reference snapshot with device-specific settings.
+6. **Configure VS Code separately.** Back up `~/Library/Application Support/Code/User/keybindings.json` and `settings.json` if present. Copy `Settings/vscode/keybindings.json` into that directory, merging personal bindings as needed. Merge the entries from `Settings/vscode/terminal-settings.json` and `Settings/vscode/editor-settings.json` into the existing `settings.json`. Reopen Chrome and Rider. Chrome menu names in the supplied settings are English. For Ctrl + Space, install both the VS Code keymap and its Karabiner rule. Test in a C# editor after `Console.` by dismissing the list with Esc and pressing Ctrl + Space.
 
 ### Verify and recover
 

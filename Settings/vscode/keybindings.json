@@ -9997,5 +9997,43 @@
     "key": "ctrl+down",
     "command": "scrollLineDown",
     "when": "editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !inlineChatFocused"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "editor.action.triggerSuggest",
+    "when": "editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "focusSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "toggleSuggestionDetails",
+    "when": "suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "workbench.action.terminal.sendSequence",
+    "when": "config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'",
+    "args": {
+      "text": "\u001b[24~a"
+    }
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "workbench.action.terminal.triggerSuggest",
+    "when": "config.terminal.integrated.suggest.enabled && terminalFocus && terminalProcessSupported && !terminalSuggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "workbench.action.terminal.suggestToggleDetails",
+    "when": "simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+alt+f18",
+    "command": "markdown.editor.triggerSuggest",
+    "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
   }
 ]

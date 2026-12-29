@@ -206,6 +206,7 @@ Visual Studio Code
 | میانبر | عملکرد |
 | --- | --- |
 | Ctrl + T | جست‌وجوی نمادها در فضای کاری |
+| Ctrl + Space | باز کردن فهرست IntelliSense در محل نشانگر |
 | Ctrl + P | باز کردن فایل با جست‌وجوی نام |
 | Ctrl + Shift + P | باز کردن فهرست فرمان‌ها |
 | Ctrl + W | بستن تب فعال |
@@ -313,6 +314,11 @@ JetBrains Rider
 | Ctrl + Q | جست‌وجوی فرمان |
 | Ctrl + P | چاپ |
 
+تغییر زبان کیبورد
+----------------
+
+Alt + Shift را بدون کلید سوم فشار دهید و رها کنید تا بین ABC و Persian–ISIRI 2901 جابه‌جا شوید. اگر کلید دیگری مثل F بزنید، میانبر Alt + Shift + F به کار خودش ادامه می‌دهد. بعد از افزودن هر دو زبان و فعال‌کردن قاعده در Karabiner، در System Settings → Keyboard → Keyboard Shortcuts → Input Sources تیک Select the previous input source را بردارید تا Ctrl + Space آزاد شود. گزینهٔ Select next source in Input menu را طبق تنظیم فعلی نگه دارید.
+
 کیبورد فارسی
 ------------
 
@@ -351,9 +357,9 @@ python3 install.py --apply
 mkdir -p "$HOME/.config/karabiner/assets/complex_modifications"
 cp Settings/karabiner/shortcuts.json "$HOME/.config/karabiner/assets/complex_modifications/shortcuts.json"
 
-در Karabiner-Elements → Complex Modifications → Add predefined rule هر ده گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
+در Karabiner-Elements → Complex Modifications → Add predefined rule هر دوازده گروه را یک بار در پروفایل فعال روشن کنید. قواعد تکراری متداخل را حذف کنید. فایل کامل Settings/karabiner/karabiner.json نمونهٔ تنظیمات وابسته به دستگاه مبدأ است.
 
-۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. گزینه‌های Settings/vscode/terminal-settings.json و Settings/vscode/editor-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است.
+۶. VS Code را جداگانه تنظیم کنید. اگر فایل‌های keybindings.json و settings.json در ~/Library/Application Support/Code/User/ وجود دارند، از آن‌ها بکاپ بگیرید. فایل Settings/vscode/keybindings.json را به همان پوشه کپی کنید و میانبرهای شخصی را در صورت نیاز ادغام کنید. گزینه‌های Settings/vscode/terminal-settings.json و Settings/vscode/editor-settings.json را در settings.json موجود ادغام کنید. Chrome و Rider را دوباره باز کنید. نام منوهای Chrome در تنظیمات ارائه‌شده انگلیسی است. برای Ctrl + Space هم کی‌مپ VS Code و هم قاعدهٔ آن در Karabiner را فعال کنید. در ادیتور C#، بعد از Console. فهرست را با Esc ببندید و Ctrl + Space را بزنید. باید همان فهرست اعضا دوباره باز شود.
 
 بررسی و بازیابی
 ---------------

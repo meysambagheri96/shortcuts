@@ -2137,3 +2137,9 @@ Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + �
 در [WindowSwitcher](Source/WindowSwitcher/main.swift)، اگر هنگام نگه داشتن Alt روی جایی بیرون پنل کلیک کنید، پنل فوراً بسته می‌شود و کلیک به مقصد خودش می‌رسد. Esc هم در همان حالت پنل را می‌بندد. در هر دو حالت، رها کردن Alt پنجرهٔ هایلایت‌شده را فعال نمی‌کند.
 
 [رویدادگیر WindowSnap](Source/WindowSwitcher/WindowSnap.swift) فشار، تکرار و رها شدن Esc را برای پنل مدیریت می‌کند. رفتار هر دو روش روی مک با ورودی واقعی تأیید شد. کلیک روی کارت هم پنجرهٔ همان کارت را فعال کرد.
+
+### ۳۲. تغییر زبان با Alt + Shift و IntelliSense با Ctrl + Space
+
+قاعدهٔ Karabiner با رها کردن Alt + Shift، بین ABC و Persian–ISIRI 2901 جابه‌جا می‌شود. در تنظیمات Input Sources مک، میانبر Select the previous input source برای آزاد شدن Ctrl + Space غیرفعال شد. گزینهٔ Select next source in Input menu دست‌نخورده ماند.
+
+در VS Code، Ctrl + Space فیزیکی از طریق Karabiner به رویداد داخلی Ctrl + Option + F18 می‌رسد و کی‌مپ آن را در ادیتور به فرمان Trigger Suggest می‌رساند. تست کاربر تأیید کرد که بعد از Console. همان فهرست اعضا باز می‌شود و کد تغییر نمی‌کند. تنظیمات قابل‌انتقال در Settings/karabiner و Settings/vscode قرار دارند.

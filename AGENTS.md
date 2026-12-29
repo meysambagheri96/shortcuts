@@ -115,7 +115,7 @@ print("Portable order preserved:", [g for g in active if g in portable] == porta
 PY
 ```
 
-At the time of this handoff, the portable file has 10 groups and 125 manipulators. The original Mac has an extra VS Code mouse rule. Recalculate counts after edits. Do not enforce the original machine's totals on other Macs.
+After adding the language and IntelliSense rules, the portable and reference profiles contain 12 groups and 142 manipulators. The active profile on the original Mac has those rules and the extra VS Code mouse rule, for 13 groups and 143 manipulators. Recalculate counts after edits. Do not enforce the original machine's totals on other Macs.
 
 ## Backup and rollback
 
@@ -170,7 +170,7 @@ The local snapshot at `Backups/2026-12-28_15-45-25/` under the Shortcuts checkou
 
 ## Working with Karabiner
 
-The [configuration guide](Settings/README.md) explains the ten groups. Karabiner checks physical inputs in group order. An earlier matching rule can consume a key before a later one sees it. A missing `to` means intentional suppression. A generated Command shortcut is distinct from a physical Win press. Win means Command, Alt means Option, and Ctrl means Control.
+The [configuration guide](Settings/README.md) explains the twelve groups. Karabiner checks physical inputs in group order. An earlier matching rule can consume a key before a later one sees it. A missing `to` means intentional suppression. A generated Command shortcut is distinct from a physical Win press. Win means Command, Alt means Option, and Ctrl means Control.
 
 1. Locate the exact `from` key, required modifiers, optional modifiers, app condition and output. Check both the selected profile and the portable file. Use a physical key code for layout independence. Allow `caps_lock` explicitly when appropriate. Avoid `optional: ["any"]` for shortcuts that must distinguish Ctrl from Ctrl + Shift.
 2. Keep Chrome-specific rules ahead of general editing rules. Match app bundle IDs with anchored patterns. Check terminals, remote sessions and IDE exclusions before extending a general rule.
@@ -231,6 +231,8 @@ Use the [portable Karabiner rules](Settings/karabiner/shortcuts.json) for exact 
 The standard function-key preference is `com.apple.keyboard.fnState`. With it enabled, bare F keys reach applications and Fn invokes the hardware function. If F5 triggers dictation, inspect this preference and the keyboard's hardware mode first. F1, F7, F8 and F9 retain app behavior. F2/F3/F4 in Finder send Return, Cmd + F and Cmd + Shift + G. F3 in Chrome and Safari sends Cmd + G. Safari F5 sends Cmd + R. Chrome F6 sends Cmd + Option + Down and F12 sends Cmd + Option + I. F10 sends Ctrl + F2 for the menu bar and F11 sends Ctrl + Cmd + F for full screen. The last two exclude Rider, VS Code, VS Code Insiders, Xcode and Cursor so their debugging commands remain available.
 
 ### Editing and input sources
+
+Karabiner toggles ABC and Persian–ISIRI 2901 with Alt + Shift using the installed layout IDs. Both key orders and both sides are supported. The original modifiers are passed through for chords, and the switch happens on release if no other key intervenes. Disable only **Select the previous input source** in macOS (symbolic hotkey 60). Preserve the next-source entry 61. This is a separate manual step after installing the rule. The installer leaves this preference alone so that another Mac can keep Ctrl + Space until its replacement works. The original attempt wrote string-valued preferences. The verified entry uses a Boolean for `enabled` and integers for the key tuple.
 
 The general editing group maps Ctrl + A/B/C/V/X/I/F/N/S/Z/T/W to the corresponding Command letter. Ctrl + Y emits Cmd + Shift + Z. Ctrl + L is limited to the browser allowlist in the rule, including Chrome, Safari, Firefox, Edge and Brave. Do not add a blanket Ctrl-to-Command modifier swap. It would also change shell signals, IDE chords and system shortcuts.
 
@@ -403,6 +405,8 @@ The 77-entry Chrome group matches `com.google.Chrome`. Read it alongside the men
 Most corresponding physical Cmd shortcuts are suppressed in Chrome. Check the exact rule before treating a missing Cmd action as a regression. The generated shortcuts still need to reach Chrome. Win + D previously showed the desktop when used as a bookmark target. The dedicated function keys avoid that collision. Verify that a real Win + D still shows the desktop. If a menu change needs a restart, protect unsaved forms, private tabs and downloads. An active download previously delayed the restart. Check the user's current approval before quitting.
 
 ### VS Code ownership and troubleshooting
+
+With macOS hotkey 60 off, the open editor still did not log Ctrl + Space, even though its bindings already included `editor.action.triggerSuggest`. The exact intercepting layer was not identified. Ctrl + I resolved to `inlineChat.start` in that editor context. The app-scoped Karabiner rule now sends Ctrl + Option + F18 only to `com.microsoft.VSCode`. The portable VS Code keymap duplicates the existing positive Ctrl + Space bindings for that internal chord, with the original context and arguments. Keep the two files in sync. The user verified that physical Ctrl + Space reopens the IntelliSense member list after `Console.` with no edit to the source. When diagnosing input, look for the internal event in **Developer: Toggle Keyboard Shortcuts Troubleshooting**.
 
 The portable keybindings were based on the Windows defaults for VS Code 1.151.1. Inspect the active profile, default bindings, explicit removals and final overrides in that order. Use **Developer: Toggle Keyboard Shortcuts Troubleshooting** to identify the winning command and its context. A historical status snapshot cannot establish the active profile. Compare the installed extensions with their contributions if a shortcut appears to disappear after a restart.
 
