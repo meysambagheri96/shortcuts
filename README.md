@@ -123,6 +123,13 @@ F1–F12 act as standard function keys. Hold Fn for the keyboard’s system func
 | Win + Print Screen | Save the whole screen in `~/Pictures/Screenshots` |
 | Win + Space | Open Spotlight |
 | Win + G | Open the native capture and recording toolbar |
+| Win + Shift + G | Open or focus OBS Studio. Start recording from its controls. |
+
+### Record the screen with system audio
+
+Install OBS Studio and enable the [optional Karabiner rule](Settings/reference/obs-launch.json) above the Chrome group. In macOS **Privacy & Security → Screen & System Audio Recording**, enable OBS and reopen it if prompted. Add **macOS Screen Capture** to an OBS scene, choose **Display Capture**, and select the display. This source supplies both the picture and desktop audio. Use **Start Recording** and **Stop Recording** in OBS. Disable unused microphone inputs for a desktop-audio-only recording.
+
+The original Mac uses the **Screen and System Audio** profile at 1920 × 1080 and 30 fps. It saves Hybrid MP4 recordings to `~/Movies/Screen Recordings`. Use F4 for **Go to Folder** in Finder after enabling the OBS shortcut.
 
 ### Function keys
 

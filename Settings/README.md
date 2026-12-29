@@ -28,6 +28,8 @@ Karabiner evaluates the physical input against the rules in order. The first mat
 
 The full profile also has a VS Code Control + click rule tied to the external A4Tech FB10C. Enable event modification for that mouse only. Enabling it for the built-in trackpad previously interfered with Tap to click. The [XPG example](reference/xpg-win-key-opens-apps.json) is a separate, optional device rule for tapping Win alone; it is not included in the active portable groups.
 
+The [optional OBS launcher](reference/obs-launch.json) binds physical Win + Shift + G to Karabiner's `open_application` action. Import it only on a Mac with OBS installed and move it above Chrome's physical shortcut-suppression rule. Keep Win + G for macOS Screenshot. Finder still opens Go to Folder with F4, and Chrome still finds the previous match with Ctrl + Shift + G because those rules emit the app's original chord.
+
 ## Interactions between services
 
 **Home and End.** Karabiner sends Command + F19 or Command + F20. [WindowSnap.swift](../Source/WindowSwitcher/WindowSnap.swift) rewrites those two chords to Command + Left/Right and passes them through before interpreting physical Win + arrows as window resizing. The fixed directions can be reversed on Persian lines. The current service does not inspect the text to infer writing direction. Control + Home/End instead comes from [EditingShortcuts.swift](../Source/FinderShortcutMini/EditingShortcuts.swift) and carries the editing-event marker shared with WindowSwitcher. Do not reuse that marker for unrelated events.

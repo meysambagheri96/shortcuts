@@ -2143,3 +2143,9 @@ Ctrl + ←/→ در برنامه‌های معمولی و Chrome به Option + �
 قاعدهٔ Karabiner با رها کردن Alt + Shift، بین ABC و Persian–ISIRI 2901 جابه‌جا می‌شود. در تنظیمات Input Sources مک، میانبر Select the previous input source برای آزاد شدن Ctrl + Space غیرفعال شد. گزینهٔ Select next source in Input menu دست‌نخورده ماند.
 
 در VS Code، Ctrl + Space فیزیکی از طریق Karabiner به رویداد داخلی Ctrl + Option + F18 می‌رسد و کی‌مپ آن را در ادیتور به فرمان Trigger Suggest می‌رساند. تست کاربر تأیید کرد که بعد از Console. همان فهرست اعضا باز می‌شود و کد تغییر نمی‌کند. تنظیمات قابل‌انتقال در Settings/karabiner و Settings/vscode قرار دارند.
+
+### ۳۳. باز کردن OBS و ضبط تصویر همراه با صدای سیستم
+
+Win + Shift + G با قاعدهٔ اختیاری [Karabiner](Settings/reference/obs-launch.json) برنامهٔ OBS را باز می‌کند یا به جلو می‌آورد. Win + G ابزار بومی مک را باز می‌کند. ضبط از دکمهٔ Start Recording داخل OBS شروع می‌شود. در Finder، F4 فرمان Go to Folder را اجرا می‌کند.
+
+پروفایل Screen and System Audio از منبع macOS Screen Capture استفاده می‌کند و ضبط 1080p و ۳۰ فریم بر ثانیه را در ~/Movies/Screen Recordings ذخیره می‌کند. مجوز OBS در Screen & System Audio Recording لازم است. در تست واقعی، فایل ۴٫۲ ثانیه‌ای هم تغییر تصویر و هم صدای آزمایشی خروجی سیستم را ثبت کرد. میکروفون خاموش بود.

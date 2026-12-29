@@ -45,6 +45,7 @@ This handoff records the state observed on the original Mac after commit `256d8d
 | Finder Delete | The user confirmed the physical key. A separate native-command test moved a disposable file and folder together. |
 | Chrome bookmarks | The user confirmed Ctrl + D after the menu change and restart. The F17 binding for all tabs was inspected, but the all-tabs operation was not exercised. |
 | Chrome navigation | Cmd + [ and Cmd + ] worked in an isolated tab with two history entries. The actual Alt chords were not independently confirmed. |
+| OBS | The user verified physical Win + Shift + G opens or focuses OBS without starting a recording. A separate 4.2-second recording contained a changing 1920 × 1080 test pattern and an audible test tone captured from system output with the mic disabled. |
 | Capture toolbar | The native command opened `screencaptureui` and Escape dismissed it. The physical Win + G chord was not independently confirmed. No recording was started. |
 | Win Snap and editing | The user confirmed both directions for word movement and resizing, and all four Home/End variants on ordinary text. The user later reported reversed Home/End on Persian lines. |
 | Alt + Tab | The user confirmed recent-window ordering, preview images after permission renewal and immediate dismissal on Alt release. Preview timing can vary with a cold cache. The user also confirmed that clicking outside or pressing Escape while holding Alt dismisses the picker without activating the highlighted window on Alt release. |
@@ -115,7 +116,7 @@ print("Portable order preserved:", [g for g in active if g in portable] == porta
 PY
 ```
 
-After adding the language and IntelliSense rules, the portable and reference profiles contain 12 groups and 142 manipulators. The active profile on the original Mac has those rules and the extra VS Code mouse rule, for 13 groups and 143 manipulators. Recalculate counts after edits. Do not enforce the original machine's totals on other Macs.
+After adding the language and IntelliSense rules, the portable and reference profiles contain 12 groups and 142 manipulators. The active profile on the original Mac also has the VS Code mouse rule and the optional OBS launcher, for 14 groups and 144 manipulators. Recalculate counts after edits. Do not enforce the original machine's totals on other Macs.
 
 ## Backup and rollback
 
@@ -193,6 +194,7 @@ tail -n 5 /var/log/karabiner/core_service.log
 | Win + V | Karabiner routes physical Command + V to Command + Control + Option + Shift + F18. Mini receives that Carbon hotkey and sends Cmd + Space followed by Cmd + 4 directly to Spotlight. Test with Caps Lock on and off. Ctrl + V must still paste. |
 | Win + 1 and Esc | The native Apps shortcut uses hotkey ID 160. Mini checks the Spotlight search field placeholder for Applications or Clipboard and sends bounded, targeted Escape events until the panel closes. Ordinary Search keeps its native Escape behavior. English labels may differ on localized systems. |
 | Win + G | Karabiner sends Cmd + Shift + 5 for the macOS capture toolbar and consumes the old physical chord. Chrome must not block Win + G. Ctrl + G and F3 should still advance a search. |
+| Win + Shift + G | The optional [OBS rule](Settings/reference/obs-launch.json) opens or focuses the installed app by bundle identifier. Keep it ahead of Chrome's suppression of the physical chord. Generated Cmd + Shift + G from Chrome Ctrl + Shift + G and Finder F4 still reach the respective apps. |
 | Win + Shift + 3 | Mini owns region selection, saving, copying and the clickable Preview thumbnail. Win + 3 and Print Screen use native settings. Verify the file and preview separately. |
 | Win + D | Native Show Desktop, ID 36. It toggles desktop visibility. Chrome bookmarks use F16/F17 internally because Cmd + D conflicts with this system command. |
 | Home / End | Karabiner sends Cmd + F19/F20. WindowSwitcher converts these to Cmd + Left/Right before processing Win Snap. The fixed direction can be reversed on Persian lines. Do not silently restore the retired text-inspection handler. |
@@ -455,6 +457,14 @@ Use the active keymap and **Find Actions by Shortcut** to inspect inherited bind
 Ctrl + Shift + P was released from Pause. Empty entries for BuildProject and RunAnything clear inherited shortcuts. In the earlier BetterDisplay conflict, the physical key reached macOS as F15. Inspect EventViewer with Rider focused and verify the resulting Ctrl + Alt + Shift + F7. Testing while EventViewer itself has focus bypasses the Rider condition. Test cancellation on a disposable build and distinguish it from stopping a debug session. The user confirmed the Rider action after the focus issue was resolved.
 
 The inherited Visual Studio 2022 bindings include F12 for definition, Ctrl + T for Search Everywhere, Ctrl + Q for Find Action and Ctrl + P for Print. Compare the active Rider keymap with VS Code before diagnosing a different action for the same key. Ctrl + B builds the current Rider project and toggles the VS Code sidebar. Ctrl + T searches symbols in VS Code and opens a tab in Chrome.
+
+### OBS screen and system audio
+
+Install OBS Studio before enabling the [optional launcher](Settings/reference/obs-launch.json). Win + Shift + G only opens or focuses the app. Use **Start Recording** explicitly. The launcher owns the physical Finder chord for Go to Folder, which remains available through F4. Win + G continues to open macOS Screenshot.
+
+Use a display source of type **macOS Screen Capture** (`screen_capture`) and verify its audio meter with a generated tone. One source supplies both picture and system audio. Keep the mic disabled for desktop-only audio and avoid adding a duplicate system-audio source. The original Mac saves Hybrid MP4 to `~/Movies/Screen Recordings` from the **Screen and System Audio** profile at 1080p and 30 fps. Select the destination display manually on another Mac because display IDs are machine-specific.
+
+OBS may appear in the system permissions list while its switch is still off. Verify the switch under **Screen & System Audio Recording** and reopen OBS if requested. Check that the newest OBS log says screen capture permission was granted. Verify the video and non-silent audio tracks in a local test using a disposable visual pattern and a generated tone. Keep recordings and OBS user profiles out of Git.
 
 ## Verification and publication
 

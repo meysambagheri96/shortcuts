@@ -115,6 +115,11 @@ macOS
 - Win + Print Screen ذخیرهٔ کل صفحه در ~/Pictures/Screenshots
 - Win + Space باز کردن Spotlight
 - Win + G باز کردن ابزار بومی عکس و ضبط صفحه
+- Win + Shift + G باز کردن OBS Studio یا آوردن آن به جلو. ضبط با دکمهٔ Start Recording شروع می‌شود.
+
+برای ضبط تصویر همراه با صدای خروجی سیستم، قاعدهٔ اختیاری Settings/reference/obs-launch.json را در Karabiner وارد کنید و بالاتر از گروه Chrome قرار دهید. در تنظیمات Privacy & Security → Screen & System Audio Recording مجوز OBS را فعال کنید. در OBS، منبع macOS Screen Capture را اضافه کنید و در حالت Display Capture نمایشگر را انتخاب کنید. این منبع تصویر و صدای سیستم را از همان ضبط می‌گیرد. اگر فقط صدای سیستم را می‌خواهید، میکروفون را غیرفعال بگذارید.
+
+روی مک مبدأ، پروفایل Screen and System Audio فایل‌های Hybrid MP4 با کیفیت 1080p و ۳۰ فریم بر ثانیه را در ~/Movies/Screen Recordings ذخیره می‌کند. در Finder برای Go to Folder از F4 استفاده کنید.
 
 کلیدهای عملکردی
 ---------------

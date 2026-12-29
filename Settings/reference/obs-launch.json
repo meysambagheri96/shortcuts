@@ -1,0 +1,31 @@
+{
+  "title": "Open OBS Studio",
+  "rules": [
+    {
+      "description": "Win + Shift + G opens or focuses OBS Studio",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "mandatory": ["command", "shift"],
+              "optional": ["caps_lock"]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.obsproject.obs-studio",
+                  "file_path": "/Applications/OBS.app"
+                }
+              },
+              "repeat": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
